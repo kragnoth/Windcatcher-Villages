@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    {
+      "id": "#madjeff_basins:is_basin",
+      "required": false
+    }
+  ]
+}

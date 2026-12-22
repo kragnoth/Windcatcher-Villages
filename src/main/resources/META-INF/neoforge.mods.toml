@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "madjeff"
+version = "${version}"
+displayName = "MadJeff"
+authors = "Kragnoth"
+description = '''Windcatcher villages in the desert and capwood hollows in damp woods, generated as the world loads.'''
+
+[[dependencies.madjeff]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.madjeff]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

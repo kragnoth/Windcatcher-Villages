@@ -1,0 +1,197 @@
+package com.kragnoth.madjeff.world;
+
+import com.kragnoth.madjeff.MadJeff;
+import com.kragnoth.madjeff.build.Buildings;
+import com.kragnoth.madjeff.build.Canvas;
+import com.kragnoth.madjeff.build.Kind;
+import com.kragnoth.madjeff.build.Palette;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import net.minecraft.world.level.storage.loot.LootTable;
+
+/**
+ * One building and the ground it stands on. A piece is drawn once per chunk it touches, so its shape comes only
+ * from the saved seed and settings, never from the random source handed to {@link #postProcess}.
+ */
+public class BuildingPiece extends StructurePiece {
+    /** Width of the stepped mound that blends the pad into the terrain. */
+    public static final int SKIRT = 4;
+    private static final int BELOW = 14;
+    private static final ResourceKey<LootTable> LOOT =
+        ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MadJeff.ID, "chests/village_store"));
+
+    private final Kind kind;
+    private final long seed;
+    private final int variant;
+    private final ResourceLocation village;
+    private final BlockPos centre;
+    private final Direction front;
+    private final Direction wind;
+
+    /** @param centre the floor block in the middle of the plot */
+    public BuildingPiece(Kind kind, long seed, int variant, ResourceLocation village, BlockPos centre, Direction front, Direction wind) {
+        super(MadJeff.BUILDING.get(), 0, bounds(kind, centre));
+        this.kind = kind;
+        this.seed = seed;
+        this.variant = variant;
+        this.village = village;
+        this.centre = centre;
+        this.front = front;
+        this.wind = wind;
+    }
+
+    public BuildingPiece(CompoundTag tag) {
+        super(MadJeff.BUILDING.get(), tag);
+        this.kind = Kind.CODEC.parse(NbtOps.INSTANCE, tag.get("Kind")).getOrThrow();
+        this.seed = tag.getLong("Seed");
+        this.variant = tag.getInt("Variant");
+        this.village = ResourceLocation.parse(tag.getString("Village"));
+        this.centre = new BlockPos(tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z"));
+        this.front = Direction.from2DDataValue(tag.getInt("Front"));
+        this.wind = Direction.from2DDataValue(tag.getInt("Wind"));
+    }
+
+    @Override
+    protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
+        tag.put("Kind", Kind.CODEC.encodeStart(NbtOps.INSTANCE, kind).getOrThrow());
+        tag.putLong("Seed", seed);
+        tag.putInt("Variant", variant);
+        tag.putString("Village", village.toString());
+        tag.putInt("X", centre.getX());
+        tag.putInt("Y", centre.getY());
+        tag.putInt("Z", centre.getZ());
+        tag.putInt("Front", front.get2DDataValue());
+        tag.putInt("Wind", wind.get2DDataValue());
+    }
+
+    private static BoundingBox bounds(Kind kind, BlockPos c) {
+        int r = kind.pad + SKIRT;
+        return new BoundingBox(c.getX() - r, c.getY() - BELOW, c.getZ() - r, c.getX() + r, c.getY() + kind.height, c.getZ() + r);
+    }
+
+    /** Buildings are drawn facing south. */
+    private static Rotation fromSouth(Direction to) {
+        return switch (to) {
+            case WEST -> Rotation.CLOCKWISE_90;
+            case NORTH -> Rotation.CLOCKWISE_180;
+            case EAST -> Rotation.COUNTERCLOCKWISE_90;
+            default -> Rotation.NONE;
+        };
+    }
+
+    private static Rotation inverse(Rotation r) {
+        return switch (r) {
+            case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;
+            case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90;
+            default -> r;
+        };
+    }
+
+    @Override
+    public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
+                            BoundingBox box, ChunkPos chunk, BlockPos pos) {
+        Rotation rotation = fromSouth(front);
+        // The build command places into finished chunks, which keep different heightmaps and need no fix-up pass.
+        boolean generating = level instanceof WorldGenRegion;
+        Palette palette = VillageStructure.palette(level.registryAccess(), village);
+        ground(level, box, palette, generating ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.OCEAN_FLOOR);
+
+        Canvas canvas = Buildings.draw(kind, seed, variant, palette, inverse(rotation).rotate(wind));
+        for (Map.Entry<BlockPos, BlockState> e : canvas.blocks.entrySet()) {
+            BlockPos at = centre.offset(e.getKey().rotate(rotation));
+            if (!box.isInside(at) || !boundingBox.isInside(at)) continue;
+            BlockState state = e.getValue().rotate(rotation);
+            level.setBlock(at, state, 2);
+            if (!state.getFluidState().isEmpty()) {
+                level.scheduleTick(at, state.getFluidState().getType(), 0);
+            }
+            if (generating && (state.getBlock() instanceof WallBlock || state.getBlock() instanceof StairBlock)) {
+                level.getChunk(at).markPosForPostprocessing(at);
+            }
+        }
+        for (BlockPos local : canvas.loot) {
+            BlockPos at = centre.offset(local.rotate(rotation));
+            if (box.isInside(at)) {
+                RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(Canvas.mix(seed, local.getX(), local.getY(), local.getZ(), 77)), at, LOOT);
+            }
+        }
+        if (canvas.resident != null) {
+            BlockPos at = centre.offset(canvas.resident.rotate(rotation));
+            if (box.isInside(at)) settle(level, at);
+        }
+    }
+
+    private void settle(WorldGenLevel level, BlockPos at) {
+        var villager = EntityType.VILLAGER.create(level.getLevel());
+        if (villager == null) return;
+        villager.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+        villager.setPersistenceRequired();
+        villager.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.STRUCTURE, null);
+        level.addFreshEntityWithPassengers(villager);
+    }
+
+    /** Levels the pad, then steps the surroundings up or down to meet the natural surface. */
+    private void ground(WorldGenLevel level, BoundingBox box, Palette palette, Heightmap.Types surface) {
+        int reach = kind.pad + SKIRT;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = Math.max(box.minX(), centre.getX() - reach); x <= Math.min(box.maxX(), centre.getX() + reach); x++) {
+            for (int z = Math.max(box.minZ(), centre.getZ() - reach); z <= Math.min(box.maxZ(), centre.getZ() + reach); z++) {
+                int dx = x - centre.getX(), dz = z - centre.getZ();
+                double d = Math.sqrt(dx * dx + dz * dz);
+                // Lobed, uneven outline; the noise is in 2-block steps so the edge looks worn, not fuzzy.
+                double wobble = Canvas.unit(Canvas.mix(seed, dx >> 1, 0, dz >> 1, 91)) * 1.6
+                    + Math.sin(Math.atan2(dz, dx) * 3 + (seed & 7)) * 0.7;
+                double past = d + wobble - kind.pad - 0.5;
+                if (past > SKIRT) continue;
+                int step = past <= 0 ? 0 : (int) Math.ceil(past);
+                int natural = level.getHeight(surface, x, z) - 1;
+                int floor = centre.getY();
+                int target = Math.max(floor - step, Math.min(floor + step, natural));
+                // Past the last step, a leftover drop is a cliff the mound cannot hide, so leave it natural.
+                if (step == SKIRT && Math.abs(natural - target) > 3) continue;
+
+                // Mounds are made of whatever is already here, so they match sand, red sand, terracotta or grass alike.
+                BlockState skin = level.getBlockState(p.set(x, natural, z));
+                BlockState body = level.getBlockState(p.set(x, natural - 1, z));
+                if (!skin.isSolidRender(level, p)) skin = palette.pick("ground", 0);
+                if (!body.isSolidRender(level, p)) body = palette.pick("fill", 0);
+
+                for (int y = Math.min(natural, centre.getY() + kind.height); y > target; y--) {
+                    level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                }
+                for (int y = target - 1; y > natural - 1 && y >= centre.getY() - BELOW; y--) {
+                    level.setBlock(p.set(x, y, z), body, 2);
+                }
+                boolean worn = Canvas.unit(Canvas.mix(seed, dx >> 1, 1, dz >> 1, 93)) < 0.10F;
+                if (worn) skin = palette.pick("ground", Canvas.mix(seed, dx >> 1, 2, dz >> 1, 94));
+                if (worn || target != natural) {
+                    level.setBlock(p.set(x, target, z), skin, 2);
+                }
+            }
+        }
+    }
+}
