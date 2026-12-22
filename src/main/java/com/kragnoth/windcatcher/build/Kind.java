@@ -16,7 +16,12 @@ public enum Kind implements StringRepresentable {
     WIND_HUT("wind_hut", "windcatcher_village", 6, 16),
     CAP_POND("cap_pond", "capwood_hollow", 9, 22),
     CAP_GREAT("cap_great", "capwood_hollow", 14, 22),
-    CAP_HOUSE("cap_house", "capwood_hollow", 12, 18);
+    CAP_HOUSE("cap_house", "capwood_hollow", 12, 18),
+    WASTE_STACK("waste_stack", "leaning_stack", 14, 58),
+    WASTE_TOWER("waste_tower", "gutted_tower", 13, 48),
+    WASTE_MAST("waste_mast", "relay_mast", 14, 60),
+    WASTE_CONTAINER("waste_container", "lost_containers", 9, 9),
+    WASTE_SCRAP("waste_scrap", "scrap_heap", 8, 10);
 
     public static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 
@@ -30,6 +35,11 @@ public enum Kind implements StringRepresentable {
         this.home = home;
         this.pad = pad;
         this.height = height;
+    }
+
+    /** Loot table for this building's containers. */
+    public String store() {
+        return name.startsWith("waste_") ? "chests/wasteland_cache" : "chests/village_store";
     }
 
     /** The structure whose palette this building uses by default. */

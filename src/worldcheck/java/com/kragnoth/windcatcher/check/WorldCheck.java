@@ -64,6 +64,7 @@ public class WorldCheck {
             String what = System.getProperty("windcatcher.check");
             for (String one : what.split(",")) {
                 if (one.equals("gallery")) gallery(event.getServer());
+                else if (one.startsWith("many")) many(event.getServer(), one.substring(4));
                 else village(event.getServer(), one);
             }
         } catch (Throwable t) {
@@ -77,16 +78,38 @@ public class WorldCheck {
         ServerLevel level = server.overworld();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = -20; x <= 124; x++) {
-            for (int z = -20; z <= 250; z++) {
-                for (int y = 236; y <= 240; y++) level.setBlock(p.set(x, y, z), (z < 134 ? Blocks.SAND : Blocks.GRASS_BLOCK).defaultBlockState(), 2 | 16);
+            for (int z = -20; z <= 470; z++) {
+                for (int y = 236; y <= 240; y++) level.setBlock(p.set(x, y, z), (z < 134 || z > 246 ? Blocks.SAND : Blocks.GRASS_BLOCK).defaultBlockState(), 2 | 16);
             }
         }
         var source = server.createCommandSourceStack().withPosition(new Vec3(0, 241, 0));
         var command = server.getCommands().getDispatcher().getRoot().getChild("windcatcher");
         LOG.info("CHECK command for operators {}, for everyone {}", command.canUse(source), command.canUse(source.withPermission(PermissionSet.NO_PERMISSIONS)));
         server.getCommands().performPrefixedCommand(source, "windcatcher gallery " + Long.getLong("windcatcher.seed", 1));
-        dump(level, new BlockPos(-20, 234, -20), new BlockPos(124, 285, 250), "gallery");
+        dump(level, new BlockPos(-20, 234, -20), new BlockPos(124, 303, 470), "gallery");
         LOG.info("CHECK gallery done");
+    }
+
+    /** A dozen of every ruin on level sand, each audited: shapes the few in one world would never show. */
+    private static void many(MinecraftServer server, String only) {
+        ServerLevel level = server.overworld();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int row = 0;
+        for (var kind : com.kragnoth.windcatcher.build.Kind.values()) {
+            if (!kind.getSerializedName().startsWith("waste_" + only)) continue;
+            for (int i = 0; i < 12; i++) {
+                int cx = 2000 + i * 48, cz = 2000 + row * 48;
+                for (int x = cx - 23; x <= cx + 23; x++) for (int z = cz - 23; z <= cz + 23; z++) for (int y = 224; y <= 232; y++) {
+                    level.setBlock(p.set(x, y, z), (y < 230 ? Blocks.STONE : Blocks.SAND).defaultBlockState(), 2 | 16);
+                }
+                long seed = Long.getLong("windcatcher.seed", 1) * 1000 + row * 100 + i;
+                server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withPosition(new Vec3(cx, 233, cz)).withSuppressedOutput(),
+                    "windcatcher build " + kind.getSerializedName() + " " + seed);
+                int r = kind.pad + 4;
+                Audit.run(level, new net.minecraft.world.level.levelgen.structure.BoundingBox(cx - r, 225, cz - r, cx + r, 232 + kind.height, cz + r), kind.getSerializedName() + "#" + seed);
+            }
+            row++;
+        }
     }
 
     private static void village(MinecraftServer server, String id) throws Exception {
@@ -96,11 +119,14 @@ public class WorldCheck {
         long t = System.nanoTime();
         var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder), BlockPos.ZERO, 40, false);
         LOG.info("CHECK locate {} -> {} in {} ms", id, found == null ? null : found.getFirst(), (System.nanoTime() - t) / 1_000_000);
-        if (found == null) throw new IllegalStateException("no " + id + " found nearby");
+        if (found == null) { LOG.info("CHECK bad: no {} found nearby", id); return; }
         int cx = found.getFirst().getX() >> 4, cz = found.getFirst().getZ() >> 4;
         t = System.nanoTime();
         for (int x = cx - 5; x <= cx + 5; x++) for (int z = cz - 5; z <= cz + 5; z++) level.getChunk(x, z);
         LOG.info("CHECK generated 121 chunks in {} ms", (System.nanoTime() - t) / 1_000_000);
+
+        // What the game does when a chunk first comes near a player: fences, bars and girders join up.
+        for (int x = cx - 4; x <= cx + 4; x++) for (int z = cz - 4; z <= cz + 4; z++) level.getChunk(x, z).postProcessGeneration(level);
 
         StructureStart start = level.getChunk(cx, cz).getStartForStructure(holder.value());
         var pieces = start.getPieces();
@@ -131,6 +157,7 @@ public class WorldCheck {
         LOG.info("CHECK villagers {}, stuck {}, barrels {}, with loot {}", villagers, buried, loot, stocked);
         LOG.info("CHECK allowed biomes {}", holder.value().biomes().stream().map(b -> b.getRegisteredName()).toList());
         for (var piece : pieces) {
+            if (piece instanceof com.kragnoth.windcatcher.world.BuildingPiece) Audit.run(level, piece.getBoundingBox(), id.substring(id.indexOf(':') + 1));
             if (piece instanceof com.kragnoth.windcatcher.world.StreamPiece s) streams(level, s);
         }
         var c = start.getBoundingBox().getCenter();

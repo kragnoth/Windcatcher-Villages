@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    {
+      "id": "banded_basins:tan_basin",
+      "required": false
+    },
+    {
+      "id": "banded_basins:cream_dunes",
+      "required": false
+    },
+    {
+      "id": "banded_basins:ember_flats",
+      "required": false
+    },
+    {
+      "id": "banded_basins:sage_steppe",
+      "required": false
+    }
+  ]
+}

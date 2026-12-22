@@ -1,0 +1,32 @@
+{
+  "structures": [
+    {
+      "structure": "windcatcher_villages:leaning_stack",
+      "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:gutted_tower",
+      "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:relay_mast",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "windcatcher_villages:clear_spread",
+    "spacing": 20,
+    "separation": 9,
+    "salt": 548120377,
+    "keep_clear": [
+      {
+        "set": "minecraft:villages",
+        "chunks": 7
+      },
+      {
+        "set": "windcatcher_villages:windcatcher_village",
+        "chunks": 6
+      }
+    ]
+  }
+}

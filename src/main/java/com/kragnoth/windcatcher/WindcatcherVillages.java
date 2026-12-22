@@ -1,12 +1,14 @@
 package com.kragnoth.windcatcher;
 
 import com.kragnoth.windcatcher.world.BuildingPiece;
+import com.kragnoth.windcatcher.world.ClearSpreadPlacement;
 import com.kragnoth.windcatcher.world.PathPiece;
 import com.kragnoth.windcatcher.world.StreamPiece;
 import com.kragnoth.windcatcher.world.VillageStructure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -20,6 +22,10 @@ public final class WindcatcherVillages {
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ID);
     private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, ID);
 
+    private static final DeferredRegister<StructurePlacementType<?>> PLACEMENTS = DeferredRegister.create(Registries.STRUCTURE_PLACEMENT, ID);
+
+    public static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<ClearSpreadPlacement>> CLEAR_SPREAD =
+        PLACEMENTS.register("clear_spread", () -> () -> ClearSpreadPlacement.CODEC);
     public static final DeferredHolder<StructureType<?>, StructureType<VillageStructure>> VILLAGE =
         STRUCTURES.register("village", () -> () -> VillageStructure.CODEC);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> BUILDING =
@@ -33,6 +39,7 @@ public final class WindcatcherVillages {
     public WindcatcherVillages(IEventBus modBus) {
         STRUCTURES.register(modBus);
         PIECES.register(modBus);
+        PLACEMENTS.register(modBus);
         NeoForge.EVENT_BUS.addListener(BuildCommand::register);
     }
 }

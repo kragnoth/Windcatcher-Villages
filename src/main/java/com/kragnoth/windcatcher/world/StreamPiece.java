@@ -166,12 +166,14 @@ public class StreamPiece extends StructurePiece {
         Palette palette = VillageStructure.palette(level.registryAccess(), village);
         Map<Long, Water> water = water();
         Set<Long> planks = crossings(water);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = Math.max(box.minX(), boundingBox.minX()); x <= Math.min(box.maxX(), boundingBox.maxX()); x++) {
             for (int z = Math.max(box.minZ(), boundingBox.minZ()); z <= Math.min(box.maxZ(), boundingBox.maxZ()); z++) {
                 Water here = water.get(key(x, z));
                 boolean plank = planks.contains(key(x, z));
                 if (here != null) channel(level, palette, here, x, z, plank);
                 else bank(level, palette, water, x, z, plank);
+                BuildingPiece.uproot(level, p, x, z, boundingBox.minY(), boundingBox.maxY() + 2);
             }
         }
         for (List<Point> arm : arms) {
