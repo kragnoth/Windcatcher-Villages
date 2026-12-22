@@ -12,13 +12,13 @@ description = '''Windcatcher villages in the desert and capwood hollows in damp 
 [[dependencies.windcatcher_villages]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1,)"
+versionRange = "[26.1.2,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.windcatcher_villages]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.1,1.21.2)"
+versionRange = "[26.1.2]"
 ordering = "NONE"
 side = "BOTH"

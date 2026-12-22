@@ -5,7 +5,7 @@ import com.kragnoth.windcatcher.build.Canvas;
 import com.kragnoth.windcatcher.build.Palette;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -21,9 +21,9 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 public class PathPiece extends StructurePiece {
     private final int x0, z0, x1, z1;
     private final long seed;
-    private final ResourceLocation village;
+    private final Identifier village;
 
-    public PathPiece(int x0, int z0, int x1, int z1, int y, long seed, ResourceLocation village) {
+    public PathPiece(int x0, int z0, int x1, int z1, int y, long seed, Identifier village) {
         super(WindcatcherVillages.PATH.get(), 0, new BoundingBox(
             Math.min(x0, x1) - 3, y - 24, Math.min(z0, z1) - 3, Math.max(x0, x1) + 3, y + 24, Math.max(z0, z1) + 3));
         this.x0 = x0;
@@ -36,12 +36,12 @@ public class PathPiece extends StructurePiece {
 
     public PathPiece(CompoundTag tag) {
         super(WindcatcherVillages.PATH.get(), tag);
-        x0 = tag.getInt("X0");
-        z0 = tag.getInt("Z0");
-        x1 = tag.getInt("X1");
-        z1 = tag.getInt("Z1");
-        seed = tag.getLong("Seed");
-        this.village = ResourceLocation.parse(tag.getString("Village"));
+        x0 = tag.getIntOr("X0", 0);
+        z0 = tag.getIntOr("Z0", 0);
+        x1 = tag.getIntOr("X1", 0);
+        z1 = tag.getIntOr("Z1", 0);
+        seed = tag.getLongOr("Seed", 0);
+        this.village = Identifier.parse(tag.getString("Village").orElseThrow());
     }
 
     @Override
@@ -83,7 +83,7 @@ public class PathPiece extends StructurePiece {
         if (x < box.minX() || x > box.maxX() || z < box.minZ() || z > box.maxZ()) return;
         BlockPos at = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1, z);
         BlockState there = level.getBlockState(at);
-        if (!there.getFluidState().isEmpty() || !there.isSolidRender(level, at)) return;
+        if (!there.getFluidState().isEmpty() || !there.isSolidRender()) return;
         level.setBlock(at, palette.pick("path", Canvas.mix(seed, x, 0, z, 5)), 2);
     }
 }

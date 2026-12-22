@@ -12,34 +12,32 @@ import java.util.zip.GZIPOutputStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTest;
-import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.server.permissions.PermissionSet;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
-import net.minecraft.world.level.storage.PrimaryLevelData;
+import net.minecraft.world.level.levelgen.WorldGenSettings;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 
 /**
  * Generates real terrain headlessly, finds one village, checks it, and writes its blocks to a file for
  * tools/render.py. Run: ./gradlew runWorldcheck -Pcheck=windcatcher_villages:capwood_hollow -Pseed=5  (or -Pcheck=gallery)
  */
 @Mod("windcatcher_check")
-@GameTestHolder("windcatcher_check")
 public class WorldCheck {
     private static final org.slf4j.Logger LOG = LogUtils.getLogger();
 
@@ -48,17 +46,13 @@ public class WorldCheck {
         NeoForge.EVENT_BUS.addListener(this::run);
     }
 
-    /** The game-test server refuses to start without one; {@link #run} exits before it would execute. */
-    @GameTest(template = "unused")
-    public static void placeholder(GameTestHelper helper) {
-        helper.succeed();
-    }
-
     private void prepare(ServerAboutToStartEvent event) {
         try {
-            var field = PrimaryLevelData.class.getDeclaredField("worldOptions");
+            // The seed is fixed by the test server, so swap it before any level exists.
+            var field = MinecraftServer.class.getDeclaredField("worldGenSettings");
             field.setAccessible(true);
-            field.set(event.getServer().getWorldData(), new WorldOptions(Long.getLong("windcatcher.seed", 1), true, false));
+            var old = event.getServer().getWorldGenSettings();
+            field.set(event.getServer(), new WorldGenSettings(new WorldOptions(Long.getLong("windcatcher.seed", 1), true, false), old.dimensions()));
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
@@ -88,6 +82,8 @@ public class WorldCheck {
             }
         }
         var source = server.createCommandSourceStack().withPosition(new Vec3(0, 241, 0));
+        var command = server.getCommands().getDispatcher().getRoot().getChild("windcatcher");
+        LOG.info("CHECK command for operators {}, for everyone {}", command.canUse(source), command.canUse(source.withPermission(PermissionSet.NO_PERMISSIONS)));
         server.getCommands().performPrefixedCommand(source, "windcatcher gallery " + Long.getLong("windcatcher.seed", 1));
         dump(level, new BlockPos(-20, 234, -20), new BlockPos(124, 285, 250), "gallery");
         LOG.info("CHECK gallery done");
@@ -95,8 +91,8 @@ public class WorldCheck {
 
     private static void village(MinecraftServer server, String id) throws Exception {
         ServerLevel level = server.overworld();
-        var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        var holder = registry.getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.parse(id)));
+        var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+        var holder = registry.getOrThrow(ResourceKey.create(Registries.STRUCTURE, Identifier.parse(id)));
         long t = System.nanoTime();
         var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder), BlockPos.ZERO, 40, false);
         LOG.info("CHECK locate {} -> {} in {} ms", id, found == null ? null : found.getFirst(), (System.nanoTime() - t) / 1_000_000);
@@ -119,14 +115,21 @@ public class WorldCheck {
 
         var box = start.getBoundingBox();
         int villagers = level.getEntitiesOfClass(Villager.class, AABB.of(box).inflate(8)).size();
-        int buried = 0, loot = 0;
+        int buried = 0, loot = 0, stocked = 0;
         for (Villager v : level.getEntitiesOfClass(Villager.class, AABB.of(box).inflate(8))) {
+            LOG.info("CHECK villager {} {}", v.getVillagerData().type().getRegisteredName(), v.getVillagerData().profession().getRegisteredName());
             if (!level.noCollision(v)) { buried++; LOG.info("CHECK villager stuck at {}", v.blockPosition()); }
         }
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
-            if (level.getBlockState(p).is(Blocks.BARREL)) loot++;
+            if (!level.getBlockState(p).is(Blocks.BARREL)) continue;
+            loot++;
+            if (level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity barrel) {
+                barrel.unpackLootTable(null);
+                if (!barrel.isEmpty()) stocked++;
+            }
         }
-        LOG.info("CHECK villagers {}, stuck {}, barrels {}", villagers, buried, loot);
+        LOG.info("CHECK villagers {}, stuck {}, barrels {}, with loot {}", villagers, buried, loot, stocked);
+        LOG.info("CHECK allowed biomes {}", holder.value().biomes().stream().map(b -> b.getRegisteredName()).toList());
         for (var piece : pieces) {
             if (piece instanceof com.kragnoth.windcatcher.world.StreamPiece s) streams(level, s);
         }

@@ -190,7 +190,7 @@ final class WindBuilder {
         // Lantern on a chain, hanging into the room below.
         int drop = Math.max(2, Math.min(from - 3, 7));
         for (int i = 0; i < drop; i++) {
-            c.set(0, cap - 1 - i, 0, Blocks.CHAIN.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+            c.set(0, cap - 1 - i, 0, Blocks.IRON_CHAIN.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
         }
         c.set(0, cap - 1 - drop, 0, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
     }
@@ -297,7 +297,7 @@ final class WindBuilder {
             }
         }
         for (int y = 5; y >= 2; y--) {
-            c.set(0, y, 0, Blocks.CHAIN.defaultBlockState());
+            c.set(0, y, 0, Blocks.IRON_CHAIN.defaultBlockState());
         }
         c.set(0, 6, 0, "beam");
         c.set(0, 1, 0, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));

@@ -16,7 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -41,10 +41,10 @@ public class StreamPiece extends StructurePiece {
 
     private final BlockPos pond;
     private final long seed;
-    private final ResourceLocation village;
+    private final Identifier village;
     private final List<List<Point>> arms;
 
-    StreamPiece(BlockPos pond, List<List<Point>> arms, long seed, ResourceLocation village) {
+    StreamPiece(BlockPos pond, List<List<Point>> arms, long seed, Identifier village) {
         super(WindcatcherVillages.STREAM.get(), 0, bounds(arms));
         this.pond = pond;
         this.arms = arms;
@@ -54,11 +54,11 @@ public class StreamPiece extends StructurePiece {
 
     public StreamPiece(CompoundTag tag) {
         super(WindcatcherVillages.STREAM.get(), tag);
-        pond = new BlockPos(tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z"));
-        seed = tag.getLong("Seed");
-        village = ResourceLocation.parse(tag.getString("Village"));
+        pond = new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
+        seed = tag.getLongOr("Seed", 0);
+        village = Identifier.parse(tag.getString("Village").orElseThrow());
         arms = new ArrayList<>();
-        for (Tag t : tag.getList("Arms", Tag.TAG_INT_ARRAY)) {
+        for (Tag t : tag.getListOrEmpty("Arms")) {
             int[] v = ((IntArrayTag) t).getAsIntArray();
             List<Point> arm = new ArrayList<>();
             for (int i = 0; i + 3 < v.length; i += 4) arm.add(new Point(v[i], v[i + 1], v[i + 2], v[i + 3]));
@@ -108,7 +108,7 @@ public class StreamPiece extends StructurePiece {
     }
 
     private static long key(int x, int z) {
-        return ChunkPos.asLong(x, z);
+        return ChunkPos.pack(x, z);
     }
 
     private record Water(int level, int depth) {}
@@ -182,7 +182,7 @@ public class StreamPiece extends StructurePiece {
     /** A low mossy arch at the far side of an end pool: an opening three wide, with the water running in under it. */
     private void spring(WorldGenLevel level, BoundingBox box, Palette palette, Map<Long, Water> water, List<Point> arm) {
         Point end = arm.getLast(), before = arm.get(Math.max(0, arm.size() - 6));
-        Direction out = Direction.getNearest(end.x() - before.x(), 0, end.z() - before.z());
+        Direction out = Direction.getApproximateNearest(end.x() - before.x(), 0, end.z() - before.z());
         int ox = out.getStepX(), oz = out.getStepZ(), reach = 0;
         while (water.containsKey(key(end.x() + ox * reach, end.z() + oz * reach))) {
             if (++reach > 4) return;
@@ -283,7 +283,7 @@ public class StreamPiece extends StructurePiece {
             return;
         }
         // Reeds stand in clumps right at the water; loose grass fills in behind them.
-        if (!skin.is(BlockTags.DIRT)) return;
+        if (!skin.is(BlockTags.SUBSTRATE_OVERWORLD)) return;
         float roll = Canvas.unit(Canvas.mix(seed, x, 4, z, 316));
         boolean clump = Canvas.unit(Canvas.mix(seed, x >> 2, 5, z >> 2, 317)) < 0.45F;
         if (surface == hold && clump && roll < 0.55F) {
@@ -295,6 +295,6 @@ public class StreamPiece extends StructurePiece {
     }
 
     private static boolean solid(WorldGenLevel level, BlockPos at) {
-        return level.getBlockState(at).isSolidRender(level, at);
+        return level.getBlockState(at).isSolidRender();
     }
 }

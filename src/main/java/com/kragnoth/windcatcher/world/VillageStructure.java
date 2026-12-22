@@ -14,7 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -71,8 +71,8 @@ public class VillageStructure extends Structure {
     }
 
     /** Materials of the given village type. Pieces save only the id, and look the palette up when they are drawn. */
-    public static Palette palette(RegistryAccess registries, ResourceLocation village) {
-        return registries.registryOrThrow(Registries.STRUCTURE).get(village) instanceof VillageStructure v ? v.palette : Palette.EMPTY;
+    public static Palette palette(RegistryAccess registries, Identifier village) {
+        return registries.lookupOrThrow(Registries.STRUCTURE).getValue(village) instanceof VillageStructure v ? v.palette : Palette.EMPTY;
     }
 
     private record Plot(Kind kind, BlockPos at, Direction front) {}
@@ -110,7 +110,7 @@ public class VillageStructure extends Structure {
                     if (crowded(plots, ring.kind, x, z)) continue;
                     Integer at = floor(context, x, z, ring.kind.pad);
                     if (at == null || Math.abs(at - middle) > maxSlope * 3) continue;
-                    plots.add(new Plot(ring.kind, new BlockPos(x, at, z), Direction.getNearest(cx - x, 0, cz - z)));
+                    plots.add(new Plot(ring.kind, new BlockPos(x, at, z), Direction.getApproximateNearest(cx - x, 0, cz - z)));
                     break;
                 }
             }
@@ -142,7 +142,7 @@ public class VillageStructure extends Structure {
 
     private void assemble(StructurePiecesBuilder builder, List<Plot> plots, GenerationContext context) {
         RandomSource random = context.random();
-        ResourceLocation id = context.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(this);
+        Identifier id = context.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(this);
         Direction wind = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos middle = plots.getFirst().at;
         int variant = random.nextInt(16);

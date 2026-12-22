@@ -104,4 +104,3 @@ write("data/windcatcher_villages/loot_table/chests/village_store.json", {"type":
     "rolls": {"type": "minecraft:uniform", "min": 3, "max": 7}, "bonus_rolls": 0, "entries": [
         item("bread", 10, 1, 4), item("clay_ball", 8, 2, 6), item("brown_mushroom", 8, 1, 5), item("string", 6, 1, 4),
         item("copper_ingot", 6, 1, 5), item("emerald", 4, 1, 3), item("lantern", 3), item("iron_ingot", 3, 1, 3), item("spyglass", 1)]}]})
-write("pack.mcmeta", {"pack": {"description": "Windcatcher Villages", "pack_format": 48}})

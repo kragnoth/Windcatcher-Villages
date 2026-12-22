@@ -4,7 +4,7 @@ import com.kragnoth.windcatcher.WindcatcherVillages;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
@@ -34,7 +34,7 @@ public enum Kind implements StringRepresentable {
 
     /** The structure whose palette this building uses by default. */
     public ResourceKey<Structure> home() {
-        return ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(WindcatcherVillages.ID, home));
+        return ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(WindcatcherVillages.ID, home));
     }
 
     @Override

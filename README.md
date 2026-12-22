@@ -1,6 +1,6 @@
 # Windcatcher Villages
 
-Minecraft 1.21.1, NeoForge 21.1. Adds two village types that generate as chunks load.
+Minecraft 26.1.2, NeoForge 26.1.2 (Java 25). The 1.21.1 version is on the `main` branch. Adds two village types that generate as chunks load.
 
 | Structure | Biomes | Centre |
 |---|---|---|
@@ -29,6 +29,6 @@ Minecraft 1.21.1, NeoForge 21.1. Adds two village types that generate as chunks 
 Add `-Pcheck=windcatcher_villages:capwood_hollow` to check one village type. Building: `./gradlew build`, jar in `build/libs`.
 
 `-Pbasins` checks villages inside the companion biome mod's world. It expects that project next to this one, as
-`../biomes` ([Banded Basins](https://github.com/kragnoth/Banded-Basins)), already built. Nothing else here depends on it.
+`../biomes` ([Banded Basins](https://github.com/kragnoth/Banded-Basins), its `26.1.2` branch), already built. Nothing else here depends on it.
 
-Pictures are in `docs/renders`.
+Pictures are in `docs/renders`. They were drawn from the 1.21.1 version; the buildings are the same.

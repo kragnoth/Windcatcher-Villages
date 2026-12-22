@@ -17,17 +17,17 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 /** /windcatcher build &lt;kind&gt; [seed] and /windcatcher gallery [seed], for trying designs without hunting for a village. */
 final class BuildCommand {
     static void register(RegisterCommandsEvent event) {
-        var root = Commands.literal("windcatcher").requires(s -> s.hasPermission(2));
+        var root = Commands.literal("windcatcher").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
         var build = Commands.literal("build");
         for (Kind kind : Kind.values()) {
             build.then(Commands.literal(kind.getSerializedName())
-                .executes(c -> one(c.getSource(), kind, c.getSource().getLevel().random.nextLong()))
+                .executes(c -> one(c.getSource(), kind, c.getSource().getLevel().getRandom().nextLong()))
                 .then(Commands.argument("seed", LongArgumentType.longArg())
                     .executes(c -> one(c.getSource(), kind, LongArgumentType.getLong(c, "seed")))));
         }
         root.then(build);
         root.then(Commands.literal("gallery")
-            .executes(c -> gallery(c.getSource(), c.getSource().getLevel().random.nextLong()))
+            .executes(c -> gallery(c.getSource(), c.getSource().getLevel().getRandom().nextLong()))
             .then(Commands.argument("seed", LongArgumentType.longArg())
                 .executes(c -> gallery(c.getSource(), LongArgumentType.getLong(c, "seed")))));
         event.getDispatcher().register(root);
@@ -56,15 +56,15 @@ final class BuildCommand {
     private static void place(ServerLevel level, Kind kind, long seed, int variant, BlockPos at) {
         level.getChunk(at);
         int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()) - 1;
-        var piece = new BuildingPiece(kind, seed, variant, kind.home().location(), at.atY(ground), Direction.SOUTH, Direction.WEST);
+        var piece = new BuildingPiece(kind, seed, variant, kind.home().identifier(), at.atY(ground), Direction.SOUTH, Direction.WEST);
         BoundingBox all = piece.getBoundingBox();
         for (int cx = all.minX() >> 4; cx <= all.maxX() >> 4; cx++) {
             for (int cz = all.minZ() >> 4; cz <= all.maxZ() >> 4; cz++) {
                 level.getChunk(cx, cz);
                 ChunkPos chunk = new ChunkPos(cx, cz);
-                BoundingBox box = new BoundingBox(chunk.getMinBlockX(), level.getMinBuildHeight(), chunk.getMinBlockZ(),
-                    chunk.getMaxBlockX(), level.getMaxBuildHeight() - 1, chunk.getMaxBlockZ());
-                piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random, box, chunk, at);
+                BoundingBox box = new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(),
+                    chunk.getMaxBlockX(), level.getMaxY(), chunk.getMaxBlockZ());
+                piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(), box, chunk, at);
             }
         }
     }

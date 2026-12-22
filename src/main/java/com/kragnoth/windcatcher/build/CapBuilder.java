@@ -206,7 +206,7 @@ final class CapBuilder {
 
     /** Chains ending in a lantern, below the block above (x, top, z). */
     private void hang(int x, int top, int z, int chains) {
-        for (int i = 0; i < chains; i++) c.set(x, top - i, z, Blocks.CHAIN.defaultBlockState());
+        for (int i = 0; i < chains; i++) c.set(x, top - i, z, Blocks.IRON_CHAIN.defaultBlockState());
         c.set(x, top - chains, z, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
     }
 

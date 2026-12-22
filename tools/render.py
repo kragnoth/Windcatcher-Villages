@@ -15,10 +15,11 @@ C = {"grass_block": (104,150,66), "sandstone": (216,203,155), "sand": (219,207,1
 KEYS = sorted(C, key=len, reverse=True)
 def colour(name):
     n = name.split("[")[0].replace("minecraft:", "")
+    if "leaves" in n: return C["leaves"]
     for k in KEYS:
         if k in n: return C[k]
     h = hashlib.md5(n.encode()).digest(); return (90 + h[0] % 90, 90 + h[1] % 90, 90 + h[2] % 90)
-THIN = ("air", "short_grass", "tall_grass", "dead_bush", "fern", "seagrass", "vine", "flower", "poppy", "dandelion", "moss_carpet", "rail", "sugar_cane", "glow_lichen")
+THIN = ("air", "short_grass", "tall_grass", "dead_bush", "fern", "seagrass", "vine", "flower", "poppy", "dandelion", "moss_carpet", "rail", "sugar_cane", "glow_lichen", "bush", "leaf_litter", "wildflowers", "short_dry_grass", "tall_dry_grass")
 def load(path):
     f = gzip.open(path); d = list(map(int, f.readline().split())); names = f.readline().decode().rstrip("\n").split("\t")
     v = np.frombuffer(f.read(), ">u2").reshape(d[2], d[1], d[0])  # z, y, x

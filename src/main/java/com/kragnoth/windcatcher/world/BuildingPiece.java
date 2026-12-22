@@ -12,12 +12,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -42,18 +42,18 @@ public class BuildingPiece extends StructurePiece {
     public static final int SKIRT = 4;
     private static final int BELOW = 14;
     private static final ResourceKey<LootTable> LOOT =
-        ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(WindcatcherVillages.ID, "chests/village_store"));
+        ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(WindcatcherVillages.ID, "chests/village_store"));
 
     private final Kind kind;
     private final long seed;
     private final int variant;
-    private final ResourceLocation village;
+    private final Identifier village;
     private final BlockPos centre;
     private final Direction front;
     private final Direction wind;
 
     /** @param centre the floor block in the middle of the plot */
-    public BuildingPiece(Kind kind, long seed, int variant, ResourceLocation village, BlockPos centre, Direction front, Direction wind) {
+    public BuildingPiece(Kind kind, long seed, int variant, Identifier village, BlockPos centre, Direction front, Direction wind) {
         super(WindcatcherVillages.BUILDING.get(), 0, bounds(kind, centre));
         this.kind = kind;
         this.seed = seed;
@@ -67,12 +67,12 @@ public class BuildingPiece extends StructurePiece {
     public BuildingPiece(CompoundTag tag) {
         super(WindcatcherVillages.BUILDING.get(), tag);
         this.kind = Kind.CODEC.parse(NbtOps.INSTANCE, tag.get("Kind")).getOrThrow();
-        this.seed = tag.getLong("Seed");
-        this.variant = tag.getInt("Variant");
-        this.village = ResourceLocation.parse(tag.getString("Village"));
-        this.centre = new BlockPos(tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z"));
-        this.front = Direction.from2DDataValue(tag.getInt("Front"));
-        this.wind = Direction.from2DDataValue(tag.getInt("Wind"));
+        this.seed = tag.getLongOr("Seed", 0);
+        this.variant = tag.getIntOr("Variant", 0);
+        this.village = Identifier.parse(tag.getString("Village").orElseThrow());
+        this.centre = new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
+        this.front = Direction.from2DDataValue(tag.getIntOr("Front", 0));
+        this.wind = Direction.from2DDataValue(tag.getIntOr("Wind", 0));
     }
 
     @Override
@@ -146,11 +146,11 @@ public class BuildingPiece extends StructurePiece {
     }
 
     private void settle(WorldGenLevel level, BlockPos at) {
-        var villager = EntityType.VILLAGER.create(level.getLevel());
+        var villager = EntityType.VILLAGER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
         if (villager == null) return;
-        villager.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+        villager.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
         villager.setPersistenceRequired();
-        villager.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.STRUCTURE, null);
+        villager.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.STRUCTURE, null);
         level.addFreshEntityWithPassengers(villager);
     }
 
@@ -177,8 +177,8 @@ public class BuildingPiece extends StructurePiece {
                 // Mounds are made of whatever is already here, so they match sand, red sand, terracotta or grass alike.
                 BlockState skin = level.getBlockState(p.set(x, natural, z));
                 BlockState body = level.getBlockState(p.set(x, natural - 1, z));
-                if (!skin.isSolidRender(level, p)) skin = palette.pick("ground", 0);
-                if (!body.isSolidRender(level, p)) body = palette.pick("fill", 0);
+                if (!skin.isSolidRender()) skin = palette.pick("ground", 0);
+                if (!body.isSolidRender()) body = palette.pick("fill", 0);
 
                 for (int y = Math.min(natural, centre.getY() + kind.height); y > target; y--) {
                     level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
