@@ -3,20 +3,20 @@ loaderVersion = "[4,)"
 license = "All Rights Reserved"
 
 [[mods]]
-modId = "madjeff"
+modId = "windcatcher_villages"
 version = "${version}"
-displayName = "MadJeff"
+displayName = "Windcatcher Villages"
 authors = "Kragnoth"
 description = '''Windcatcher villages in the desert and capwood hollows in damp woods, generated as the world loads.'''
 
-[[dependencies.madjeff]]
+[[dependencies.windcatcher_villages]]
 modId = "neoforge"
 type = "required"
 versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.madjeff]]
+[[dependencies.windcatcher_villages]]
 modId = "minecraft"
 type = "required"
 versionRange = "[1.21.1,1.21.2)"

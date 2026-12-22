@@ -4,8 +4,8 @@ plugins {
 }
 
 version = project.mod_version
-group = 'com.kragnoth.madjeff'
-base.archivesName = "madjeff-${project.minecraft_version}"
+group = 'com.kragnoth.windcatcher'
+base.archivesName = "windcatcher_villages-${project.minecraft_version}"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
@@ -23,29 +23,29 @@ sourceSets {
 neoForge {
     version = project.neo_version
     mods {
-        madjeff { sourceSet sourceSets.main }
-        madjeff_check { sourceSet sourceSets.worldcheck }
+        windcatcher_villages { sourceSet sourceSets.main }
+        windcatcher_check { sourceSet sourceSets.worldcheck }
     }
     runs {
         client {
             client()
-            loadedMods = [mods.madjeff]
+            loadedMods = [mods.windcatcher_villages]
         }
         server {
             server()
             programArgument '--nogui'
-            loadedMods = [mods.madjeff]
+            loadedMods = [mods.windcatcher_villages]
             gameDirectory = project.file('run-server')
         }
         worldcheck {
             type = 'gameTestServer'
             sourceSet = sourceSets.worldcheck
             gameDirectory = project.file('build/worldcheck')
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'madjeff_check'
-            systemProperty 'madjeff.check', providers.gradleProperty('check').getOrElse('madjeff:windcatcher_village,madjeff:capwood_hollow')
-            systemProperty 'madjeff.seed', providers.gradleProperty('seed').getOrElse('1')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'windcatcher_check'
+            systemProperty 'windcatcher.check', providers.gradleProperty('check').getOrElse('windcatcher_villages:windcatcher_village,windcatcher_villages:capwood_hollow')
+            systemProperty 'windcatcher.seed', providers.gradleProperty('seed').getOrElse('1')
             jvmArgument '-Xmx2G'
-            loadedMods = [mods.madjeff, mods.madjeff_check]
+            loadedMods = [mods.windcatcher_villages, mods.windcatcher_check]
         }
     }
     addModdingDependenciesTo sourceSets.worldcheck
@@ -69,7 +69,7 @@ if (project.hasProperty('basins')) {
     }
 }
 tasks.register('basinsMod', Sync) {
-    if (project.hasProperty('basins')) from('../biomes/build/libs') { include 'madjeff_basins-*.jar' }
+    if (project.hasProperty('basins')) from('../biomes/build/libs') { include 'banded_basins-*.jar' }
     into 'build/worldcheck/mods'
 }
 tasks.matching { it.name == 'prepareWorldcheckRun' }.configureEach { dependsOn 'basinsMod' }

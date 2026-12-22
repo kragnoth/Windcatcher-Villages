@@ -1,17 +1,17 @@
-# MadJeff villages
+# Windcatcher Villages
 
 Minecraft 1.21.1, NeoForge 21.1. Adds two village types that generate as chunks load.
 
 | Structure | Biomes | Centre |
 |---|---|---|
-| `madjeff:windcatcher_village` | desert, badlands, Basins tan basin | copper stepwell |
-| `madjeff:capwood_hollow` | swamp, old growth taigas, mushroom fields | glowing pond |
+| `windcatcher_villages:windcatcher_village` | desert, badlands, Basins tan basin | copper stepwell |
+| `windcatcher_villages:capwood_hollow` | swamp, old growth taigas, mushroom fields | glowing pond |
 
 ## Try it
 
-- `/locate structure madjeff:windcatcher_village`
-- `/madjeff build wind_tower [seed]` builds one design where you stand
-- `/madjeff gallery [seed]` builds four of every design in rows (about 140 by 250 blocks)
+- `/locate structure windcatcher_villages:windcatcher_village`
+- `/windcatcher build wind_tower [seed]` builds one design where you stand
+- `/windcatcher gallery [seed]` builds four of every design in rows (about 140 by 250 blocks)
 
 ## Change it
 
@@ -26,9 +26,9 @@ Minecraft 1.21.1, NeoForge 21.1. Adds two village types that generate as chunks 
     cd build/worldcheck && python3 ../../tools/render.py windcatcher_village.vox.gz out.png --scale 5
     python3 ../../tools/check_doors.py gallery.vox.gz
 
-Add `-Pcheck=madjeff:capwood_hollow` to check one village type. Building: `./gradlew build`, jar in `build/libs`.
+Add `-Pcheck=windcatcher_villages:capwood_hollow` to check one village type. Building: `./gradlew build`, jar in `build/libs`.
 
 `-Pbasins` checks villages inside the companion biome mod's world. It expects that project next to this one, as
-`../biomes`, already built. Nothing else here depends on it.
+`../biomes` ([Banded Basins](https://github.com/kragnoth/Banded-Basins)), already built. Nothing else here depends on it.
 
 Pictures are in `docs/renders`.

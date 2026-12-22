@@ -70,20 +70,20 @@ shroom = {
 }
 
 def village(name, centre, rings, palette, paths, minimum, streams=0):
-    write(f"data/madjeff/worldgen/structure/{name}.json", {
-        "type": "madjeff:village", "biomes": f"#madjeff:has_structure/{name}", "spawn_overrides": {},
+    write(f"data/windcatcher_villages/worldgen/structure/{name}.json", {
+        "type": "windcatcher_villages:village", "biomes": f"#windcatcher_villages:has_structure/{name}", "spawn_overrides": {},
         "step": "surface_structures", "terrain_adaptation": "none",
         "centre": centre, "rings": rings, "min_buildings": minimum, "max_slope": 5, "paths": paths, "streams": streams, "palette": palette})
 
 def spread(name, salt):
-    write(f"data/madjeff/worldgen/structure_set/{name}.json", {
-        "structures": [{"structure": f"madjeff:{name}", "weight": 1}],
+    write(f"data/windcatcher_villages/worldgen/structure_set/{name}.json", {
+        "structures": [{"structure": f"windcatcher_villages:{name}", "weight": 1}],
         "placement": {"type": "minecraft:random_spread", "spacing": 28, "separation": 12, "salt": salt,
                       # Keep clear of vanilla villages, which share these biomes.
                       "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 12}}})
 
 def biomes(name, *values):
-    write(f"data/madjeff/tags/worldgen/biome/has_structure/{name}.json", {"values": list(values)})
+    write(f"data/windcatcher_villages/tags/worldgen/biome/has_structure/{name}.json", {"values": list(values)})
 
 village("windcatcher_village", "stepwell", [
     ring("wind_landmark", 1, 1, 28, 33), ring("wind_tower", 3, 4, 24, 33), ring("wind_hut", 4, 6, 40, 52)], clay, True, 6)
@@ -91,7 +91,7 @@ village("capwood_hollow", "cap_pond", [
     ring("cap_great", 1, 1, 27, 32), ring("cap_house", 4, 7, 26, 50)], shroom, False, 3, streams=3)
 spread("windcatcher_village", 731904423)
 spread("capwood_hollow", 1190237751)
-biomes("windcatcher_village", "minecraft:desert", "minecraft:badlands", {"id": "#madjeff_basins:is_basin", "required": False})
+biomes("windcatcher_village", "minecraft:desert", "minecraft:badlands", {"id": "#banded_basins:is_basin", "required": False})
 biomes("capwood_hollow", "minecraft:swamp", "minecraft:old_growth_spruce_taiga",
        "minecraft:old_growth_pine_taiga", "minecraft:mushroom_fields")
 
@@ -100,8 +100,8 @@ def item(name, weight, lo=1, hi=1):
     if hi > 1:
         e["functions"] = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]
     return e
-write("data/madjeff/loot_table/chests/village_store.json", {"type": "minecraft:chest", "pools": [{
+write("data/windcatcher_villages/loot_table/chests/village_store.json", {"type": "minecraft:chest", "pools": [{
     "rolls": {"type": "minecraft:uniform", "min": 3, "max": 7}, "bonus_rolls": 0, "entries": [
         item("bread", 10, 1, 4), item("clay_ball", 8, 2, 6), item("brown_mushroom", 8, 1, 5), item("string", 6, 1, 4),
         item("copper_ingot", 6, 1, 5), item("emerald", 4, 1, 3), item("lantern", 3), item("iron_ingot", 3, 1, 3), item("spyglass", 1)]}]})
-write("pack.mcmeta", {"pack": {"description": "MadJeff villages", "pack_format": 48}})
+write("pack.mcmeta", {"pack": {"description": "Windcatcher Villages", "pack_format": 48}})
