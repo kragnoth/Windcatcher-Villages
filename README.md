@@ -5,7 +5,7 @@ Minecraft 26.1.2, NeoForge 26.1.2 (Java 25). The 1.21.1 version is on the `main`
 | Structure | Biomes | Centre |
 |---|---|---|
 | `windcatcher_villages:windcatcher_village` | desert, badlands, Basins tan basin | copper stepwell |
-| `windcatcher_villages:capwood_hollow` | swamp, old growth taigas, mushroom fields | glowing pond |
+| `windcatcher_villages:capwood_hollow` | swamp, old growth taigas, mushroom fields, Umber Fen (Banded Basins) | glowing pond |
 
 ## Try it
 
