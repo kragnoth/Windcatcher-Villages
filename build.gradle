@@ -71,6 +71,8 @@ if (project.hasProperty('basins')) {
 }
 tasks.register('basinsMod', Sync) {
     if (project.hasProperty('basins')) from('../biomes/build/libs') { include 'banded_basins-*.jar' }
+    // -Prust=<jar> checks the ruins with Rust & Rebar installed.
+    if (project.hasProperty('rust')) from(project.property('rust'))
     into 'build/worldcheck/mods'
 }
 tasks.matching { it.name == 'prepareWorldcheckRun' }.configureEach { dependsOn 'basinsMod' }

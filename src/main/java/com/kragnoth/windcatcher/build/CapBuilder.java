@@ -219,7 +219,8 @@ final class CapBuilder {
             int z = (int) Math.round(Math.sin(angle) * (r + 1.6));
             int rim = 6 + random.nextInt(3) + i * 2;
             cap(x, z, size, rim, 2, false);
-            for (int y = -2; y < rim; y++) c.set(x, y, z, "stem");
+            // Up through the hollow of the cap to its roof, or a wide cap would hang in the air.
+            for (int y = -2; y < rim || y < rim + 2 && !c.has(x, y, z); y++) c.set(x, y, z, "stem");
             angle += Math.PI * (0.3 + random.nextDouble() * 0.15);
         }
     }

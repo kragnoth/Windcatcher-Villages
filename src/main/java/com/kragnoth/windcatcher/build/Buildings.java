@@ -10,6 +10,7 @@ public final class Buildings {
         RandomSource random = RandomSource.create(seed);
         WindBuilder wind = new WindBuilder(canvas, random, variant, localWind);
         CapBuilder cap = new CapBuilder(canvas, random, variant);
+        WasteBuilder waste = new WasteBuilder(canvas, random, variant, kind.pad);
         switch (kind) {
             case STEPWELL -> wind.stepwell();
             case WIND_LANDMARK -> wind.landmark();
@@ -18,7 +19,13 @@ public final class Buildings {
             case CAP_POND -> cap.pond();
             case CAP_GREAT -> cap.great();
             case CAP_HOUSE -> cap.house();
+            case WASTE_STACK -> waste.stack();
+            case WASTE_TOWER -> waste.tower();
+            case WASTE_MAST -> waste.mast();
+            case WASTE_CONTAINER -> waste.containers();
+            case WASTE_SCRAP -> waste.scrap();
         }
+        if (kind.getSerializedName().startsWith("waste_")) canvas.settle();
         return canvas;
     }
 

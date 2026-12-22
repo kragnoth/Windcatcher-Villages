@@ -11,7 +11,10 @@ C = {"grass_block": (104,150,66), "sandstone": (216,203,155), "sand": (219,207,1
  "yellow_terracotta": (186,133,35), "green_terracotta": (76,83,42), "terracotta": (152,94,67), "white_wool": (233,236,236), "orange_wool": (240,118,19),
  "lantern": (255,220,90), "spruce": (114,84,48), "dark_oak": (66,43,20), "birch": (192,175,121), "acacia": (168,90,50), "chain": (60,65,80),
  "leaves": (58,95,30), "log": (90,70,42), "decorated_pot": (135,65,50), "barrel": (134,100,58), "bed": (190,60,60), "cactus": (85,127,43),
- "lily_pad": (32,128,48), "campfire": (240,140,40), "ladder": (150,115,65), "fern": (80,130,60), "short_grass": (120,160,80), "dead_bush": (130,95,50), "snow": (245,250,250)}
+ "lily_pad": (32,128,48), "campfire": (240,140,40), "sooty_brick": (84,62,56), "firebrick": (150,96,66), "weathered_concrete": (140,138,130), "rebar_concrete": (128,120,110), "breeze_block": (150,148,142),
+ "rusted": (122,72,46), "rust_through": (112,64,40), "red_oxide": (134,56,42), "industrial_blue": (62,92,110), "tread_plate": (96,88,82), "red_container": (150,48,42), "blue_container": (46,84,128),
+ "green_container": (62,102,66), "rebar_mesh": (96,60,44), "caged_lamp": (255,214,120), "mast_warning_lamp": (230,50,40), "burning_barrel": (240,140,40), "wooden_crate": (110,84,52),
+ "deepslate": (76,76,80), "gray_concrete": (142,142,135), "andesite": (136,136,137), "gravel": (131,127,126), "cobblestone": (122,122,122), "iron_bars": (110,112,110), "blackstone": (52,48,56), "ladder": (150,115,65), "fern": (80,130,60), "short_grass": (120,160,80), "dead_bush": (130,95,50), "snow": (245,250,250)}
 KEYS = sorted(C, key=len, reverse=True)
 def colour(name):
     n = name.split("[")[0].replace("minecraft:", "")
@@ -33,7 +36,7 @@ if __name__ == "__main__":
     if o.top is not None: v = v[:, :o.top]
     v = np.rot90(v, o.turn, axes=(0, 2))
     solid = np.array([not any(n.split("[")[0].endswith(t) for t in THIN) for n in names])
-    slab = np.array(["_slab" in n and "type=bottom" in n for n in names]); small = np.array([any(t in n for t in ("lantern", "chain", "pot", "_wall", "campfire")) for n in names])
+    slab = np.array(["_slab" in n and "type=bottom" in n for n in names]); small = np.array([any(t in n for t in ("lantern", "chain", "iron_bars", "rebar_mesh", "pane", "pipe", "lamp", "lightning_rod", "fence", "torch", "pot", "_wall", "campfire")) for n in names])
     s = solid[v]; full = s & ~slab[v] & ~small[v]
     Z, Y, X = v.shape; k = o.scale
     top = np.ones_like(s); top[:, :-1] = ~full[:, 1:]; front = np.ones_like(s); front[:-1] = ~full[1:]; side = np.ones_like(s); side[:, :, :-1] = ~full[:, :, 1:]
