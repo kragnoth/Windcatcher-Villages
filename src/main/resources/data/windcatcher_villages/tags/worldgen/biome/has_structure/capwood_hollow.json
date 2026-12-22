@@ -3,6 +3,10 @@
     "minecraft:swamp",
     "minecraft:old_growth_spruce_taiga",
     "minecraft:old_growth_pine_taiga",
-    "minecraft:mushroom_fields"
+    "minecraft:mushroom_fields",
+    {
+      "id": "#banded_basins:is_fen",
+      "required": false
+    }
   ]
 }

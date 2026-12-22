@@ -164,7 +164,8 @@ final class StreamPlanner {
                     int left = height(x + sx, z + sz, Heightmap.Types.OCEAN_FLOOR_WG), right = height(x - sx, z - sz, Heightmap.Types.OCEAN_FLOOR_WG);
                     int low = Math.min(middle, Math.min(left, right)), high = Math.max(middle, Math.max(left, right));
                     if (middle > level + DEEPEST_CUT || high > level + DEEPEST_CUT + 2 || low < level - TALLEST_FALL) break;
-                    level = Math.min(level, low);
+                    // Never below the natural water level, or lakes and channels nearby would spill in.
+                    level = Math.min(level, Math.max(low, context.chunkGenerator().getSeaLevel() - 1));
                 }
             }
             int half = 11 + (int) (Canvas.unit(Canvas.mix(seed, i / 5, 0, 0, 302)) * 9);

@@ -93,7 +93,7 @@ spread("windcatcher_village", 731904423)
 spread("capwood_hollow", 1190237751)
 biomes("windcatcher_village", "minecraft:desert", "minecraft:badlands", {"id": "#banded_basins:is_basin", "required": False})
 biomes("capwood_hollow", "minecraft:swamp", "minecraft:old_growth_spruce_taiga",
-       "minecraft:old_growth_pine_taiga", "minecraft:mushroom_fields")
+       "minecraft:old_growth_pine_taiga", "minecraft:mushroom_fields", {"id": "#banded_basins:is_fen", "required": False})
 
 def item(name, weight, lo=1, hi=1):
     e = {"type": "minecraft:item", "name": "minecraft:" + name, "weight": weight}

@@ -5,7 +5,7 @@ Minecraft 1.21.1, NeoForge 21.1. Adds two village types that generate as chunks 
 | Structure | Biomes | Centre |
 |---|---|---|
 | `windcatcher_villages:windcatcher_village` | desert, badlands, Basins tan basin | copper stepwell |
-| `windcatcher_villages:capwood_hollow` | swamp, old growth taigas, mushroom fields | glowing pond |
+| `windcatcher_villages:capwood_hollow` | swamp, old growth taigas, mushroom fields, Umber Fen (Banded Basins) | glowing pond |
 
 ## Try it
 
