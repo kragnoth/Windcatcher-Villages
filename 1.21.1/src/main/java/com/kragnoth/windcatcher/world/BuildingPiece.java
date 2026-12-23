@@ -150,6 +150,7 @@ public class BuildingPiece extends StructurePiece {
             if (generating) level.getChunk(at).markPosForPostprocessing(at);
             else level.setBlock(at, Block.updateFromNeighbourShapes(level.getBlockState(at), level, at), 2);
         }
+        if (generating) settle(level, box, canvas, rotation);
         for (BlockPos local : canvas.loot) {
             BlockPos at = centre.offset(local.rotate(rotation));
             if (box.isInside(at)) {
@@ -167,12 +168,33 @@ public class BuildingPiece extends StructurePiece {
         }
     }
 
+    /**
+     * The game settles chunk sections from the bottom up, so a wall just under a section line would miss what the wall above it
+     * turns into. Settling from the top down first avoids that. Reaches one block next door, where a part may have waited for this chunk.
+     */
+    private void settle(WorldGenLevel level, BoundingBox box, Canvas canvas, Rotation rotation) {
+        BoundingBox around = box.inflatedBy(1);
+        List<BlockPos> walls = new ArrayList<>();
+        for (Map.Entry<BlockPos, BlockState> e : canvas.blocks.entrySet()) {
+            Block block = e.getValue().getBlock();
+            if (!(block instanceof WallBlock || block instanceof StairBlock || block instanceof CrossCollisionBlock)) continue;
+            BlockPos at = centre.offset(e.getKey().rotate(rotation));
+            if (around.isInside(at) && boundingBox.isInside(at) && level.getBlockState(at).is(block)) walls.add(at);
+        }
+        walls.sort((a, b) -> b.getY() - a.getY());
+        for (BlockPos at : walls) level.setBlock(at, Block.updateFromNeighbourShapes(level.getBlockState(at), level, at), 2);
+    }
+
     /** A chunk next door may already have grown plants here, on soil this building has since replaced. */
     private void uproot(WorldGenLevel level, BoundingBox box) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = Math.max(box.minX(), boundingBox.minX()); x <= Math.min(box.maxX(), boundingBox.maxX()); x++) {
             for (int z = Math.max(box.minZ(), boundingBox.minZ()); z <= Math.min(box.maxZ(), boundingBox.maxZ()); z++) {
                 uproot(level, p, x, z, centre.getY() - 8, centre.getY() + 10);
+                // Streams keep cane that still waits for their water, so only buildings clear it.
+                for (int y = centre.getY() - 8; y <= centre.getY() + 10; y++) {
+                    if (level.getBlockState(p.set(x, y, z)).is(Blocks.SUGAR_CANE) && !level.getBlockState(p).canSurvive(level, p)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                }
             }
         }
     }
