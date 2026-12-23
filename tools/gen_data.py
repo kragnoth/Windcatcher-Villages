@@ -161,7 +161,7 @@ YARD = {"roadside_garage": [ring("waste_container", 0, 1, 27, 34), ring("waste_s
 for name, kind in {**RUINS, **WRECKS, **STOPS}.items():
     village(name, kind, YARD.get(name, []), waste, False, 0, where="wasteland")
 biomes("wasteland", "minecraft:desert", "minecraft:badlands", *({"id": "banded_basins:" + b, "required": False}
-       for b in ("tan_basin", "cream_dunes", "ember_flats", "sage_steppe")))
+       for b in ("tan_basin", "cream_dunes", "ember_flats", "sage_steppe", "blighted_waste")))
 
 def scatter(name, members, spacing, separation, salt, clear):
     write(f"data/windcatcher_villages/worldgen/structure_set/{name}.json", {
@@ -173,7 +173,8 @@ scatter("wasteland_landmarks", RUINS, 20, 9, 548120377, {**VILLAGES, "windcatche
 write("data/windcatcher_villages/worldgen/structure/open_quarry.json", {
     "type": "windcatcher_villages:quarry", "biomes": "#windcatcher_villages:has_structure/wasteland", "spawn_overrides": {},
     "step": "surface_structures", "terrain_adaptation": "none", "max_depth": 70, "max_slope": 22, "palette": pit})
-scatter("open_quarry", ["open_quarry"], 64, 28, 390417755, {"minecraft:villages": 9, "windcatcher_villages:windcatcher_village": 9})
+# The pit reaches down to where trial chambers lie.
+scatter("open_quarry", ["open_quarry"], 64, 28, 390417755, {"minecraft:villages": 9, "windcatcher_villages:windcatcher_village": 9, "minecraft:trial_chambers": 9})
 NEAR = {**VILLAGES, "windcatcher_villages:open_quarry": 7, "windcatcher_villages:wasteland_landmarks": 3}
 scatter("wasteland_stops", STOPS, 26, 10, 66120943, NEAR)
 scatter("wasteland_wrecks", WRECKS, 8, 4, 1907745120, {**NEAR, "windcatcher_villages:wasteland_landmarks": 2, "windcatcher_villages:wasteland_stops": 4})

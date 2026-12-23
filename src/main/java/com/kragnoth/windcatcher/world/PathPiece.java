@@ -85,5 +85,6 @@ public class PathPiece extends StructurePiece {
         BlockState there = level.getBlockState(at);
         if (!there.getFluidState().isEmpty() || !there.isSolidRender(level, at)) return;
         level.setBlock(at, palette.pick("path", Canvas.mix(seed, x, 0, z, 5)), 2);
+        BuildingPiece.uproot(level, new BlockPos.MutableBlockPos(), x, z, at.getY() + 1, at.getY() + 2);
     }
 }

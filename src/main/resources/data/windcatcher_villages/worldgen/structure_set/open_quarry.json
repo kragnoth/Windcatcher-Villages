@@ -18,6 +18,10 @@
       {
         "set": "windcatcher_villages:windcatcher_village",
         "chunks": 9
+      },
+      {
+        "set": "minecraft:trial_chambers",
+        "chunks": 9
       }
     ]
   }

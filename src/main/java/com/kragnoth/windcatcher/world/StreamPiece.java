@@ -24,6 +24,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -239,7 +240,13 @@ public class StreamPiece extends StructurePiece {
 
     private void channel(WorldGenLevel level, Palette palette, Water here, int x, int z, boolean plank) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int y = here.level + 1; y <= here.level + ABOVE; y++) level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+        // A tree from the chunk next door keeps its crown and trunk; cutting them at a fixed height would leave the rest hanging.
+        BlockState trunk = null;
+        for (int y = here.level + 1; y <= here.level + ABOVE; y++) {
+            BlockState there = level.getBlockState(p.set(x, y, z));
+            if (y <= here.level + 2 && upright(there)) trunk = there;
+            else if (y <= here.level + 2 || !there.is(BlockTags.LOGS) && !there.is(BlockTags.LEAVES)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+        }
         int bed = here.level - here.depth;
         for (int y = here.level; y > bed; y--) {
             level.setBlock(p.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
@@ -249,6 +256,10 @@ public class StreamPiece extends StructurePiece {
         level.setBlock(p.set(x, bed, z), palette.pick("stream_bed", Canvas.mix(seed, x >> 1, 0, z >> 1, 312)), 2);
         for (int y = bed - 1; y > here.level - BELOW && !solid(level, p.set(x, y, z)); y--) level.setBlock(p, palette.pick("fill", 0), 2);
 
+        if (trunk != null) {
+            for (int y = bed + 1; y <= here.level + 2; y++) level.setBlock(p.set(x, y, z), trunk, 2);
+            return;
+        }
         float roll = Canvas.unit(Canvas.mix(seed, x, 1, z, 313));
         if (here.depth == 2 && roll > 0.6F) level.setBlock(p.set(x, bed + 1, z), Blocks.SEAGRASS.defaultBlockState(), 2);
         if (plank) level.setBlock(p.set(x, here.level + 1, z), palette.pick("crossing", 0), 2);
@@ -277,12 +288,14 @@ public class StreamPiece extends StructurePiece {
 
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int top = base + ABOVE;
-        while (top > base - BELOW && !solid(level, p.set(x, top, z))) {
+        while (top > base - BELOW && (!solid(level, p.set(x, top, z)) || upright(level.getBlockState(p)))) {
             // Never bank up over a natural pool or the village pond.
             if (!level.getFluidState(p).isEmpty()) return;
             top--;
         }
         if (top == base + ABOVE) return;
+        // A trunk holds the water as well as a bank would.
+        if (upright(level.getBlockState(p.set(x, top + 1, z)))) return;
         BlockState skin = level.getBlockState(p.set(x, top, z));
         for (int y = top; y > limit; y--) level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
         for (int y = top + 1; edge && y < hold; y++) level.setBlock(p.set(x, y, z), palette.pick("fill", 0), 2);
@@ -309,6 +322,10 @@ public class StreamPiece extends StructurePiece {
         } else if (roll > 0.72F) {
             level.setBlock(p.set(x, surface + 1, z), palette.pick("stream_plant", Canvas.mix(seed, x, 6, z, 318)), 2);
         }
+    }
+
+    private static boolean upright(BlockState state) {
+        return state.is(BlockTags.LOGS) && state.getOptionalValue(BlockStateProperties.AXIS).orElse(null) == Direction.Axis.Y;
     }
 
     private static boolean solid(WorldGenLevel level, BlockPos at) {

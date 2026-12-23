@@ -51,7 +51,9 @@ final class Audit {
             if (ours && s.getBlock() instanceof FallingBlock && FallingBlock.isFree(level.getBlockState(p.below()))) note(bad, "would fall", s, p);
             BlockState settled = Block.updateFromNeighbourShapes(s, level, p);
             // Mushroom caps show their skin on every side on purpose.
-            if (settled != s && !(s.getBlock() instanceof HugeMushroomBlock)) note(bad, "not joined up", s, p);
+            // A wild giant mushroom's cap may take the top half of tall grass; the game does that everywhere.
+            boolean capped = s.getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock && level.getBlockState(p.above()).getBlock() instanceof HugeMushroomBlock;
+            if (settled != s && !capped && !(s.getBlock() instanceof HugeMushroomBlock)) note(bad, "not joined up", s, p);
             Direction away = null;
             if (rust && FIXED.contains(id.getPath())) {
                 away = s.hasProperty(BlockStateProperties.FACING) ? s.getValue(BlockStateProperties.FACING) : s.getValue(BlockStateProperties.HORIZONTAL_FACING);
@@ -105,7 +107,7 @@ final class Audit {
         }
         LOG.info("CHECK audit quarry: {} columns, floor at y {}, problems {}", dug, deepest, bad.isEmpty() ? "none" : bad);
         LOG.info("CHECK ores in the walls {}, ladders {}", ores, fixtures);
-        reach(level, b, "quarry");
+        reach(level, b, "quarry", q);
     }
 
     /** Anything not connected to the ground, even by a corner. */
@@ -139,6 +141,10 @@ final class Audit {
 
     /** Walks in from the edge with single jumps, short drops and ladders, and counts the barrels that come within reach. */
     private static void reach(ServerLevel level, BoundingBox b, String name) {
+        reach(level, b, name, null);
+    }
+
+    private static void reach(ServerLevel level, BoundingBox b, String name, com.kragnoth.windcatcher.world.QuarryPiece pit) {
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         BoundingBox around = b.inflatedBy(3);
@@ -172,6 +178,8 @@ final class Audit {
         int barrels = 0, reached = 0;
         for (BlockPos p : BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ())) {
             if (!level.getBlockState(p).is(Blocks.BARREL)) continue;
+            // Below the pit lie only the game's own trial chambers, which have barrels too.
+            if (pit != null && p.getY() < pit.level(p.getX(), p.getZ())) continue;
             barrels++;
             boolean near = false;
             for (BlockPos q : BlockPos.betweenClosed(p.offset(-2, -1, -2), p.offset(2, 1, 2))) near |= seen.contains(q);
