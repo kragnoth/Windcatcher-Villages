@@ -252,7 +252,7 @@ public class BuildingPiece extends StructurePiece {
         for (int gap = 1; gap <= 4; gap++) {
             BlockPos under = foot.below(gap);
             BlockState there = level.getBlockState(under);
-            if (there.isSolidRender(level, under)) {
+            if (there.isCollisionShapeFullBlock(level, under)) {
                 for (int k = 1; k < gap; k++) level.setBlock(foot.below(k), level.getBlockState(foot), 2);
                 return;
             }
