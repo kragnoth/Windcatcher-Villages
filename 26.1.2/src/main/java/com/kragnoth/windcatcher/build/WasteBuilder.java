@@ -85,7 +85,8 @@ final class WasteBuilder {
         double lee = -Math.PI / 2 + random.nextDouble() * 0.8 - 0.4;
         rubble(-8, 5, 3, 2);
         rubble(7, 7, 2.5, 2);
-        bank(lee, 5.5, 5, 4);
+        // Far enough out that no soil ends up inside the wall.
+        bank(lee, 6, 5, 4);
     }
 
     /** One cell per level, each beside the one before, winding round the stack and clear of its lean for a jump's height. */

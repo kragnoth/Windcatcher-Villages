@@ -51,7 +51,9 @@ final class Audit {
             if (ours && s.getBlock() instanceof FallingBlock && FallingBlock.isFree(level.getBlockState(p.below()))) note(bad, "would fall", s, p);
             BlockState settled = Block.updateFromNeighbourShapes(s, level, p);
             // Mushroom caps show their skin on every side on purpose.
-            if (settled != s && !(s.getBlock() instanceof HugeMushroomBlock)) note(bad, "not joined up", s, p);
+            // A wild giant mushroom's cap may take the top half of tall grass; the game does that everywhere.
+            boolean capped = s.getBlock() instanceof net.minecraft.world.level.block.DoublePlantBlock && level.getBlockState(p.above()).getBlock() instanceof HugeMushroomBlock;
+            if (settled != s && !capped && !(s.getBlock() instanceof HugeMushroomBlock)) note(bad, "not joined up", s, p);
             Direction away = null;
             if (rust && FIXED.contains(id.getPath())) {
                 away = s.hasProperty(BlockStateProperties.FACING) ? s.getValue(BlockStateProperties.FACING) : s.getValue(BlockStateProperties.HORIZONTAL_FACING);
@@ -124,7 +126,9 @@ final class Audit {
             }
         }
         for (BlockPos p : BlockPos.betweenClosed(in.minX(), in.minY(), in.minZ(), in.maxX(), in.maxY(), in.maxZ())) {
-            if (solid(level, p) && !held.contains(p)) note(bad, "floating", level.getBlockState(p), p.immutable());
+            // Snow lies on treetops, and leaves do not count as holding anything here.
+            boolean snowy = level.getBlockState(p).is(Blocks.SNOW) && level.getBlockState(p.below()).getBlock() instanceof LeavesBlock;
+            if (solid(level, p) && !snowy && !held.contains(p)) note(bad, "floating", level.getBlockState(p), p.immutable());
         }
     }
 

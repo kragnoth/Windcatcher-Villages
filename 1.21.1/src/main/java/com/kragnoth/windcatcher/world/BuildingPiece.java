@@ -6,7 +6,9 @@ import com.kragnoth.windcatcher.build.Canvas;
 import com.kragnoth.windcatcher.build.Kind;
 import com.kragnoth.windcatcher.build.Palette;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,11 +24,13 @@ import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.Rotation;
@@ -144,6 +148,7 @@ public class BuildingPiece extends StructurePiece {
             if (joins(state)) joins.add(at);
         }
         uproot(level, box);
+        steady(level, box, boundingBox, centre.getY() - 4, centre.getY() + 14);
         // Blocks that change shape with their neighbours: the game settles them once the chunks around are done.
         joins.sort((a, b) -> b.getY() - a.getY());
         for (BlockPos at : joins) {
@@ -203,10 +208,57 @@ public class BuildingPiece extends StructurePiece {
     static void uproot(WorldGenLevel level, BlockPos.MutableBlockPos p, int x, int z, int from, int to) {
         for (int y = from; y <= to; y++) {
             BlockState state = level.getBlockState(p.set(x, y, z));
-            if (!state.isAir() && (state.canBeReplaced() || state.getBlock() instanceof BushBlock) && state.getFluidState().isEmpty() && !state.canSurvive(level, p)) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            boolean plant = state.canBeReplaced() || state.getBlock() instanceof BushBlock || state.is(Blocks.CACTUS);
+            // Water itself is replaceable too, but seagrass is a plant standing in it.
+            if (!state.isAir() && plant && !(state.getBlock() instanceof LiquidBlock) && !state.canSurvive(level, p)) {
+                level.setBlock(p, state.getFluidState().createLegacyBlock(), 2);
             }
         }
+    }
+
+    /** Trees from the chunk next door whose footing is gone: a short gap is closed by a longer trunk, otherwise the whole tree goes. */
+    static void steady(WorldGenLevel level, BoundingBox box, BoundingBox piece, int from, int to) {
+        BoundingBox reach = new BoundingBox(box.minX() - 12, from - 4, box.minZ() - 12, box.maxX() + 12, to + 16, box.maxZ() + 12);
+        Set<BlockPos> done = new HashSet<>();
+        for (int x = Math.max(box.minX(), piece.minX()); x <= Math.min(box.maxX(), piece.maxX()); x++) {
+            for (int z = Math.max(box.minZ(), piece.minZ()); z <= Math.min(box.maxZ(), piece.maxZ()); z++) {
+                for (int y = from; y <= to; y++) {
+                    BlockPos at = new BlockPos(x, y, z);
+                    if (!done.contains(at) && level.getBlockState(at).is(BlockTags.LOGS)) steady(level, reach, at, done);
+                }
+            }
+        }
+    }
+
+    private static void steady(WorldGenLevel level, BoundingBox reach, BlockPos start, Set<BlockPos> done) {
+        List<BlockPos> tree = new ArrayList<>(List.of(start));
+        done.add(start);
+        boolean held = false;
+        BlockPos foot = start;
+        for (int i = 0; i < tree.size(); i++) {
+            BlockPos p = tree.get(i);
+            if (p.getY() < foot.getY()) foot = p;
+            for (BlockPos q : BlockPos.betweenClosed(p.offset(-1, -1, -1), p.offset(1, 1, 1))) {
+                // What cannot be seen from here is taken to stand.
+                if (!reach.isInside(q)) { held = true; continue; }
+                BlockState there = level.getBlockState(q);
+                if (there.is(BlockTags.LOGS)) {
+                    BlockPos log = q.immutable();
+                    if (done.add(log)) tree.add(log);
+                } else if (!there.canBeReplaced() && there.isCollisionShapeFullBlock(level, q) && !there.is(BlockTags.LEAVES)) held = true;
+            }
+        }
+        if (held) return;
+        for (int gap = 1; gap <= 4; gap++) {
+            BlockPos under = foot.below(gap);
+            BlockState there = level.getBlockState(under);
+            if (there.isSolidRender(level, under)) {
+                for (int k = 1; k < gap; k++) level.setBlock(foot.below(k), level.getBlockState(foot), 2);
+                return;
+            }
+            if (!there.isAir() && !there.canBeReplaced()) break;
+        }
+        for (BlockPos p : tree) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
     }
 
     private void openShop(WorldGenLevel level, BlockPos at) {

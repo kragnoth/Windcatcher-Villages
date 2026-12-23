@@ -120,6 +120,7 @@ public class QuarryPiece extends StructurePiece {
         int x0 = Math.max(box.minX(), boundingBox.minX()), x1 = Math.min(box.maxX(), boundingBox.maxX());
         int z0 = Math.max(box.minZ(), boundingBox.minZ()), z1 = Math.min(box.maxZ(), boundingBox.maxZ());
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) dig(level, palette, p, x, z);
+        BuildingPiece.steady(level, box, boundingBox, bottom.getY(), boundingBox.maxY());
         furnish(level, palette, box);
     }
 
