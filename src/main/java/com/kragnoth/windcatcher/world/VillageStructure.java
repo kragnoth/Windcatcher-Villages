@@ -26,7 +26,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
  * Lays out a whole village once, when the structure starts. What a village is made of (its buildings, distances
  * and materials) comes from JSON, so a new family needs data plus any new {@link Kind}s, not a new structure.
  */
-public class VillageStructure extends Structure {
+public class VillageStructure extends Structure implements Paletted {
     /** {@code min}..{@code max} buildings of one kind, {@code near}..{@code far} blocks from the centre. */
     public record Ring(Kind kind, int min, int max, int near, int far) {
         static final Codec<Ring> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -72,7 +72,12 @@ public class VillageStructure extends Structure {
 
     /** Materials of the given village type. Pieces save only the id, and look the palette up when they are drawn. */
     public static Palette palette(RegistryAccess registries, ResourceLocation village) {
-        return registries.registryOrThrow(Registries.STRUCTURE).get(village) instanceof VillageStructure v ? v.palette : Palette.EMPTY;
+        return registries.registryOrThrow(Registries.STRUCTURE).get(village) instanceof Paletted v ? v.materials() : Palette.EMPTY;
+    }
+
+    @Override
+    public Palette materials() {
+        return palette;
     }
 
     private record Plot(Kind kind, BlockPos at, Direction front) {}

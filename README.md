@@ -16,15 +16,19 @@ Ruins, in desert, badlands and the dry Banded Basins biomes. They keep clear of 
 | `relay_mast` | lattice mast with a ladder, and a camp at its foot |
 | `lost_containers` | half-sunk shipping containers |
 | `scrap_heap` | bent plating, a fallen beam and drums |
+| `roadside_garage` | filling station with a workshop, and a trader camping on the canopy |
+| `trader_camp` | walled camp with a trader, a fire and a container |
+| `open_quarry` | pit about 110 blocks across, down to deepslate, with ore veins in the walls, a ramp all the way down and ladders |
 
-The three tall ones come about every 320 blocks, the wrecks about every 130. With
+The three tall ones come about every 320 blocks, wrecks every 130, garages and camps every 420, quarries every 1,000, less often
+where the ground does not suit. With
 [Rust & Rebar](https://github.com/kragnoth/rust-and-rebar) installed they are built from its blocks, without it from vanilla ones.
 
 ## Try it
 
 - `/locate structure windcatcher_villages:windcatcher_village`
 - `/windcatcher build wind_tower [seed]` builds one design where you stand
-- `/windcatcher gallery [seed]` builds four of every design in rows (about 140 by 470 blocks)
+- `/windcatcher gallery [seed]` builds four of every design in rows (about 140 by 550 blocks)
 
 ## Change it
 
@@ -42,7 +46,7 @@ The three tall ones come about every 320 blocks, the wrecks about every 130. Wit
 
 Add `-Pcheck=windcatcher_villages:capwood_hollow` to check one village type. Building: `./gradlew build`, jar in `build/libs`.
 
-`-Pbasins` checks villages inside the companion biome mod's world. It expects that project next to this one, as
+`-Pbasins` checks villages inside the companion biome mod's world (`-Pbasins=<folder>` for one kept elsewhere). It expects that project next to this one, as
 `../biomes` ([Banded Basins](https://github.com/kragnoth/Banded-Basins)), already built. Nothing else here depends on it.
 
 `-Pcheck=many` builds twelve of every ruin and checks each block: held up, joined to its neighbours, lights and ladders on a

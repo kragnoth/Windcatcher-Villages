@@ -84,13 +84,13 @@ public class WorldCheck {
         ServerLevel level = server.overworld();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = -20; x <= 124; x++) {
-            for (int z = -20; z <= 470; z++) {
+            for (int z = -20; z <= 545; z++) {
                 for (int y = 236; y <= 240; y++) level.setBlock(p.set(x, y, z), (z < 134 || z > 246 ? Blocks.SAND : Blocks.GRASS_BLOCK).defaultBlockState(), 2 | 16);
             }
         }
         var source = server.createCommandSourceStack().withPosition(new Vec3(0, 241, 0));
         server.getCommands().performPrefixedCommand(source, "windcatcher gallery " + Long.getLong("windcatcher.seed", 1));
-        dump(level, new BlockPos(-20, 234, -20), new BlockPos(124, 303, 470), "gallery");
+        dump(level, new BlockPos(-20, 234, -20), new BlockPos(124, 303, 545), "gallery");
         LOG.info("CHECK gallery done");
     }
 
@@ -102,7 +102,7 @@ public class WorldCheck {
         for (var kind : com.kragnoth.windcatcher.build.Kind.values()) {
             if (!kind.getSerializedName().startsWith("waste_" + only)) continue;
             for (int i = 0; i < 12; i++) {
-                int cx = 2000 + i * 48, cz = 2000 + row * 48;
+                int cx = 2000 + i * 48, cz = 2000 + kind.ordinal() * 48;
                 for (int x = cx - 23; x <= cx + 23; x++) for (int z = cz - 23; z <= cz + 23; z++) for (int y = 224; y <= 232; y++) {
                     level.setBlock(p.set(x, y, z), (y < 230 ? Blocks.STONE : Blocks.SAND).defaultBlockState(), 2 | 16);
                 }
@@ -154,6 +154,7 @@ public class WorldCheck {
         }
         LOG.info("CHECK villagers {}, stuck {}, barrels {}", villagers, buried, loot);
         for (var piece : pieces) {
+            if (piece instanceof com.kragnoth.windcatcher.world.QuarryPiece q) Audit.quarry(level, q);
             if (piece instanceof com.kragnoth.windcatcher.world.BuildingPiece) Audit.run(level, piece.getBoundingBox(), id.substring(id.indexOf(':') + 1));
             if (piece instanceof com.kragnoth.windcatcher.world.StreamPiece s) streams(level, s);
         }

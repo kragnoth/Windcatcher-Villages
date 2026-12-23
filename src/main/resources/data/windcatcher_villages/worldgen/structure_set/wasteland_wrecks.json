@@ -24,8 +24,16 @@
         "chunks": 6
       },
       {
+        "set": "windcatcher_villages:open_quarry",
+        "chunks": 7
+      },
+      {
         "set": "windcatcher_villages:wasteland_landmarks",
         "chunks": 2
+      },
+      {
+        "set": "windcatcher_villages:wasteland_stops",
+        "chunks": 4
       }
     ]
   }

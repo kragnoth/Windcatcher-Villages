@@ -349,6 +349,205 @@
         }
       }
     ],
+    "asphalt": [
+      {
+        "state": {
+          "Name": "minecraft:gray_concrete"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "minecraft:black_concrete"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:cyan_terracotta"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "weight": 1
+      }
+    ],
+    "slab": [
+      {
+        "state": {
+          "Name": "minecraft:light_gray_concrete"
+        },
+        "weight": 4,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:andesite"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_concrete"
+        }
+      }
+    ],
+    "yard": [
+      {
+        "state": {
+          "Name": "minecraft:packed_mud"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:andesite"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      }
+    ],
+    "siding": [
+      {
+        "state": {
+          "Name": "minecraft:white_concrete"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:light_gray_concrete"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "trim": [
+      {
+        "state": {
+          "Name": "minecraft:red_terracotta"
+        },
+        "weight": 4,
+        "prefer": {
+          "Name": "rustandrebar:red_oxide_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:orange_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "fence": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:chain_link_fence"
+        }
+      }
+    ],
+    "pump": [
+      {
+        "state": {
+          "Name": "minecraft:white_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:industrial_blue_plating"
+        }
+      }
+    ],
+    "tyre": [
+      {
+        "state": {
+          "Name": "minecraft:black_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "car": [
+      {
+        "state": {
+          "Name": "minecraft:cyan_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:industrial_blue_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:green_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:olive_drab_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:red_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:red_oxide_plating"
+        }
+      }
+    ],
+    "sign_board": [
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:riveted_rusted_plating"
+        }
+      }
+    ],
+    "sign_mark": [
+      {
+        "state": {
+          "Name": "minecraft:yellow_concrete"
+        },
+        "weight": 1
+      }
+    ],
     "dish": [
       {
         "state": {

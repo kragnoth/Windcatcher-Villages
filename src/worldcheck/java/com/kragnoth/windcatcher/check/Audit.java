@@ -46,6 +46,8 @@ final class Audit {
             if (!s.canSurvive(level, p)) note(bad, "unsupported", s, p);
             // Past the levelled ground, deserts hang sand over caves all by themselves.
             boolean ours = Math.hypot(p.getX() - b.getCenter().getX(), p.getZ() - b.getCenter().getZ()) <= b.getXSpan() / 2 - 2.5;
+            // Well below the floor, the game adds its gravel pockets after us.
+            ours &= p.getY() > b.minY() + 5;
             if (ours && s.getBlock() instanceof FallingBlock && FallingBlock.isFree(level.getBlockState(p.below()))) note(bad, "would fall", s, p);
             BlockState settled = Block.updateFromNeighbourShapes(s, level, p);
             // Mushroom caps show their skin on every side on purpose.
@@ -66,6 +68,44 @@ final class Audit {
         LOG.info("CHECK audit {}: {} blocks, {} from Rust & Rebar, problems {}", name, blocks, modded, bad.isEmpty() ? "none" : bad);
         LOG.info("CHECK fixtures {}: {}", name, fixtures);
         reach(level, b, name);
+        for (var trader : level.getEntitiesOfClass(net.minecraft.world.entity.npc.WanderingTrader.class, net.minecraft.world.phys.AABB.of(b))) {
+            boolean ok = level.noCollision(trader) && trader.isPersistenceRequired() && !trader.getOffers().isEmpty();
+            LOG.info("CHECK {} {}: at {}, {} offers", ok ? "trader" : "bad: trader stuck or empty", name, trader.blockPosition().toShortString(), trader.getOffers().size());
+        }
+    }
+
+    /** The pit has to hold: nothing pouring in, no cave mouths, nothing hanging, and its ladders and loot in order. */
+    static void quarry(ServerLevel level, com.kragnoth.windcatcher.world.QuarryPiece q) {
+        BoundingBox b = q.getBoundingBox();
+        Map<String, Integer> bad = new TreeMap<>(), ores = new TreeMap<>(), fixtures = new TreeMap<>();
+        int dug = 0, deepest = Integer.MAX_VALUE;
+        for (int x = b.minX() + 2; x <= b.maxX() - 2; x++) for (int z = b.minZ() + 2; z <= b.maxZ() - 2; z++) {
+            int floor = q.level(x, z), top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            if (Math.hypot(x - b.getCenter().getX(), z - b.getCenter().getZ()) > 67) continue;
+            for (int y = Math.max(floor + 1, b.minY()); y <= b.maxY(); y++) {
+                BlockPos p = new BlockPos(x, y, z);
+                BlockState s = level.getBlockState(p);
+                if (y > top && s.isAir()) break;
+                if (!s.getFluidState().isEmpty()) note(bad, "liquid in the pit", s, p);
+                if (!s.canSurvive(level, p)) note(bad, "unsupported", s, p);
+                if (s.getBlock() instanceof LadderBlock) fixtures.merge(BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath(), 1, Integer::sum);
+            }
+            if (floor <= top) {
+                dug++;
+                deepest = Math.min(deepest, floor);
+                BlockPos p = new BlockPos(x, floor, z);
+                if (top == floor && level.getBlockState(p).getBlock() instanceof FallingBlock && FallingBlock.isFree(level.getBlockState(p.below()))) note(bad, "would fall", level.getBlockState(p), p);
+                // Under a leaning trunk at the rim there is simply air.
+                if (level.getBlockState(p).isAir() && !level.getBlockState(new BlockPos(x, top, z)).is(net.minecraft.tags.BlockTags.LOGS)) note(bad, "hole in the floor", level.getBlockState(p), p);
+            }
+            for (int y = Math.min(floor, top); y > Math.min(floor, top) - 10; y--) {
+                String id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(x, y, z)).getBlock()).getPath();
+                if (id.endsWith("_ore") || id.startsWith("raw_")) ores.merge(id.replace("deepslate_", ""), 1, Integer::sum);
+            }
+        }
+        LOG.info("CHECK audit quarry: {} columns, floor at y {}, problems {}", dug, deepest, bad.isEmpty() ? "none" : bad);
+        LOG.info("CHECK ores in the walls {}, ladders {}", ores, fixtures);
+        reach(level, b, "quarry");
     }
 
     /** Anything not connected to the ground, even by a corner. */

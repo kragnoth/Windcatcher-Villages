@@ -1,0 +1,24 @@
+{
+  "structures": [
+    {
+      "structure": "windcatcher_villages:open_quarry",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "windcatcher_villages:clear_spread",
+    "spacing": 64,
+    "separation": 28,
+    "salt": 390417755,
+    "keep_clear": [
+      {
+        "set": "minecraft:villages",
+        "chunks": 9
+      },
+      {
+        "set": "windcatcher_villages:windcatcher_village",
+        "chunks": 9
+      }
+    ]
+  }
+}
