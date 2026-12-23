@@ -1,0 +1,98 @@
+# Builds the mod and runs its headless block checks. On the "testing" branch both Minecraft versions sit side by side in folders.
+name: Structure checks
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      dirs: ${{ steps.find.outputs.dirs }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: find
+        run: if [ -f gradlew ]; then echo 'dirs=["."]'; else echo 'dirs=["1.21.1","26.1.2"]'; fi >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJSON(needs.plan.outputs.dirs) }}
+        run:
+          - { name: every building, world: basins, rust: false, seed: 8, check: many }
+          - { name: every building, world: basins, rust: true, seed: 9, check: many }
+          - { name: Basins world, world: basins, rust: true, seed: 4242, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 7, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 11, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 21, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 99, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 1234, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 31337, check: all }
+          - { name: normal world, world: normal, rust: false, seed: 4, check: stops }
+          - { name: normal world, world: normal, rust: true, seed: 9, check: stops }
+    name: ${{ matrix.dir }} ${{ matrix.run.name }}, seed ${{ matrix.run.seed }}${{ matrix.run.rust && ', Rust & Rebar' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: mod }
+      - id: version
+        working-directory: mod/${{ matrix.dir }}
+        run: if grep -q "minecraft_version=1.21.1" gradle.properties; then echo "basins=main"; echo "rust=main"; else echo "basins=26.1.2"; echo "rust=port/26.1.2"; fi >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: matrix.run.world == 'basins'
+        with: { repository: kragnoth/Banded-Basins, ref: "${{ steps.version.outputs.basins }}", path: basins }
+      - uses: actions/checkout@v7
+        if: matrix.run.rust
+        with: { repository: kragnoth/rust-and-rebar, ref: "${{ steps.version.outputs.rust }}", path: rust }
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ steps.version.outputs.basins }}-${{ matrix.run.rust }}-${{ matrix.run.world }}-${{ hashFiles(format('mod/{0}/build.gradle', matrix.dir)) }}
+      - if: matrix.run.world == 'basins'
+        working-directory: basins
+        run: ./gradlew build
+      - if: matrix.run.rust
+        working-directory: rust
+        run: chmod +x gradlew && ./gradlew assemble && ls -l build/libs
+      - name: Build structures in a world and check them
+        working-directory: mod/${{ matrix.dir }}
+        env:
+          CHECK: ${{ matrix.run.check }}
+          SEED: ${{ matrix.run.seed }}
+          WORLD: ${{ matrix.run.world }}
+          RUST: ${{ matrix.run.rust }}
+        run: |
+          stops="open_quarry roadside_garage trader_camp"
+          case $CHECK in
+            stops) names=$stops ;;
+            all) names="$stops leaning_stack gutted_tower relay_mast lost_containers scrap_heap windcatcher_village capwood_hollow" ;;
+          esac
+          [ -n "$names" ] && CHECK=$(printf ',windcatcher_villages:%s' $names | cut -c2-)
+          options=()
+          [ $WORLD = basins ] && options+=("-Pbasins=$GITHUB_WORKSPACE/basins")
+          [ $RUST = true ] && options+=("-Prust=$(ls "$GITHUB_WORKSPACE"/rust/build/libs/*.jar | grep -vE 'sources|javadoc|slim' | head -1)")
+          mkdir -p build/worldcheck && touch build/worldcheck/server.properties
+          timeout 900 ./gradlew runWorldcheck "-Pseed=$SEED" "-Pcheck=$CHECK" "${options[@]}" > check.log 2>&1 || { tail -60 check.log; exit 1; }
+          grep -E "CHECK" check.log | sed -E 's/^.*CHECK/CHECK/' | cut -c1-300
+          [ "$(grep -cE 'CHECK audit' check.log)" -gt 0 ]
+          ! grep -E "CHECK bad|CHECK audit.*problems \{|stuck [1-9]|leaks [1-9]" check.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: check-${{ strategy.job-index }}
+          path: mod/${{ matrix.dir }}/check.log
+          retention-days: 7

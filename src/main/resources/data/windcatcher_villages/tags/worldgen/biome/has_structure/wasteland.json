@@ -17,6 +17,10 @@
     {
       "id": "banded_basins:sage_steppe",
       "required": false
+    },
+    {
+      "id": "banded_basins:blighted_waste",
+      "required": false
     }
   ]
 }
