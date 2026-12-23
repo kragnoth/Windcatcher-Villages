@@ -1,0 +1,36 @@
+{
+  "structures": [
+    {
+      "structure": "windcatcher_villages:roadside_garage",
+      "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:trader_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "windcatcher_villages:clear_spread",
+    "spacing": 26,
+    "separation": 10,
+    "salt": 66120943,
+    "keep_clear": [
+      {
+        "set": "minecraft:villages",
+        "chunks": 7
+      },
+      {
+        "set": "windcatcher_villages:windcatcher_village",
+        "chunks": 6
+      },
+      {
+        "set": "windcatcher_villages:open_quarry",
+        "chunks": 7
+      },
+      {
+        "set": "windcatcher_villages:wasteland_landmarks",
+        "chunks": 3
+      }
+    ]
+  }
+}

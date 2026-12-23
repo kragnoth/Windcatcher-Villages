@@ -1,0 +1,141 @@
+package com.kragnoth.windcatcher.build;
+
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/**
+ * A building in local space: x/z centred on the plot, y 0 is the floor block, +z is the front.
+ * Built in full from the piece's seed each time a chunk needs it, so every chunk sees the same building.
+ */
+public final class Canvas {
+    public final Palette palette;
+    public final long seed;
+    public final Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
+    public final Set<BlockPos> loot = new HashSet<>();
+    /** Cells filled with whatever the ground is made of here. */
+    public final Set<BlockPos> drift = new java.util.LinkedHashSet<>();
+    public BlockPos resident;
+    /** Where a wandering trader has set up shop. */
+    public BlockPos trader;
+    private int ox, oy, oz;
+
+    public Canvas(Palette palette, long seed) {
+        this.palette = palette;
+        this.seed = seed;
+    }
+
+    public void origin(int x, int y, int z) {
+        ox = x;
+        oy = y;
+        oz = z;
+    }
+
+    private BlockPos at(int x, int y, int z) {
+        return new BlockPos(x + ox, y + oy, z + oz);
+    }
+
+    public void set(int x, int y, int z, BlockState state) {
+        blocks.put(at(x, y, z), state);
+    }
+
+    public void set(int x, int y, int z, String role) {
+        BlockPos p = at(x, y, z);
+        blocks.put(p, palette.pick(role, hash(p.getX(), p.getY(), p.getZ(), role.hashCode())));
+    }
+
+    /** Only where nothing has been drawn yet. */
+    public void under(int x, int y, int z, String role) {
+        if (!blocks.containsKey(at(x, y, z))) set(x, y, z, role);
+    }
+
+    public void air(int x, int y, int z) {
+        set(x, y, z, Blocks.AIR.defaultBlockState());
+    }
+
+    public boolean has(int x, int y, int z) {
+        BlockState s = blocks.get(at(x, y, z));
+        return s != null && !s.isAir();
+    }
+
+    /** Local ground piled {@code height} high, wherever nothing solid has been drawn. */
+    public void drift(int x, int z, int height) {
+        for (int y = 1; y <= height && !has(x, y, z); y++) {
+            BlockState below = blocks.get(at(x, y - 1, z));
+            if (below != null && below.isAir()) return;
+            blocks.remove(at(x, y, z));
+            drift.add(at(x, y, z));
+        }
+    }
+
+    /**
+     * Something fixed to a surface. {@code away} points from that surface to the block, as when a player clicks it.
+     * Roles are {@code role_up}, {@code role_down} and {@code role_wall}. Draws nothing without a full block to hold it.
+     */
+    public boolean attach(int x, int y, int z, String role, Direction away) {
+        BlockState holder = blocks.get(at(x - away.getStepX(), y - away.getStepY(), z - away.getStepZ()));
+        if (holder == null || !holder.canOcclude() || has(x, y, z) || drift.contains(at(x, y, z))) return false;
+        BlockPos p = at(x, y, z);
+        String side = away == Direction.UP ? "_up" : away == Direction.DOWN ? "_down" : "_wall";
+        BlockState state = palette.pick(role + side, hash(p.getX(), p.getY(), p.getZ(), role.hashCode()));
+        if (state.hasProperty(BlockStateProperties.FACING)) state = state.setValue(BlockStateProperties.FACING, away);
+        else if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) && away.getAxis().isHorizontal()) state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, away);
+        blocks.put(p, state);
+        return true;
+    }
+
+    public void loot(int x, int y, int z, BlockState container) {
+        set(x, y, z, container);
+        loot.add(at(x, y, z));
+    }
+
+    public void resident(int x, int y, int z) {
+        resident = at(x, y, z);
+    }
+
+    /** Drops whatever has no connection to the ground, not even by a corner. For ruins, where pieces are knocked out at random. */
+    public void settle() {
+        Set<BlockPos> held = new HashSet<>();
+        var queue = new java.util.ArrayDeque<BlockPos>();
+        blocks.forEach((p, s) -> { if (p.getY() <= 1 && !s.isAir() && held.add(p)) queue.add(p); });
+        while (!queue.isEmpty()) {
+            BlockPos p = queue.poll();
+            for (int i = 0; i < 27; i++) {
+                BlockPos q = p.offset(i % 3 - 1, i / 3 % 3 - 1, i / 9 - 1);
+                BlockState s = blocks.get(q);
+                if (s != null && !s.isAir() && held.add(q)) queue.add(q);
+            }
+        }
+        blocks.entrySet().removeIf(e -> !e.getValue().isAir() && !held.contains(e.getKey()));
+        loot.retainAll(held);
+    }
+
+    public void trader(int x, int y, int z) {
+        trader = at(x, y, z);
+    }
+
+    public long hash(int x, int y, int z, int salt) {
+        return mix(seed, x, y, z, salt);
+    }
+
+    public float chance(int x, int y, int z, int salt) {
+        return unit(hash(x, y, z, salt));
+    }
+
+    public static float unit(long hash) {
+        return (hash >>> 40) / (float) (1 << 24);
+    }
+
+    public static long mix(long seed, int x, int y, int z, int salt) {
+        long h = seed ^ x * 0x9E3779B97F4A7C15L ^ y * 0xC2B2AE3D27D4EB4FL ^ z * 0x165667B19E3779F9L ^ salt * 0xD6E8FEB86659FD93L;
+        h = (h ^ h >>> 30) * 0xBF58476D1CE4E5B9L;
+        h = (h ^ h >>> 27) * 0x94D049BB133111EBL;
+        return h ^ h >>> 31;
+    }
+}

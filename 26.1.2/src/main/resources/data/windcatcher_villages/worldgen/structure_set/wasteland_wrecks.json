@@ -1,0 +1,40 @@
+{
+  "structures": [
+    {
+      "structure": "windcatcher_villages:lost_containers",
+      "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:scrap_heap",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "windcatcher_villages:clear_spread",
+    "spacing": 8,
+    "separation": 4,
+    "salt": 1907745120,
+    "keep_clear": [
+      {
+        "set": "minecraft:villages",
+        "chunks": 7
+      },
+      {
+        "set": "windcatcher_villages:windcatcher_village",
+        "chunks": 6
+      },
+      {
+        "set": "windcatcher_villages:open_quarry",
+        "chunks": 7
+      },
+      {
+        "set": "windcatcher_villages:wasteland_landmarks",
+        "chunks": 2
+      },
+      {
+        "set": "windcatcher_villages:wasteland_stops",
+        "chunks": 4
+      }
+    ]
+  }
+}

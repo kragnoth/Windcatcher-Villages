@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    {
+      "id": "#banded_basins:is_basin",
+      "required": false
+    }
+  ]
+}

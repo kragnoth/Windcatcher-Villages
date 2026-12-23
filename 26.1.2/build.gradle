@@ -1,0 +1,79 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = project.mod_version
+group = 'com.kragnoth.windcatcher'
+base.archivesName = "windcatcher_villages-${project.minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+repositories { mavenCentral() }
+
+// Headless world checks. Kept out of the released jar.
+sourceSets {
+    worldcheck {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    mods {
+        windcatcher_villages { sourceSet sourceSets.main }
+        windcatcher_check { sourceSet sourceSets.worldcheck }
+    }
+    runs {
+        client {
+            client()
+            loadedMods = [mods.windcatcher_villages]
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            loadedMods = [mods.windcatcher_villages]
+            gameDirectory = project.file('run-server')
+        }
+        worldcheck {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.worldcheck
+            gameDirectory = project.file('build/worldcheck')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'windcatcher_check'
+            systemProperty 'windcatcher.check', providers.gradleProperty('check').getOrElse('windcatcher_villages:windcatcher_village,windcatcher_villages:capwood_hollow')
+            systemProperty 'windcatcher.seed', providers.gradleProperty('seed').getOrElse('1')
+            jvmArgument '-Xmx2G'
+            loadedMods = [mods.windcatcher_villages, mods.windcatcher_check]
+        }
+    }
+    addModdingDependenciesTo sourceSets.worldcheck
+}
+
+processResources {
+    inputs.property 'version', version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: version }
+}
+
+// -Pbasins checks villages inside the companion biome mod's world. Build ../biomes first, or give its folder: -Pbasins=<path>.
+def basinsDir = project.hasProperty('basins') && project.property('basins') ? project.property('basins') : '../biomes'
+if (project.hasProperty('basins')) {
+    tasks.named('processWorldcheckResources') {
+        inputs.property 'basins', true
+        inputs.file "$basinsDir/src/worldtest/resources/data/minecraft/worldgen/world_preset/flat.json"
+        doLast {
+            copy {
+                from "$basinsDir/src/worldtest/resources/data/minecraft/worldgen/world_preset/flat.json"
+                into "$destinationDir/data/minecraft/worldgen/world_preset"
+            }
+        }
+    }
+}
+tasks.register('basinsMod', Sync) {
+    if (project.hasProperty('basins')) from("$basinsDir/build/libs") { include 'banded_basins-*.jar' }
+    // -Prust=<jar> checks the ruins with Rust & Rebar installed.
+    if (project.hasProperty('rust')) from(project.property('rust'))
+    into 'build/worldcheck/mods'
+}
+tasks.matching { it.name == 'prepareWorldcheckRun' }.configureEach { dependsOn 'basinsMod' }

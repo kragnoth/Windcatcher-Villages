@@ -1,0 +1,399 @@
+{
+  "type": "windcatcher_villages:village",
+  "biomes": "#windcatcher_villages:has_structure/capwood_hollow",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "centre": "cap_pond",
+  "rings": [
+    {
+      "kind": "cap_great",
+      "min": 1,
+      "max": 1,
+      "near": 27,
+      "far": 32
+    },
+    {
+      "kind": "cap_house",
+      "min": 4,
+      "max": 7,
+      "near": 26,
+      "far": 50
+    }
+  ],
+  "min_buildings": 3,
+  "max_slope": 5,
+  "paths": false,
+  "streams": 3,
+  "palette": {
+    "cap": [
+      {
+        "state": {
+          "Name": "minecraft:brown_mushroom_block",
+          "Properties": {
+            "down": "false",
+            "east": "true",
+            "north": "true",
+            "south": "true",
+            "up": "true",
+            "west": "true"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "cap_spot": [
+      {
+        "state": {
+          "Name": "minecraft:mushroom_stem"
+        },
+        "weight": 1
+      }
+    ],
+    "stem": [
+      {
+        "state": {
+          "Name": "minecraft:mushroom_stem"
+        },
+        "weight": 1
+      }
+    ],
+    "glow": [
+      {
+        "state": {
+          "Name": "minecraft:shroomlight"
+        },
+        "weight": 1
+      }
+    ],
+    "bowl_rim": [
+      {
+        "state": {
+          "Name": "minecraft:grass_block"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:moss_block"
+        },
+        "weight": 2
+      }
+    ],
+    "bowl_wall": [
+      {
+        "state": {
+          "Name": "minecraft:packed_mud"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:rooted_dirt"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 1
+      }
+    ],
+    "bowl_floor": [
+      {
+        "state": {
+          "Name": "minecraft:mud"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:muddy_mangrove_roots"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:packed_mud"
+        },
+        "weight": 2
+      }
+    ],
+    "plant": [
+      {
+        "state": {
+          "Name": "minecraft:fern"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:moss_carpet"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:brown_mushroom"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:red_mushroom"
+        },
+        "weight": 1
+      }
+    ],
+    "floor_wood": [
+      {
+        "state": {
+          "Name": "minecraft:dark_oak_planks"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:spruce_planks"
+        },
+        "weight": 1
+      }
+    ],
+    "seat": [
+      {
+        "state": {
+          "Name": "minecraft:spruce_stairs",
+          "Properties": {
+            "facing": "north"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "workstation": [
+      {
+        "state": {
+          "Name": "minecraft:loom"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:cartography_table"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:stonecutter"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:composter"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:smoker"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:fletching_table"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:lectern"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:cauldron"
+        },
+        "weight": 1
+      }
+    ],
+    "path": [
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:rooted_dirt"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:podzol"
+        },
+        "weight": 2
+      }
+    ],
+    "ground": [
+      {
+        "state": {
+          "Name": "minecraft:grass_block"
+        },
+        "weight": 5
+      },
+      {
+        "state": {
+          "Name": "minecraft:podzol"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:moss_block"
+        },
+        "weight": 1
+      }
+    ],
+    "fill": [
+      {
+        "state": {
+          "Name": "minecraft:dirt"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 1
+      }
+    ],
+    "stream_bed": [
+      {
+        "state": {
+          "Name": "minecraft:mud"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "minecraft:muddy_mangrove_roots"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:clay"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 1
+      }
+    ],
+    "stream_bank": [
+      {
+        "state": {
+          "Name": "minecraft:grass_block"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:mud"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:rooted_dirt"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:moss_block"
+        },
+        "weight": 1
+      }
+    ],
+    "stream_plant": [
+      {
+        "state": {
+          "Name": "minecraft:short_grass"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "minecraft:fern"
+        },
+        "weight": 3
+      }
+    ],
+    "crossing": [
+      {
+        "state": {
+          "Name": "minecraft:dark_oak_slab"
+        },
+        "weight": 1
+      }
+    ],
+    "spring_stone": [
+      {
+        "state": {
+          "Name": "minecraft:mossy_cobblestone"
+        },
+        "weight": 5
+      },
+      {
+        "state": {
+          "Name": "minecraft:cobblestone"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:mossy_stone_bricks"
+        },
+        "weight": 1
+      }
+    ],
+    "spring_slab": [
+      {
+        "state": {
+          "Name": "minecraft:mossy_cobblestone_slab"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:cobblestone_slab"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

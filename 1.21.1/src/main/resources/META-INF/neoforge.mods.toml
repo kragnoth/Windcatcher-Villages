@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "windcatcher_villages"
+version = "${version}"
+displayName = "Windcatcher Villages"
+authors = "Kragnoth"
+description = '''Windcatcher villages in the desert capwood hollows in damp woods, and ruins across the dry lands, generated as the world loads.'''
+
+[[dependencies.windcatcher_villages]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.windcatcher_villages]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+# Ruins use its blocks when it is installed, and vanilla ones when not.
+[[dependencies.windcatcher_villages]]
+modId = "rustandrebar"
+type = "optional"
+versionRange = "[3.6,)"
+ordering = "AFTER"
+side = "BOTH"
