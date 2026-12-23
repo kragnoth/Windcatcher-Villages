@@ -21,7 +21,9 @@ public enum Kind implements StringRepresentable {
     WASTE_TOWER("waste_tower", "gutted_tower", 13, 48),
     WASTE_MAST("waste_mast", "relay_mast", 14, 60),
     WASTE_CONTAINER("waste_container", "lost_containers", 9, 9),
-    WASTE_SCRAP("waste_scrap", "scrap_heap", 8, 10);
+    WASTE_SCRAP("waste_scrap", "scrap_heap", 8, 10),
+    WASTE_GARAGE("waste_garage", "roadside_garage", 16, 18),
+    WASTE_CAMP("waste_camp", "trader_camp", 12, 14);
 
     public static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 

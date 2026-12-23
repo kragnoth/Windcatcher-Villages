@@ -92,6 +92,17 @@ waste = {
     "pipe": [rr("rusted_pipe", "polished_basalt", axis="y")],
     "container": [rr("red_container_wall", "red_terracotta"), rr("blue_container_wall", "cyan_terracotta"), rr("green_container_wall", "green_terracotta")],
     "rubble": [rr("weathered_concrete", "cobblestone", 3), st("gravel", 3), rr("rebar_concrete", "andesite", 1), rr("rusted_plating", "brown_terracotta", 1)],
+    "asphalt": [st("gray_concrete", 4), st("black_concrete", 2), st("cyan_terracotta", 1), st("cobbled_deepslate", 1)],
+    "slab": [rr("weathered_concrete", "light_gray_concrete", 4), rr("rebar_concrete", "andesite", 1)],
+    "yard": [st("packed_mud", 3), st("coarse_dirt", 3), rr("weathered_concrete", "andesite", 1)],
+    "siding": [st("white_concrete", 3), st("light_gray_concrete", 2), rr("rusted_plating", "brown_terracotta", 1)],
+    "trim": [rr("red_oxide_plating", "red_terracotta", 4), rr("rusted_plating", "orange_terracotta", 1)],
+    "fence": [rr("chain_link_fence", "iron_bars")],
+    "pump": [rr("industrial_blue_plating", "white_terracotta")],
+    "tyre": [st("black_concrete")],
+    "car": [rr("industrial_blue_plating", "cyan_terracotta"), rr("olive_drab_plating", "green_terracotta"), rr("red_oxide_plating", "red_terracotta")],
+    "sign_board": [rr("rusted_plating", "brown_terracotta", 1), rr("riveted_rusted_plating", "brown_terracotta", 1)],
+    "sign_mark": [st("yellow_concrete")],
     "dish": [st("smooth_quartz")],
     "pole": [st("spruce_fence")],
     "awning": [st("orange_wool", 2), st("white_wool", 1)],
@@ -108,6 +119,14 @@ waste = {
     "fill": [st("sandstone")],
     "path": [st("gravel")],
 }
+
+def vein(name, raw=None, deep=True):
+    """Mostly ore, with a few solid raw blocks where the metal has them."""
+    return [st(("deepslate_" if deep else "") + name + "_ore", 12)] + ([st(raw, 1)] if raw else [])
+pit = {**waste, "spoil": [st("gravel", 1), st("cobblestone", 2), st("coarse_dirt", 1), st("moss_block", 1), st("tuff", 2)]}
+for metal, raw in {"coal": None, "copper": "raw_copper_block", "iron": "raw_iron_block", "gold": "raw_gold_block", "redstone": None, "lapis": None, "diamond": None}.items():
+    pit[metal + "_ore"] = vein(metal, raw, False)
+    pit[metal + "_deep"] = vein(metal, raw)
 
 def village(name, centre, rings, palette, paths, minimum, streams=0, where=None):
     write(f"data/windcatcher_villages/worldgen/structure/{name}.json", {
@@ -137,8 +156,10 @@ biomes("capwood_hollow", "minecraft:swamp", "minecraft:old_growth_spruce_taiga",
 
 RUINS = {"leaning_stack": "waste_stack", "gutted_tower": "waste_tower", "relay_mast": "waste_mast"}
 WRECKS = {"lost_containers": "waste_container", "scrap_heap": "waste_scrap"}
-for name, kind in {**RUINS, **WRECKS}.items():
-    village(name, kind, [], waste, False, 0, where="wasteland")
+STOPS = {"roadside_garage": "waste_garage", "trader_camp": "waste_camp"}
+YARD = {"roadside_garage": [ring("waste_container", 0, 1, 27, 34), ring("waste_scrap", 1, 2, 26, 34)]}
+for name, kind in {**RUINS, **WRECKS, **STOPS}.items():
+    village(name, kind, YARD.get(name, []), waste, False, 0, where="wasteland")
 biomes("wasteland", "minecraft:desert", "minecraft:badlands", *({"id": "banded_basins:" + b, "required": False}
        for b in ("tan_basin", "cream_dunes", "ember_flats", "sage_steppe")))
 
@@ -148,8 +169,14 @@ def scatter(name, members, spacing, separation, salt, clear):
         "placement": {"type": "windcatcher_villages:clear_spread", "spacing": spacing, "separation": separation, "salt": salt,
                       "keep_clear": [{"set": s, "chunks": n} for s, n in clear.items()]}})
 VILLAGES = {"minecraft:villages": 7, "windcatcher_villages:windcatcher_village": 6}
-scatter("wasteland_landmarks", RUINS, 20, 9, 548120377, VILLAGES)
-scatter("wasteland_wrecks", WRECKS, 8, 4, 1907745120, {**VILLAGES, "windcatcher_villages:wasteland_landmarks": 2})
+scatter("wasteland_landmarks", RUINS, 20, 9, 548120377, {**VILLAGES, "windcatcher_villages:open_quarry": 7})
+write("data/windcatcher_villages/worldgen/structure/open_quarry.json", {
+    "type": "windcatcher_villages:quarry", "biomes": "#windcatcher_villages:has_structure/wasteland", "spawn_overrides": {},
+    "step": "surface_structures", "terrain_adaptation": "none", "max_depth": 70, "max_slope": 22, "palette": pit})
+scatter("open_quarry", ["open_quarry"], 64, 28, 390417755, {"minecraft:villages": 9, "windcatcher_villages:windcatcher_village": 9})
+NEAR = {**VILLAGES, "windcatcher_villages:open_quarry": 7, "windcatcher_villages:wasteland_landmarks": 3}
+scatter("wasteland_stops", STOPS, 26, 10, 66120943, NEAR)
+scatter("wasteland_wrecks", WRECKS, 8, 4, 1907745120, {**NEAR, "windcatcher_villages:wasteland_landmarks": 2, "windcatcher_villages:wasteland_stops": 4})
 
 def item(name, weight, lo=1, hi=1):
     e = {"type": "minecraft:item", "name": "minecraft:" + name, "weight": weight}
@@ -161,6 +188,11 @@ write("data/windcatcher_villages/loot_table/chests/wasteland_cache.json", {"type
         item("iron_nugget", 10, 4, 14), item("iron_ingot", 8, 1, 5), item("copper_ingot", 8, 2, 8), item("redstone", 7, 2, 8),
         item("coal", 7, 2, 7), item("leather", 5, 1, 3), item("gunpowder", 5, 1, 4), item("dried_kelp", 5, 2, 6), item("glass_bottle", 4, 1, 3),
         item("gold_ingot", 4, 1, 3), item("bucket", 3), item("compass", 2), item("iron_pickaxe", 2), item("diamond", 1, 1, 2)]}]})
+write("data/windcatcher_villages/loot_table/chests/quarry_cache.json", {"type": "minecraft:chest", "pools": [{
+    "rolls": {"type": "minecraft:uniform", "min": 5, "max": 9}, "bonus_rolls": 0, "entries": [
+        item("raw_iron", 9, 4, 12), item("raw_copper", 9, 6, 18), item("raw_gold", 6, 2, 8), item("coal", 8, 6, 16), item("redstone", 6, 4, 14),
+        item("rail", 5, 4, 16), item("powered_rail", 3, 2, 6), item("tnt", 4, 1, 4), item("iron_pickaxe", 4), item("diamond", 3, 1, 3),
+        item("diamond_pickaxe", 1), item("bread", 5, 1, 4)]}]})
 write("data/windcatcher_villages/loot_table/chests/village_store.json", {"type": "minecraft:chest", "pools": [{
     "rolls": {"type": "minecraft:uniform", "min": 3, "max": 7}, "bonus_rolls": 0, "entries": [
         item("bread", 10, 1, 4), item("clay_ball", 8, 2, 6), item("brown_mushroom", 8, 1, 5), item("string", 6, 1, 4),

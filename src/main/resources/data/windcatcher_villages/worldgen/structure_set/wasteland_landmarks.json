@@ -26,6 +26,10 @@
       {
         "set": "windcatcher_villages:windcatcher_village",
         "chunks": 6
+      },
+      {
+        "set": "windcatcher_villages:open_quarry",
+        "chunks": 7
       }
     ]
   }

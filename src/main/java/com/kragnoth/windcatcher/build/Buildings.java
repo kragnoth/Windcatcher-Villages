@@ -24,6 +24,8 @@ public final class Buildings {
             case WASTE_MAST -> waste.mast();
             case WASTE_CONTAINER -> waste.containers();
             case WASTE_SCRAP -> waste.scrap();
+            case WASTE_GARAGE -> waste.garage();
+            case WASTE_CAMP -> waste.traderCamp();
         }
         if (kind.getSerializedName().startsWith("waste_")) canvas.settle();
         return canvas;

@@ -295,6 +295,141 @@ final class WasteBuilder {
         bank(random.nextDouble() * Math.PI * 2, 4, 3, 2);
     }
 
+    /** A filling station by a road that is no longer there. Ladders behind the workshop lead to a camp on the canopy. */
+    void garage() {
+        for (int x = -13; x <= 13; x++) {
+            for (int z = -13; z <= 13; z++) {
+                double d = Math.hypot(x - 1, z - 2) + c.chance(x >> 1, 0, z >> 1, 61) * 3;
+                if (d < 11.5 && Math.hypot(x, z) <= level && c.chance(x >> 1, 1, z >> 1, 62) > 0.08F) c.set(x, 0, z, "asphalt");
+            }
+        }
+        // Workshop, open to the front.
+        for (int x = -11; x <= -4; x++) {
+            for (int z = -3; z <= 4; z++) {
+                boolean ex = x == -11 || x == -4, ez = z == -3 || z == 4;
+                c.set(x, 0, z, "slab");
+                c.set(x, 5, z, "plate");
+                for (int y = 1; y <= 4; y++) {
+                    if (!ex && !ez) c.air(x, y, z);
+                    else if (ex && ez) c.set(x, y, z, "column");
+                    else if (z == 4 && x >= -9 && x <= -6 && y < 4) c.air(x, y, z);
+                    else if (ex && y == 3 && Math.abs(z) < 2) c.set(x, y, z, "window");
+                    else c.set(x, y, z, y == 4 ? "stripe" : "siding");
+                }
+            }
+        }
+        store(-10, 1, -2);
+        c.set(-9, 1, -2, Blocks.CRAFTING_TABLE.defaultBlockState());
+        c.set(-8, 1, -2, Blocks.SMITHING_TABLE.defaultBlockState());
+        c.set(-5, 1, -2, "drum");
+        c.set(-5, 1, -1, "drum");
+        c.set(-10, 1, 2, "crate");
+        c.set(-10, 2, 2, "crate");
+        c.set(-10, 1, 1, "crate");
+        c.attach(-7, 4, 1, "lamp", Direction.DOWN);
+
+        // Canopy on four thick posts.
+        for (int px : new int[] {-1, 8}) for (int pz : new int[] {-1, 6}) {
+            for (int x = 0; x <= 1; x++) for (int z = 0; z <= 1; z++) for (int y = 0; y <= 7; y++) c.set(px + x, y, pz + z, "concrete");
+        }
+        for (int x = -3; x <= 11; x++) {
+            for (int z = -3; z <= 9; z++) {
+                boolean rim = x == -3 || x == 11 || z == -3 || z == 9;
+                c.set(x, 8, z, rim ? "trim" : "slab");
+                if (!rim) continue;
+                c.set(x, 7, z, "trim");
+                if (x == -3 && z == 0) continue;
+                c.set(x, 9, z, "trim");
+                c.set(x, 10, z, "fence");
+            }
+        }
+        c.set(-3, 6, 0, "concrete");
+        for (int y = 1; y <= 5; y++) c.attach(-8, y, -4, "ladder", Direction.NORTH);
+        for (int y = 6; y <= 8; y++) c.attach(-4, y, 0, "ladder", Direction.WEST);
+        c.attach(4, 7, 3, "lamp", Direction.DOWN);
+        for (int[] at : new int[][] {{0, 5, 1}, {9, 5, 1}}) c.attach(at[0], at[1], at[2], "lamp", Direction.SOUTH);
+        camp(1, 9, -1);
+
+        // Pumps on their island.
+        for (int x = 2; x <= 6; x++) for (int z = 2; z <= 3; z++) c.set(x, 0, z, "slab");
+        for (int x : new int[] {3, 5}) {
+            c.set(x, 1, 2, "trim");
+            c.set(x, 2, 2, "pump");
+        }
+        car(6, 11, random.nextInt(3));
+        // The sign: an arrow pointing down at the place.
+        String[] arrow = {".......", "...#...", ".#####.", "..###..", "...#..."};
+        for (int x = -9; x <= -8; x++) for (int y = 0; y <= 9; y++) c.set(x, y, 9, "column");
+        for (int row = 0; row < arrow.length; row++) {
+            for (int i = 0; i < 7; i++) {
+                if (c.chance(i, row, 0, 63) < 0.06F) continue;
+                c.set(-12 + i, 14 - row, 9, arrow[row].charAt(i) == '#' ? "sign_mark" : "sign_board");
+            }
+        }
+        rubble(10, -7, 2.5, 2);
+        bank(-Math.PI / 2, 6, 5, 2);
+    }
+
+    /** Nose along x, five long and three wide. One wheel is always gone. */
+    private void car(int cx, int cz, int colour) {
+        BlockState paint = c.palette.nth("car", colour);
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -1; z <= 1; z++) {
+                boolean wheel = Math.abs(x) == 2 && z != 0;
+                if (wheel) c.set(cx + x, 1, cz + z, x == 2 && z == 1 ? "rubble" : "tyre");
+                else c.set(cx + x, 1, cz + z, paint);
+                if (Math.abs(x) <= 1) c.set(cx + x, 2, cz + z, z == 0 && x == 0 ? "core" : "window");
+                else if (z == 0 || c.chance(cx + x, 2, cz + z, 64) > 0.3F) c.set(cx + x, 2, cz + z, paint);
+            }
+        }
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) if (c.chance(x, 3, z, 65) > 0.2F) c.set(cx + x, 3, cz + z, paint);
+    }
+
+    /** Awning, fire, seats and a trader, on any floor at {@code y - 1}. Takes 8 by 5 blocks from the given corner. */
+    private void camp(int x0, int y, int z0) {
+        for (int x = 0; x <= 3; x += 3) for (int z = 0; z <= 3; z += 3) for (int up = 0; up <= 1; up++) c.set(x0 + x, y + up, z0 + z, "pole");
+        for (int x = 0; x <= 3; x++) for (int z = 0; z <= 3; z++) c.set(x0 + x, y + 2, z0 + z, "awning");
+        store(x0 + 1, y, z0);
+        c.set(x0 + 2, y, z0, "crate");
+        c.attach(x0 + 6, y, z0 + 2, "fire", Direction.UP);
+        c.set(x0 + 6, y, z0 + 4, seat(Direction.SOUTH));
+        c.set(x0 + 6, y, z0, seat(Direction.NORTH));
+        c.trader(x0 + 2, y, z0 + 2);
+    }
+
+    /** {@code back} is the side the backrest is on. */
+    private static BlockState seat(Direction back) {
+        return Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, back);
+    }
+
+    /** A ring of whatever could be dragged here, with one way in. */
+    void traderCamp() {
+        for (int x = -9; x <= 9; x++) {
+            for (int z = -9; z <= 9; z++) {
+                double d = Math.hypot(x, z);
+                if (d + c.chance(x >> 1, 0, z >> 1, 71) * 2 < 9) c.set(x, 0, z, "yard");
+                if (d <= 7.9 || d > 8.9 || Math.abs(x) <= 1 && z > 0) continue;
+                c.set(x, 0, z, "slab");
+                float part = c.chance((int) Math.floor((Math.atan2(z, x) + Math.PI) * 2.6), 0, 0, 72);
+                String made = part < 0.4F ? "fence" : part < 0.75F ? "hull" : "crate";
+                c.set(x, 1, z, made);
+                if (part < 0.4F || c.chance(x, 2, z, 73) < 0.6F) c.set(x, 2, z, made);
+            }
+        }
+        for (int x = -2; x <= 2; x += 4) {
+            for (int y = 0; y <= 4; y++) c.set(x, y, 8, "column");
+            c.attach(x, 5, 8, "lamp", Direction.UP);
+        }
+        for (int x = -6; x <= 6; x++) for (int z = -1; z <= 4; z++) if (Math.hypot(x, z) < 7.5) c.set(x, 0, z, "slab");
+        box(variant, 0, -4, true);
+        camp(-5, 1, 0);
+        for (int y = 0; y <= 9; y++) c.set(5, y, -1, "column");
+        c.set(5, 10, -1, "core");
+        c.attach(5, 11, -1, "beacon", Direction.UP);
+        for (int x = 3; x <= 4; x++) for (int y = 8; y <= 9; y++) c.set(x, y, -1, "awning");
+        bank(Math.PI, 9.5, 3, 2);
+    }
+
     private void store(int x, int y, int z) {
         c.loot(x, y, z, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         c.air(x, y + 1, z);

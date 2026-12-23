@@ -160,6 +160,10 @@ public class BuildingPiece extends StructurePiece {
             BlockPos at = centre.offset(canvas.resident.rotate(rotation));
             if (box.isInside(at)) settle(level, at);
         }
+        if (canvas.trader != null) {
+            BlockPos at = centre.offset(canvas.trader.rotate(rotation));
+            if (box.isInside(at)) openShop(level, at);
+        }
     }
 
     /** A chunk next door may already have grown plants here, on soil this building has since replaced. */
@@ -176,10 +180,21 @@ public class BuildingPiece extends StructurePiece {
     static void uproot(WorldGenLevel level, BlockPos.MutableBlockPos p, int x, int z, int from, int to) {
         for (int y = from; y <= to; y++) {
             BlockState state = level.getBlockState(p.set(x, y, z));
-            if (!state.isAir() && state.canBeReplaced() && state.getFluidState().isEmpty() && !state.canSurvive(level, p)) {
+            if (!state.isAir() && (state.canBeReplaced() || state.is(Blocks.LILY_PAD)) && state.getFluidState().isEmpty() && !state.canSurvive(level, p)) {
                 level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
             }
         }
+    }
+
+    private void openShop(WorldGenLevel level, BlockPos at) {
+        var trader = EntityType.WANDERING_TRADER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+        if (trader == null) return;
+        trader.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+        trader.setPersistenceRequired();
+        trader.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.STRUCTURE, null);
+        // No leaving after two days, unlike the ones that walk in on their own.
+        trader.setDespawnDelay(0);
+        level.addFreshEntityWithPassengers(trader);
     }
 
     private static boolean joins(BlockState state) {
@@ -235,11 +250,11 @@ public class BuildingPiece extends StructurePiece {
                     level.setBlock(p.set(x, target, z), skin, 2);
                 }
                 // Over a cave the ground may be a thin sheet of sand that would drop at the first touch, so hold it up.
-                int low = target - 1;
-                while (low > target - 8 && level.getBlockState(p.set(x, low, z)).getBlock() instanceof FallingBlock) low--;
-                BlockState under = level.getBlockState(p.set(x, low, z));
-                if (under.isAir() || under.canBeReplaced()) {
-                    level.setBlock(p.set(x, Math.min(low + 1, target - 1), z), palette.pick("fill", 0), 2);
+                for (int y = target; y > centre.getY() - BELOW; y--) {
+                    if (!(level.getBlockState(p.set(x, y, z)).getBlock() instanceof FallingBlock)) continue;
+                    if (!FallingBlock.isFree(level.getBlockState(p.set(x, y - 1, z)))) continue;
+                    // The surface keeps its look and gets a block underneath; anything lower is swapped for solid ground.
+                    level.setBlock(p.set(x, y == target ? y - 1 : y, z), palette.pick("fill", 0), 2);
                 }
             }
         }

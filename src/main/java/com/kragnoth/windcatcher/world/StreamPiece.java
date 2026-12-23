@@ -179,6 +179,21 @@ public class StreamPiece extends StructurePiece {
         for (List<Point> arm : arms) {
             if (arm.getLast().half() == StreamPlanner.POOL) spring(level, box, palette, water, arm);
         }
+        dryCane(level, box, water, p);
+    }
+
+    /** Wild cane whose water the banks have covered. Looks one block past the chunk, as the cane may stand next door. */
+    private void dryCane(WorldGenLevel level, BoundingBox box, Map<Long, Water> water, BlockPos.MutableBlockPos p) {
+        for (int x = Math.max(box.minX() - 1, boundingBox.minX()); x <= Math.min(box.maxX() + 1, boundingBox.maxX()); x++) {
+            for (int z = Math.max(box.minZ() - 1, boundingBox.minZ()); z <= Math.min(box.maxZ() + 1, boundingBox.maxZ()); z++) {
+                // Our own cane may be waiting for water that the next chunk has yet to draw.
+                if (water.containsKey(key(x + 1, z)) || water.containsKey(key(x - 1, z)) || water.containsKey(key(x, z + 1)) || water.containsKey(key(x, z - 1))) continue;
+                for (int y = boundingBox.minY(); y <= boundingBox.maxY() + 4; y++) {
+                    BlockState state = level.getBlockState(p.set(x, y, z));
+                    if (state.is(Blocks.SUGAR_CANE) && !state.canSurvive(level, p)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
     }
 
     /** A low mossy arch at the far side of an end pool: an opening three wide, with the water running in under it. */

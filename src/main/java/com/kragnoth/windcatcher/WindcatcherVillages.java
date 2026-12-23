@@ -3,6 +3,8 @@ package com.kragnoth.windcatcher;
 import com.kragnoth.windcatcher.world.BuildingPiece;
 import com.kragnoth.windcatcher.world.ClearSpreadPlacement;
 import com.kragnoth.windcatcher.world.PathPiece;
+import com.kragnoth.windcatcher.world.QuarryPiece;
+import com.kragnoth.windcatcher.world.QuarryStructure;
 import com.kragnoth.windcatcher.world.StreamPiece;
 import com.kragnoth.windcatcher.world.VillageStructure;
 import net.minecraft.core.registries.Registries;
@@ -35,6 +37,11 @@ public final class WindcatcherVillages {
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> STREAM =
         PIECES.register("stream", () -> (StructurePieceType.ContextlessType) StreamPiece::new);
+
+    public static final DeferredHolder<StructureType<?>, StructureType<QuarryStructure>> QUARRY =
+        STRUCTURES.register("quarry", () -> () -> QuarryStructure.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> QUARRY_PIECE =
+        PIECES.register("quarry", () -> (StructurePieceType.ContextlessType) QuarryPiece::new);
 
     public WindcatcherVillages(IEventBus modBus) {
         STRUCTURES.register(modBus);

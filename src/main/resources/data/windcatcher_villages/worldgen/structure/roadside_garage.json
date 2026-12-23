@@ -1,0 +1,721 @@
+{
+  "type": "windcatcher_villages:village",
+  "biomes": "#windcatcher_villages:has_structure/wasteland",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "centre": "waste_garage",
+  "rings": [
+    {
+      "kind": "waste_container",
+      "min": 0,
+      "max": 1,
+      "near": 27,
+      "far": 34
+    },
+    {
+      "kind": "waste_scrap",
+      "min": 1,
+      "max": 2,
+      "near": 26,
+      "far": 34
+    }
+  ],
+  "min_buildings": 0,
+  "max_slope": 5,
+  "paths": false,
+  "streams": 0,
+  "palette": {
+    "stack": [
+      {
+        "state": {
+          "Name": "minecraft:deepslate_bricks"
+        },
+        "weight": 5,
+        "prefer": {
+          "Name": "rustandrebar:sooty_brick"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:cracked_deepslate_bricks"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:sooty_brick"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:polished_blackstone_bricks"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:firebrick"
+        }
+      }
+    ],
+    "floor": [
+      {
+        "state": {
+          "Name": "minecraft:stone"
+        },
+        "weight": 4,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:andesite"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 1
+      }
+    ],
+    "concrete": [
+      {
+        "state": {
+          "Name": "minecraft:light_gray_concrete"
+        },
+        "weight": 5,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:andesite"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:rebar_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:stone"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:breeze_block"
+        }
+      }
+    ],
+    "stripe": [
+      {
+        "state": {
+          "Name": "minecraft:orange_terracotta"
+        },
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:red_oxide_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:light_gray_concrete"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      }
+    ],
+    "column": [
+      {
+        "state": {
+          "Name": "minecraft:polished_deepslate"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_girder",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      }
+    ],
+    "leg": [
+      {
+        "state": {
+          "Name": "minecraft:polished_deepslate"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_girder",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      }
+    ],
+    "core": [
+      {
+        "state": {
+          "Name": "minecraft:chiseled_deepslate"
+        },
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:riveted_rusted_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:polished_deepslate"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "plate": [
+      {
+        "state": {
+          "Name": "minecraft:polished_deepslate"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:riveted_rusted_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "step": [
+      {
+        "state": {
+          "Name": "minecraft:weathered_cut_copper"
+        },
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:tread_plate"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:exposed_cut_copper"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "hull": [
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:corrugated_rusted_metal"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:weathered_cut_copper"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:rust_through_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:cyan_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:industrial_blue_plating"
+        }
+      }
+    ],
+    "rebar": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_mesh"
+        }
+      }
+    ],
+    "lattice": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_mesh"
+        }
+      }
+    ],
+    "window": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_mesh"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:gray_stained_glass_pane"
+        },
+        "weight": 2
+      }
+    ],
+    "pipe": [
+      {
+        "state": {
+          "Name": "minecraft:polished_basalt",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_pipe"
+        }
+      }
+    ],
+    "container": [
+      {
+        "state": {
+          "Name": "minecraft:red_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:red_container_wall"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:cyan_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:blue_container_wall"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:green_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:green_container_wall"
+        }
+      }
+    ],
+    "rubble": [
+      {
+        "state": {
+          "Name": "minecraft:cobblestone"
+        },
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:andesite"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "asphalt": [
+      {
+        "state": {
+          "Name": "minecraft:gray_concrete"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "minecraft:black_concrete"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:cyan_terracotta"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "weight": 1
+      }
+    ],
+    "slab": [
+      {
+        "state": {
+          "Name": "minecraft:light_gray_concrete"
+        },
+        "weight": 4,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:andesite"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_concrete"
+        }
+      }
+    ],
+    "yard": [
+      {
+        "state": {
+          "Name": "minecraft:packed_mud"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:andesite"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      }
+    ],
+    "siding": [
+      {
+        "state": {
+          "Name": "minecraft:white_concrete"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:light_gray_concrete"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "trim": [
+      {
+        "state": {
+          "Name": "minecraft:red_terracotta"
+        },
+        "weight": 4,
+        "prefer": {
+          "Name": "rustandrebar:red_oxide_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:orange_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      }
+    ],
+    "fence": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:chain_link_fence"
+        }
+      }
+    ],
+    "pump": [
+      {
+        "state": {
+          "Name": "minecraft:white_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:industrial_blue_plating"
+        }
+      }
+    ],
+    "tyre": [
+      {
+        "state": {
+          "Name": "minecraft:black_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "car": [
+      {
+        "state": {
+          "Name": "minecraft:cyan_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:industrial_blue_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:green_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:olive_drab_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:red_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:red_oxide_plating"
+        }
+      }
+    ],
+    "sign_board": [
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:brown_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:riveted_rusted_plating"
+        }
+      }
+    ],
+    "sign_mark": [
+      {
+        "state": {
+          "Name": "minecraft:yellow_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "dish": [
+      {
+        "state": {
+          "Name": "minecraft:smooth_quartz"
+        },
+        "weight": 1
+      }
+    ],
+    "pole": [
+      {
+        "state": {
+          "Name": "minecraft:spruce_fence"
+        },
+        "weight": 1
+      }
+    ],
+    "awning": [
+      {
+        "state": {
+          "Name": "minecraft:orange_wool"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:white_wool"
+        },
+        "weight": 1
+      }
+    ],
+    "crate": [
+      {
+        "state": {
+          "Name": "minecraft:spruce_planks"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rotting_wooden_crate"
+        }
+      }
+    ],
+    "drum": [
+      {
+        "state": {
+          "Name": "minecraft:cauldron"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_drum",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      }
+    ],
+    "lamp_down": [
+      {
+        "state": {
+          "Name": "minecraft:lantern",
+          "Properties": {
+            "hanging": "true"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:caged_lamp"
+        }
+      }
+    ],
+    "lamp_up": [
+      {
+        "state": {
+          "Name": "minecraft:lantern"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:caged_lamp"
+        }
+      }
+    ],
+    "lamp_wall": [
+      {
+        "state": {
+          "Name": "minecraft:wall_torch"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:caged_lamp"
+        }
+      }
+    ],
+    "ladder_wall": [
+      {
+        "state": {
+          "Name": "minecraft:ladder"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_rung_ladder"
+        }
+      }
+    ],
+    "beacon_up": [
+      {
+        "state": {
+          "Name": "minecraft:lightning_rod"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:mast_warning_lamp"
+        }
+      }
+    ],
+    "fire_up": [
+      {
+        "state": {
+          "Name": "minecraft:campfire"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:burning_barrel"
+        }
+      }
+    ],
+    "ground": [
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 1
+      }
+    ],
+    "fill": [
+      {
+        "state": {
+          "Name": "minecraft:sandstone"
+        },
+        "weight": 1
+      }
+    ],
+    "path": [
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -22,6 +22,8 @@ public final class Canvas {
     /** Cells filled with whatever the ground is made of here. */
     public final Set<BlockPos> drift = new java.util.LinkedHashSet<>();
     public BlockPos resident;
+    /** Where a wandering trader has set up shop. */
+    public BlockPos trader;
     private int ox, oy, oz;
 
     public Canvas(Palette palette, long seed) {
@@ -112,6 +114,10 @@ public final class Canvas {
         }
         blocks.entrySet().removeIf(e -> !e.getValue().isAir() && !held.contains(e.getKey()));
         loot.retainAll(held);
+    }
+
+    public void trader(int x, int y, int z) {
+        trader = at(x, y, z);
     }
 
     public long hash(int x, int y, int z, int salt) {
