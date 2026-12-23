@@ -30,6 +30,9 @@ jobs:
           - { name: every building, world: basins, rust: true, seed: 9, check: many }
           - { name: Basins world, world: basins, rust: true, seed: 4242, check: all }
           - { name: Basins world, world: basins, rust: false, seed: 7, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 11, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 21, check: all }
+          - { name: Basins world, world: basins, rust: false, seed: 99, check: all }
           - { name: normal world, world: normal, rust: false, seed: 4, check: stops }
           - { name: normal world, world: normal, rust: true, seed: 9, check: stops }
     name: ${{ matrix.dir }} ${{ matrix.run.name }}, seed ${{ matrix.run.seed }}${{ matrix.run.rust && ', Rust & Rebar' || '' }}
