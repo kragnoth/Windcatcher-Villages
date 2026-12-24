@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "nin",
+  "i#i",
+  "nin"
+ ],
+ "key": {
+  "i": "minecraft:iron_ingot",
+  "n": "minecraft:iron_nugget",
+  "#": "minecraft:andesite"
+ },
+ "result": {
+  "id": "windcatcher_villages:riveted_steel_plating",
+  "count": 16
+ }
+}

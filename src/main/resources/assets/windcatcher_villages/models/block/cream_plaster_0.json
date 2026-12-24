@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "windcatcher_villages:block/cream_plaster_0"
+ }
+}

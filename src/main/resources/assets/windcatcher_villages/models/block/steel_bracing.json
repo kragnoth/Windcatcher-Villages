@@ -1,0 +1,92 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "windcatcher_villages:block/rusted_girder",
+  "g": "windcatcher_villages:block/rusted_girder",
+  "t": "windcatcher_villages:block/rusted_girder",
+  "f": "windcatcher_villages:block/rusted_flange",
+  "rv": "windcatcher_villages:block/rusted_rivet",
+  "y": "windcatcher_villages:block/crane_hook",
+  "i": "windcatcher_villages:block/mast_insulator",
+  "l": "windcatcher_villages:block/mast_warning_lamp"
+ },
+ "elements": [
+  {
+   "from": [
+    6.8,
+    6.8,
+    -3.3
+   ],
+   "to": [
+    9.2,
+    9.2,
+    19.3
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   },
+   "faces": {
+    "up": {
+     "texture": "#g",
+     "uv": [
+      4.0,
+      6.0,
+      4.3,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "#g",
+     "uv": [
+      4.0,
+      6.0,
+      4.3,
+      8.0
+     ]
+    },
+    "north": {
+     "texture": "#g",
+     "uv": [
+      4.0,
+      6.0,
+      4.3,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "#g",
+     "uv": [
+      4.0,
+      6.0,
+      4.3,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "#g",
+     "uv": [
+      4.0,
+      6.0,
+      6.0,
+      6.3
+     ]
+    },
+    "west": {
+     "texture": "#g",
+     "uv": [
+      4.0,
+      6.0,
+      6.0,
+      6.3
+     ]
+    }
+   }
+  }
+ ]
+}

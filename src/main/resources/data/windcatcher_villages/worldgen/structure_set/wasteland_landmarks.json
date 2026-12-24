@@ -11,12 +11,24 @@
     {
       "structure": "windcatcher_villages:relay_mast",
       "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:lost_pumping_station",
+      "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:stranded_rig",
+      "weight": 2
+    },
+    {
+      "structure": "windcatcher_villages:stranded_ship",
+      "weight": 2
     }
   ],
   "placement": {
     "type": "windcatcher_villages:clear_spread",
-    "spacing": 20,
-    "separation": 9,
+    "spacing": 18,
+    "separation": 8,
     "salt": 548120377,
     "keep_clear": [
       {
@@ -30,6 +42,10 @@
       {
         "set": "windcatcher_villages:open_quarry",
         "chunks": 7
+      },
+      {
+        "set": "windcatcher_villages:power_line",
+        "chunks": 4
       }
     ]
   }

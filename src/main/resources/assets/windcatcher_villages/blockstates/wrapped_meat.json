@@ -1,0 +1,42 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_2"
+   },
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_3"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_2",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_3",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_2",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_3",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_2",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/wrapped_meat_3",
+    "y": 270
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "scs",
+  "cbc",
+  "scs"
+ ],
+ "key": {
+  "s": "minecraft:sand",
+  "c": "minecraft:clay_ball",
+  "b": "minecraft:bone_meal"
+ },
+ "result": {
+  "id": "windcatcher_villages:cream_plaster",
+  "count": 8
+ }
+}

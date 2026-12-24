@@ -1,0 +1,29 @@
+{
+ "parent": "minecraft:block/block",
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    -0.04
+   ],
+   "to": [
+    3,
+    16,
+    -0.04
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ct",
+     "uv": [
+      12,
+      1,
+      12.75,
+      3
+     ],
+     "cullface": "north"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,518 @@
+{
+ "format_version": "1.9.0",
+ "render_type": "minecraft:cutout",
+ "texture_size": [
+  32,
+  32
+ ],
+ "textures": {
+  "awning": "#awning",
+  "particle": "#particle"
+ },
+ "elements": [
+  {
+   "name": "top",
+   "from": [
+    0,
+    11.97659,
+    0.80031
+   ],
+   "to": [
+    16,
+    12.97659,
+    16.80031
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     12.47659,
+     8.80031
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      8,
+      0.5
+     ],
+     "texture": "#awning"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      8,
+      0.5
+     ],
+     "texture": "#awning"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      8,
+      0.5
+     ],
+     "texture": "#awning"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      8,
+      0.5
+     ],
+     "texture": "#awning"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#awning"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#awning"
+    }
+   }
+  },
+  {
+   "name": "hanging",
+   "from": [
+    0,
+    3.87707,
+    1.21793
+   ],
+   "to": [
+    16,
+    9.87707,
+    1.21793
+   ],
+   "rotation": {
+    "angle": 0,
+    "axis": "y",
+    "origin": [
+     0,
+     0.87707,
+     0.21793
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      8,
+      8,
+      11
+     ],
+     "texture": "#awning"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0,
+      3
+     ],
+     "texture": "#awning"
+    },
+    "south": {
+     "uv": [
+      0,
+      8,
+      8,
+      11
+     ],
+     "texture": "#awning"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0,
+      3
+     ],
+     "texture": "#awning"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      8,
+      0
+     ],
+     "texture": "#awning"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      8,
+      0
+     ],
+     "texture": "#awning"
+    }
+   }
+  },
+  {
+   "from": [
+    -0.05,
+    7.87707,
+    1.26793
+   ],
+   "to": [
+    16.075,
+    9.87707,
+    3.26793
+   ],
+   "rotation": {
+    "angle": 0,
+    "axis": "y",
+    "origin": [
+     0,
+     0.87707,
+     -0.78207
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      8,
+      0,
+      16,
+      1
+     ],
+     "texture": "#awning"
+    },
+    "east": {
+     "uv": [
+      8,
+      0,
+      9,
+      1
+     ],
+     "texture": "#awning"
+    },
+    "south": {
+     "uv": [
+      8,
+      0,
+      16,
+      1
+     ],
+     "texture": "#awning"
+    },
+    "west": {
+     "uv": [
+      8,
+      0,
+      9,
+      1
+     ],
+     "texture": "#awning"
+    },
+    "up": {
+     "uv": [
+      8,
+      0,
+      16,
+      1
+     ],
+     "texture": "#awning"
+    },
+    "down": {
+     "uv": [
+      8,
+      0,
+      16,
+      1
+     ],
+     "texture": "#awning"
+    }
+   }
+  },
+  {
+   "name": "hanging_side_left",
+   "from": [
+    0,
+    7.87707,
+    3.21793
+   ],
+   "to": [
+    0,
+    8.87707,
+    19.21793
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     0,
+     4.87707,
+     2.21793
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      4.25,
+      4,
+      5.75
+     ],
+     "texture": "#awning"
+    },
+    "east": {
+     "uv": [
+      0,
+      5.25,
+      4,
+      5.5
+     ],
+     "texture": "#awning"
+    },
+    "south": {
+     "uv": [
+      0,
+      4,
+      4,
+      5.5
+     ],
+     "texture": "#awning"
+    },
+    "west": {
+     "uv": [
+      0,
+      5.25,
+      4,
+      5.5
+     ],
+     "texture": "#awning"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "texture": "#awning"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "texture": "#awning"
+    }
+   }
+  },
+  {
+   "name": "hanging_side_right",
+   "from": [
+    16,
+    7.87707,
+    3.21793
+   ],
+   "to": [
+    16,
+    8.87707,
+    19.21793
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     16,
+     4.87707,
+     2.21793
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      4.25,
+      4,
+      5.75
+     ],
+     "texture": "#awning"
+    },
+    "east": {
+     "uv": [
+      0,
+      5.25,
+      4,
+      5.5
+     ],
+     "texture": "#awning"
+    },
+    "south": {
+     "uv": [
+      0,
+      4,
+      4,
+      5.5
+     ],
+     "texture": "#awning"
+    },
+    "west": {
+     "uv": [
+      0,
+      5.25,
+      4,
+      5.5
+     ],
+     "texture": "#awning"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "texture": "#awning"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "texture": "#awning"
+    }
+   }
+  }
+ ],
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    90,
+    45,
+    -22.5
+   ],
+   "translation": [
+    -0.75,
+    1.75,
+    -3.25
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    90,
+    45,
+    -22.5
+   ],
+   "translation": [
+    -0.75,
+    1.75,
+    -3.25
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "ground": {
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "gui": {
+   "rotation": [
+    30,
+    -135,
+    0
+   ],
+   "translation": [
+    0,
+    -2.75,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    -180,
+    0
+   ],
+   "translation": [
+    0,
+    13,
+    7
+   ]
+  },
+  "fixed": {
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "on_shelf": {
+   "rotation": [
+    0,
+    -180,
+    0
+   ]
+  }
+ }
+}

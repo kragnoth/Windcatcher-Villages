@@ -1,0 +1,24 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "windcatcher_villages:block/weathered_concrete_0"
+   },
+   {
+    "model": "windcatcher_villages:block/weathered_concrete_1"
+   },
+   {
+    "model": "windcatcher_villages:block/weathered_concrete_2"
+   },
+   {
+    "model": "windcatcher_villages:block/weathered_concrete_3"
+   },
+   {
+    "model": "windcatcher_villages:block/weathered_concrete_4"
+   },
+   {
+    "model": "windcatcher_villages:block/weathered_concrete_5"
+   }
+  ]
+ }
+}

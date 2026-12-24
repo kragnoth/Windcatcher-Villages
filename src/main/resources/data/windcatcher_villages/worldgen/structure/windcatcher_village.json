@@ -44,19 +44,19 @@
     "texture": [
       {
         "state": {
+          "Name": "windcatcher_villages:clay_shingles"
+        },
+        "weight": 5
+      },
+      {
+        "state": {
           "Name": "minecraft:packed_mud"
         },
-        "weight": 4
+        "weight": 2
       },
       {
         "state": {
           "Name": "minecraft:mud_bricks"
-        },
-        "weight": 3
-      },
-      {
-        "state": {
-          "Name": "minecraft:granite"
         },
         "weight": 2
       }
@@ -64,15 +64,322 @@
     "crown": [
       {
         "state": {
+          "Name": "windcatcher_villages:clay_shingles"
+        },
+        "weight": 5
+      },
+      {
+        "state": {
           "Name": "minecraft:mud_bricks"
+        },
+        "weight": 1
+      }
+    ],
+    "crown_stair": [
+      {
+        "state": {
+          "Name": "minecraft:mud_brick_stairs"
+        },
+        "weight": 1
+      }
+    ],
+    "grille": [
+      {
+        "state": {
+          "Name": "minecraft:waxed_copper_grate"
+        },
+        "weight": 1
+      }
+    ],
+    "sill": [
+      {
+        "state": {
+          "Name": "minecraft:spruce_slab"
+        },
+        "weight": 1
+      }
+    ],
+    "cloth_awning": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:white_awning"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:orange_awning"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:cyan_awning"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:red_awning"
+        },
+        "weight": 1
+      }
+    ],
+    "rug": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:cowhide_rug"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_cloth"
+        },
+        "weight": 1
+      }
+    ],
+    "clay_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:clay_pots"
+        },
+        "weight": 5
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:jars"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sack"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sacks"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wicker_basket"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:produce_basket"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:glazed_pots"
         },
         "weight": 3
       },
       {
         "state": {
-          "Name": "minecraft:packed_mud"
+          "Name": "windcatcher_villages:book_stack"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:cooking_pot"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:pots_and_pans"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:gourds"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:coiled_rope"
+        },
+        "weight": 1
+      }
+    ],
+    "clay_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:small_shelf"
+        },
+        "weight": 6
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
         },
         "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:hanging_knives"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wall_map"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:book_shelf"
+        },
+        "weight": 2
+      }
+    ],
+    "clay_down": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:hanging_sausages"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:hanging_gourds"
+        },
+        "weight": 2
+      }
+    ],
+    "yard_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:clay_pots"
+        },
+        "weight": 5
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:clay_pot"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:glazed_pots"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sacks"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wicker_basket"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:cattle_skull"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 1
+      }
+    ],
+    "sill_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:clay_pot"
+        },
+        "weight": 1
+      }
+    ],
+    "goods_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:produce_basket"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:jars"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:glazed_pots"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wrapped_meat"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:gourds"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:honey_jars"
+        },
+        "weight": 1
+      }
+    ],
+    "stall_wood": [
+      {
+        "state": {
+          "Name": "minecraft:spruce_planks"
+        },
+        "weight": 1
+      }
+    ],
+    "stall_post": [
+      {
+        "state": {
+          "Name": "minecraft:spruce_fence"
+        },
+        "weight": 1
+      }
+    ],
+    "stall_counter": [
+      {
+        "state": {
+          "Name": "minecraft:stripped_spruce_log",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1
       }
     ],
     "trim_wall": [

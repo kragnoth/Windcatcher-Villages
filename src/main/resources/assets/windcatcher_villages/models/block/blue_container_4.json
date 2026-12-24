@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/container_cut_4",
+ "textures": {
+  "w": "windcatcher_villages:block/blue_container"
+ }
+}

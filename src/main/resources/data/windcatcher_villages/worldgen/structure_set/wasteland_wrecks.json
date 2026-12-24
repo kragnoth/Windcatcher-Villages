@@ -7,6 +7,14 @@
     {
       "structure": "windcatcher_villages:scrap_heap",
       "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:roadside_oddity",
+      "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:oil_seep",
+      "weight": 1
     }
   ],
   "placement": {
@@ -29,7 +37,11 @@
       },
       {
         "set": "windcatcher_villages:wasteland_landmarks",
-        "chunks": 2
+        "chunks": 5
+      },
+      {
+        "set": "windcatcher_villages:power_line",
+        "chunks": 3
       },
       {
         "set": "windcatcher_villages:wasteland_stops",

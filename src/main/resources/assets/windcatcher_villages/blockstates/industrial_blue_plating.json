@@ -1,0 +1,24 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "windcatcher_villages:block/industrial_blue_plating_0"
+   },
+   {
+    "model": "windcatcher_villages:block/industrial_blue_plating_1"
+   },
+   {
+    "model": "windcatcher_villages:block/industrial_blue_plating_2"
+   },
+   {
+    "model": "windcatcher_villages:block/industrial_blue_plating_3"
+   },
+   {
+    "model": "windcatcher_villages:block/industrial_blue_plating_4"
+   },
+   {
+    "model": "windcatcher_villages:block/industrial_blue_plating_5"
+   }
+  ]
+ }
+}

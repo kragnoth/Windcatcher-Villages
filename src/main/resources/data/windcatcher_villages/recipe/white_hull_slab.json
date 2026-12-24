@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:white_hull"
+ },
+ "result": {
+  "id": "windcatcher_villages:white_hull_slab",
+  "count": 6
+ }
+}

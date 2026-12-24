@@ -93,6 +93,15 @@
         "prefer": {
           "Name": "rustandrebar:breeze_block"
         }
+      },
+      {
+        "state": {
+          "Name": "minecraft:tuff_bricks"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:breeze_screen_block"
+        }
       }
     ],
     "stripe": [
@@ -166,7 +175,7 @@
     "plate": [
       {
         "state": {
-          "Name": "minecraft:polished_deepslate"
+          "Name": "windcatcher_villages:rusted_corrugated_metal"
         },
         "weight": 2,
         "prefer": {
@@ -175,11 +184,11 @@
       },
       {
         "state": {
-          "Name": "minecraft:brown_terracotta"
+          "Name": "minecraft:polished_deepslate"
         },
         "weight": 1,
         "prefer": {
-          "Name": "rustandrebar:rusted_plating"
+          "Name": "rustandrebar:salvaged_steel_planks"
         }
       }
     ],
@@ -206,29 +215,38 @@
     "hull": [
       {
         "state": {
-          "Name": "minecraft:brown_terracotta"
+          "Name": "windcatcher_villages:rusted_corrugated_metal"
         },
-        "weight": 3,
+        "weight": 4,
         "prefer": {
           "Name": "rustandrebar:corrugated_rusted_metal"
         }
       },
       {
         "state": {
-          "Name": "minecraft:weathered_cut_copper"
+          "Name": "windcatcher_villages:rusted_metal_grate"
         },
-        "weight": 2,
+        "weight": 1,
         "prefer": {
           "Name": "rustandrebar:rust_through_plating"
         }
       },
       {
         "state": {
-          "Name": "minecraft:cyan_terracotta"
+          "Name": "windcatcher_villages:blue_corrugated_metal"
         },
         "weight": 1,
         "prefer": {
           "Name": "rustandrebar:industrial_blue_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_casing"
         }
       }
     ],
@@ -237,9 +255,21 @@
         "state": {
           "Name": "minecraft:iron_bars"
         },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:rebar_bundle",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
         "weight": 1,
         "prefer": {
-          "Name": "rustandrebar:rebar_mesh"
+          "Name": "rustandrebar:rebar_cage"
         }
       }
     ],
@@ -248,9 +278,18 @@
         "state": {
           "Name": "minecraft:iron_bars"
         },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:rusted_bars"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
         "weight": 1,
         "prefer": {
-          "Name": "rustandrebar:rebar_mesh"
+          "Name": "rustandrebar:rusted_truss"
         }
       }
     ],
@@ -259,16 +298,19 @@
         "state": {
           "Name": "minecraft:iron_bars"
         },
-        "weight": 1,
+        "weight": 2,
         "prefer": {
-          "Name": "rustandrebar:rebar_mesh"
+          "Name": "rustandrebar:broken_factory_window"
         }
       },
       {
         "state": {
           "Name": "minecraft:gray_stained_glass_pane"
         },
-        "weight": 2
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:steel_factory_window"
+        }
       }
     ],
     "pipe": [
@@ -288,7 +330,7 @@
     "container": [
       {
         "state": {
-          "Name": "minecraft:red_terracotta"
+          "Name": "windcatcher_villages:red_container_wall"
         },
         "weight": 1,
         "prefer": {
@@ -297,7 +339,7 @@
       },
       {
         "state": {
-          "Name": "minecraft:cyan_terracotta"
+          "Name": "windcatcher_villages:blue_container_wall"
         },
         "weight": 1,
         "prefer": {
@@ -306,11 +348,1837 @@
       },
       {
         "state": {
-          "Name": "minecraft:green_terracotta"
+          "Name": "windcatcher_villages:green_container_wall"
         },
         "weight": 1,
         "prefer": {
           "Name": "rustandrebar:green_container_wall"
+        }
+      }
+    ],
+    "container_door": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:red_container_doors"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:red_container_doors"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:blue_container_doors"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:blue_container_doors"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:green_container_doors"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:green_container_doors"
+        }
+      }
+    ],
+    "footing": [
+      {
+        "state": {
+          "Name": "minecraft:chiseled_deepslate"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:girder_base_plate"
+        }
+      }
+    ],
+    "concrete_low": [
+      {
+        "state": {
+          "Name": "minecraft:tuff_bricks"
+        },
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:breeze_block"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:stone"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rebar_concrete"
+        }
+      }
+    ],
+    "beam": [
+      {
+        "state": {
+          "Name": "minecraft:polished_basalt",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:salvaged_steel_block",
+          "Properties": {
+            "axis": "x"
+          }
+        }
+      }
+    ],
+    "joist": [
+      {
+        "state": {
+          "Name": "minecraft:stripped_spruce_log",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_beam",
+          "Properties": {
+            "axis": "x"
+          }
+        }
+      }
+    ],
+    "splay": [
+      {
+        "state": {
+          "Name": "minecraft:andesite_stairs",
+          "Properties": {
+            "half": "top"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete_stairs",
+          "Properties": {
+            "half": "top"
+          }
+        }
+      }
+    ],
+    "siding_low": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_corrugated_metal"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:corrugated_rusted_metal"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:breeze_block"
+        }
+      }
+    ],
+    "trim_light": [
+      {
+        "state": {
+          "Name": "minecraft:white_concrete"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:weathered_concrete"
+        }
+      }
+    ],
+    "lip": [
+      {
+        "state": {
+          "Name": "minecraft:mangrove_trapdoor"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_hatch"
+        }
+      }
+    ],
+    "hazard_block": [
+      {
+        "state": {
+          "Name": "minecraft:yellow_terracotta"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:hazard_plating"
+        }
+      }
+    ],
+    "roller_door": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:roller_door"
+        },
+        "weight": 1
+      }
+    ],
+    "roller_box": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:roller_box"
+        },
+        "weight": 1
+      }
+    ],
+    "pump": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:fuel_pump"
+        },
+        "weight": 1
+      }
+    ],
+    "pump_head": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:fuel_pump_head"
+        },
+        "weight": 1
+      }
+    ],
+    "tyres_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tyre_stack"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:tyre"
+        },
+        "weight": 1
+      }
+    ],
+    "tyre_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:wheel"
+        },
+        "weight": 1
+      }
+    ],
+    "board_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tool_board"
+        },
+        "weight": 1
+      }
+    ],
+    "chest_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tool_chest"
+        },
+        "weight": 1
+      }
+    ],
+    "jamb": [
+      {
+        "state": {
+          "Name": "minecraft:yellow_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "jamb_dark": [
+      {
+        "state": {
+          "Name": "minecraft:black_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "roof_deck": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:corrugated_rusted_metal"
+        }
+      }
+    ],
+    "lift": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:blue_corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:salvaged_steel_block",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      }
+    ],
+    "cab": [
+      {
+        "state": {
+          "Name": "minecraft:gray_stained_glass"
+        },
+        "weight": 1
+      }
+    ],
+    "headlamp_wall": [
+      {
+        "state": {
+          "Name": "minecraft:birch_button",
+          "Properties": {
+            "face": "wall"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:caged_lamp"
+        }
+      }
+    ],
+    "car": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:blue_corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:industrial_blue_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:green_corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:olive_drab_plating"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:red_corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:red_oxide_plating"
+        }
+      }
+    ],
+    "oil": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tar"
+        },
+        "weight": 1,
+        "prefer": [
+          {
+            "Name": "slagworks:crude_oil"
+          },
+          {
+            "Name": "create_minamalism_extras:crude_oil"
+          },
+          {
+            "Name": "tfmg:crude_oil"
+          }
+        ]
+      }
+    ],
+    "well_head": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": [
+          {
+            "Name": "create_minamalism_extras:well_head"
+          },
+          {
+            "Name": "slagworks:wellhead"
+          }
+        ]
+      }
+    ],
+    "rig_hull": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:sooty_plating"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:deep_rusted_plating"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_plating"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:worn_plating"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:riveted_steel_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_girder_x": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_girder",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_girder_y": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_girder",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_girder_z": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_girder",
+          "Properties": {
+            "axis": "z"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_steel_x": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_girder",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_steel_y": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_girder",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_steel_z": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_girder",
+          "Properties": {
+            "axis": "z"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_jib_x": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:yellow_girder",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_jib_y": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:yellow_girder",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_jib_z": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:yellow_girder",
+          "Properties": {
+            "axis": "z"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_pipe_x": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_pipe",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_pipe_y": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_pipe",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_pipe_z": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_pipe",
+          "Properties": {
+            "axis": "z"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "rig_strut": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_strut"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_jib_strut": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:yellow_strut"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_brace": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_bracing"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_cross": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_cross_bracing"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_lattice": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_lattice"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_rail": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:steel_guardrail"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_hook": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:crane_hook"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_lamp_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:warning_lamp"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_rungs_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:rung_ladder"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_deck": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tread_plate"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_trim": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:red_oxide_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_hazard": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:hazard_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_concrete": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:weathered_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_white": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:white_painted_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_yellow": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:yellow_painted_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_green": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:green_deck_plate"
+        },
+        "weight": 1
+      }
+    ],
+    "ship_hull": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:industrial_blue_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "ship_trim": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:industrial_blue_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "helm": [
+      {
+        "state": {
+          "Name": "minecraft:grindstone",
+          "Properties": {
+            "face": "floor",
+            "facing": "east"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "insulator_y": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:ceramic_insulator",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "wire_y": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:power_cable",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "old_brick": [
+      {
+        "state": {
+          "Name": "minecraft:bricks"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:nether_bricks"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:deepslate_bricks"
+        },
+        "weight": 1
+      }
+    ],
+    "old_concrete": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:weathered_concrete"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:rebar_concrete"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:breeze_block"
+        },
+        "weight": 1
+      }
+    ],
+    "tin_deck": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:corrugated_metal"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_concrete": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:bleached_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_plaster": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:cream_plaster"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_plaster_worn": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:peeling_plaster"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_brick": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:plaster_brick"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_rubble": [
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:cobblestone"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:rebar_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_glass": [
+      {
+        "state": {
+          "Name": "minecraft:glass_pane"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_sill": [
+      {
+        "state": {
+          "Name": "minecraft:smooth_stone_slab",
+          "Properties": {
+            "type": "top"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_cap": [
+      {
+        "state": {
+          "Name": "minecraft:smooth_stone_slab",
+          "Properties": {
+            "type": "bottom"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_bracket": [
+      {
+        "state": {
+          "Name": "minecraft:andesite_stairs",
+          "Properties": {
+            "half": "top"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_name": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:red_oxide_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_room": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:faded_blue_plaster"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:cream_plaster"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:faded_green_plaster"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:cream_plaster"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_tank": [
+      {
+        "state": {
+          "Name": "minecraft:spruce_planks"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:stripped_spruce_wood"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_tank_iron": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:deep_rusted_plating"
+        },
+        "weight": 1
+      }
+    ],
+    "hotel_bush": [
+      {
+        "state": {
+          "Name": "minecraft:dead_bush"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_chain": [
+      {
+        "state": {
+          "Name": "minecraft:iron_chain",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "oily": [
+      {
+        "state": {
+          "Name": "minecraft:black_terracotta"
+        },
+        "weight": 5
+      },
+      {
+        "state": {
+          "Name": "minecraft:coal_block"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_ground_edge": [
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 1
+      }
+    ],
+    "rig_ground": [
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 1
+      }
+    ],
+    "boat": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:orange_hull"
+        },
+        "weight": 1
+      }
+    ],
+    "boat_side": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:orange_hull_stairs"
+        },
+        "weight": 1
+      }
+    ],
+    "boat_roof": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:orange_hull_slab",
+          "Properties": {
+            "type": "bottom"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "boat_keel": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:white_hull"
+        },
+        "weight": 1
+      }
+    ],
+    "boat_bilge": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:white_hull_stairs",
+          "Properties": {
+            "half": "top"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "boat_glass": [
+      {
+        "state": {
+          "Name": "minecraft:gray_stained_glass"
+        },
+        "weight": 1
+      }
+    ],
+    "stack_iron": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:riveted_smokestack",
+          "Properties": {
+            "lit": "true"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "stack_brick": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:brick_smokestack",
+          "Properties": {
+            "lit": "true"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "tar": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tar"
+        },
+        "weight": 1
+      }
+    ],
+    "jet": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:oil_jet"
+        },
+        "weight": 1
+      }
+    ],
+    "spray": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:oil_spray"
+        },
+        "weight": 1
+      }
+    ],
+    "scorch": [
+      {
+        "state": {
+          "Name": "minecraft:black_terracotta"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:gravel"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "minecraft:coal_block"
+        },
+        "weight": 1
+      }
+    ],
+    "copper": [
+      {
+        "state": {
+          "Name": "minecraft:waxed_weathered_copper"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "minecraft:waxed_oxidized_copper"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "minecraft:waxed_exposed_copper"
+        },
+        "weight": 1
+      }
+    ],
+    "wheel_rim": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:red_corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:red_oxide_plating"
+        }
+      }
+    ],
+    "brace": [
+      {
+        "state": {
+          "Name": "minecraft:polished_deepslate"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_beam",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      }
+    ],
+    "rail": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_bars"
+        }
+      }
+    ],
+    "cable": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_bars"
+        }
+      }
+    ],
+    "pipe_x": [
+      {
+        "state": {
+          "Name": "minecraft:polished_basalt",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_pipe",
+          "Properties": {
+            "axis": "x"
+          }
+        }
+      }
+    ],
+    "pipe_z": [
+      {
+        "state": {
+          "Name": "minecraft:polished_basalt",
+          "Properties": {
+            "axis": "z"
+          }
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_pipe",
+          "Properties": {
+            "axis": "z"
+          }
+        }
+      }
+    ],
+    "tank_white": [
+      {
+        "state": {
+          "Name": "minecraft:white_concrete"
+        },
+        "weight": 6
+      },
+      {
+        "state": {
+          "Name": "minecraft:light_gray_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "tin_roof": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_metal_roofing"
+        },
+        "weight": 1
+      }
+    ],
+    "burlap_awning": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_awning"
+        },
+        "weight": 1
+      }
+    ],
+    "rug_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:cowhide_rug"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_cloth"
+        },
+        "weight": 1
+      }
+    ],
+    "roof_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sacks"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:coiled_rope"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:wooden_pallet"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sacks"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_steel_crate"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:coiled_rope"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:amber_beacon"
+        }
+      }
+    ],
+    "goods_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:jars"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wrapped_meat"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:gold_coins"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:pots_and_pans"
+        },
+        "weight": 1
+      }
+    ],
+    "kitchen_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:cooking_pot"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:cutting_board"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:pots_and_pans"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wooden_bowl"
+        },
+        "weight": 1
+      }
+    ],
+    "waste_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tyre"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:scattered_papers"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sacks"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sack"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:coiled_rope"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:jars"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:cattle_skull"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:paper_stack"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:gas_cylinders",
+          "Properties": {
+            "count": "3"
+          }
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sacks"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:wooden_pallet",
+          "Properties": {
+            "count": "2"
+          }
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:rusted_drum",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:jars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:wire_mesh_crate"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wicker_basket"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:weathered_wooden_crate"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:coiled_rope"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:tar_leaking_drum"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:scattered_papers"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:oil_puddle"
+        }
+      }
+    ],
+    "waste_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:small_shelf"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:hanging_knives"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wall_map"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_no_entry"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_danger"
+        }
+      }
+    ],
+    "waste_down": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:copper_light"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:hanging_bulb"
+        }
+      }
+    ],
+    "office_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:scattered_papers"
+        },
+        "weight": 6
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:paper_stack"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:books"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:book_stack"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:burlap_sacks"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:gas_cylinders",
+          "Properties": {
+            "count": "2"
+          }
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_steel_crate"
+        }
+      }
+    ],
+    "office_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:book_shelf"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:wall_map"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_high_voltage"
+        }
+      }
+    ],
+    "office_down": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:copper_light"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:hanging_bulb"
+        }
+      }
+    ],
+    "garage_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tyre_stack"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:tool_chest"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 3,
+        "prefer": {
+          "Name": "rustandrebar:gas_cylinders",
+          "Properties": {
+            "count": "4"
+          }
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:coiled_rope"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:tar_leaking_drum"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:open_barrel"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:rusted_drum",
+          "Properties": {
+            "axis": "y"
+          }
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:jars"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:wire_mesh_crate"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:scattered_papers"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:scattered_papers"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:oil_puddle"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:coiled_rope"
+        },
+        "weight": 1
+      }
+    ],
+    "garage_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:tool_board"
+        },
+        "weight": 4
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:hanging_knives"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:small_shelf"
+        },
+        "weight": 3
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 2
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_flammable"
+        }
+      }
+    ],
+    "garage_down": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:copper_light"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:crane_hook"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:copper_light"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:hanging_bulb"
+        }
+      }
+    ],
+    "strip_down": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:copper_light"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:fluorescent_batten",
+          "Properties": {
+            "axis": "x"
+          }
+        }
+      }
+    ],
+    "bulb_down": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:copper_light"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:hanging_bulb"
+        }
+      }
+    ],
+    "sign_wall": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_danger"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_no_entry"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_high_voltage"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:posters"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sign_flammable"
+        }
+      }
+    ],
+    "hazard_up": [
+      {
+        "state": {
+          "Name": "minecraft:stone_brick_wall"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:bund_wall"
+        }
+      }
+    ],
+    "wire_up": [
+      {
+        "state": {
+          "Name": "minecraft:iron_bars"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:barbed_wire"
+        }
+      }
+    ],
+    "spill_up": [
+      {
+        "state": {
+          "Name": "windcatcher_villages:scattered_papers"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:oil_puddle"
         }
       }
     ],
@@ -354,19 +2222,13 @@
         "state": {
           "Name": "minecraft:gray_concrete"
         },
-        "weight": 4
-      },
-      {
-        "state": {
-          "Name": "minecraft:black_concrete"
-        },
-        "weight": 2
+        "weight": 14
       },
       {
         "state": {
           "Name": "minecraft:cyan_terracotta"
         },
-        "weight": 1
+        "weight": 2
       },
       {
         "state": {
@@ -421,39 +2283,33 @@
     "siding": [
       {
         "state": {
-          "Name": "minecraft:white_concrete"
+          "Name": "windcatcher_villages:corrugated_metal"
         },
-        "weight": 3
+        "weight": 6
       },
       {
         "state": {
-          "Name": "minecraft:light_gray_concrete"
-        },
-        "weight": 2
-      },
-      {
-        "state": {
-          "Name": "minecraft:brown_terracotta"
+          "Name": "windcatcher_villages:rusted_corrugated_metal"
         },
         "weight": 1,
         "prefer": {
-          "Name": "rustandrebar:rusted_plating"
+          "Name": "rustandrebar:corrugated_rusted_metal"
         }
       }
     ],
     "trim": [
       {
         "state": {
-          "Name": "minecraft:red_terracotta"
+          "Name": "windcatcher_villages:red_corrugated_metal"
         },
-        "weight": 4,
+        "weight": 6,
         "prefer": {
           "Name": "rustandrebar:red_oxide_plating"
         }
       },
       {
         "state": {
-          "Name": "minecraft:orange_terracotta"
+          "Name": "windcatcher_villages:rusted_corrugated_metal"
         },
         "weight": 1,
         "prefer": {
@@ -472,18 +2328,21 @@
         }
       }
     ],
-    "pump": [
+    "cactus_skin": [
       {
         "state": {
-          "Name": "minecraft:white_terracotta"
+          "Name": "minecraft:green_concrete"
         },
-        "weight": 1,
-        "prefer": {
-          "Name": "rustandrebar:industrial_blue_plating"
-        }
+        "weight": 5
+      },
+      {
+        "state": {
+          "Name": "minecraft:lime_terracotta"
+        },
+        "weight": 1
       }
     ],
-    "tyre": [
+    "eye": [
       {
         "state": {
           "Name": "minecraft:black_concrete"
@@ -491,33 +2350,101 @@
         "weight": 1
       }
     ],
-    "car": [
+    "hat": [
       {
         "state": {
-          "Name": "minecraft:cyan_terracotta"
+          "Name": "minecraft:brown_wool"
         },
-        "weight": 1,
-        "prefer": {
-          "Name": "rustandrebar:industrial_blue_plating"
-        }
+        "weight": 1
+      }
+    ],
+    "hat_band": [
+      {
+        "state": {
+          "Name": "minecraft:red_wool"
+        },
+        "weight": 1
+      }
+    ],
+    "dough": [
+      {
+        "state": {
+          "Name": "minecraft:honeycomb_block"
+        },
+        "weight": 3
       },
       {
         "state": {
-          "Name": "minecraft:green_terracotta"
+          "Name": "minecraft:yellow_terracotta"
         },
-        "weight": 1,
-        "prefer": {
-          "Name": "rustandrebar:olive_drab_plating"
-        }
+        "weight": 1
+      }
+    ],
+    "icing": [
+      {
+        "state": {
+          "Name": "minecraft:pink_concrete"
+        },
+        "weight": 1
+      }
+    ],
+    "sprinkle": [
+      {
+        "state": {
+          "Name": "minecraft:yellow_wool"
+        },
+        "weight": 1
       },
       {
         "state": {
-          "Name": "minecraft:red_terracotta"
+          "Name": "minecraft:light_blue_wool"
         },
-        "weight": 1,
-        "prefer": {
-          "Name": "rustandrebar:red_oxide_plating"
-        }
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:white_wool"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
+          "Name": "minecraft:lime_wool"
+        },
+        "weight": 1
+      }
+    ],
+    "bone_long": [
+      {
+        "state": {
+          "Name": "minecraft:bone_block",
+          "Properties": {
+            "axis": "x"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "bone_side": [
+      {
+        "state": {
+          "Name": "minecraft:bone_block",
+          "Properties": {
+            "axis": "z"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "bone_up": [
+      {
+        "state": {
+          "Name": "minecraft:bone_block",
+          "Properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
       }
     ],
     "sign_board": [
@@ -567,15 +2494,21 @@
     "awning": [
       {
         "state": {
+          "Name": "minecraft:brown_wool"
+        },
+        "weight": 1
+      },
+      {
+        "state": {
           "Name": "minecraft:orange_wool"
         },
-        "weight": 2
+        "weight": 3
       },
       {
         "state": {
           "Name": "minecraft:white_wool"
         },
-        "weight": 1
+        "weight": 2
       }
     ],
     "crate": [
@@ -583,9 +2516,27 @@
         "state": {
           "Name": "minecraft:spruce_planks"
         },
-        "weight": 1,
+        "weight": 2,
         "prefer": {
           "Name": "rustandrebar:rotting_wooden_crate"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:stripped_spruce_wood"
+        },
+        "weight": 2,
+        "prefer": {
+          "Name": "rustandrebar:weathered_wooden_crate"
+        }
+      },
+      {
+        "state": {
+          "Name": "windcatcher_villages:rusted_corrugated_metal"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:rusted_steel_crate"
         }
       }
     ],
@@ -633,9 +2584,18 @@
         "state": {
           "Name": "minecraft:wall_torch"
         },
-        "weight": 1,
+        "weight": 2,
         "prefer": {
           "Name": "rustandrebar:caged_lamp"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:wall_torch"
+        },
+        "weight": 1,
+        "prefer": {
+          "Name": "rustandrebar:sodium_floodlight"
         }
       }
     ],

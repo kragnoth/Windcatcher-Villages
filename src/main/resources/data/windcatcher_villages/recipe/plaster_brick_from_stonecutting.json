@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:bricks",
+ "result": {
+  "id": "windcatcher_villages:plaster_brick",
+  "count": 1
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_doors"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_doors",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_doors",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_doors",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 270,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 270,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 270,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail"
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post"
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_rail",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "windcatcher_villages:block/red_container_post",
+    "y": 270
+   }
+  }
+ ]
+}

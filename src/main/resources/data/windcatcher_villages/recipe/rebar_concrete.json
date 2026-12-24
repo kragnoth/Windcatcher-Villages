@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:weathered_concrete",
+  "o": "minecraft:iron_bars"
+ },
+ "result": {
+  "id": "windcatcher_villages:rebar_concrete",
+  "count": 8
+ }
+}

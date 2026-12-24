@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "windcatcher_villages:orange_hull",
+ "result": {
+  "id": "windcatcher_villages:orange_hull_slab",
+  "count": 2
+ }
+}

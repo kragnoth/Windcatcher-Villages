@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/template_scattered_gold_coins",
+ "textures": {
+  "0": "windcatcher_villages:block/scattered_gold_coins/2"
+ }
+}

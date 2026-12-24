@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "windcatcher_villages:block/steel_guardrail"
+  },
+  "facing=east": {
+   "model": "windcatcher_villages:block/steel_guardrail",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "windcatcher_villages:block/steel_guardrail",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "windcatcher_villages:block/steel_guardrail",
+   "y": 270
+  }
+ }
+}

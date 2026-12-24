@@ -40,16 +40,16 @@ public record Palette(Map<String, List<Palette.Entry>> roles) {
         }
     }
 
-    /** {@code prefer} is used when its mod is installed, {@code state} otherwise. */
-    public record Entry(BlockState state, int weight, Optional<Modded> prefer) {
+    /** {@code prefer} names blocks of other mods; the first one installed is used, otherwise {@code state}. */
+    public record Entry(BlockState state, int weight, List<Modded> prefer) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
             BlockState.CODEC.fieldOf("state").forGetter(Entry::state),
             ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(Entry::weight),
-            Modded.CODEC.optionalFieldOf("prefer").forGetter(Entry::prefer)
+            Codec.withAlternative(Modded.CODEC.listOf(), Modded.CODEC, List::of).optionalFieldOf("prefer", List.of()).forGetter(Entry::prefer)
         ).apply(i, Entry::new));
 
         BlockState use() {
-            return prefer.flatMap(Modded::find).orElse(state);
+            return prefer.stream().flatMap(m -> m.find().stream()).findFirst().orElse(state);
         }
     }
 

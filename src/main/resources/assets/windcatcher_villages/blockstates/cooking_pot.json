@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/big_cooking_pot"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/big_cooking_pot",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/big_cooking_pot",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/big_cooking_pot",
+    "y": 270
+   }
+  ]
+ }
+}

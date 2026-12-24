@@ -1,0 +1,72 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/scattered_papers_0"
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_1"
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_2"
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_3"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/scattered_papers_0",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_1",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_2",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_3",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/scattered_papers_0",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_1",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_2",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_3",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/scattered_papers_0",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_1",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_2",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/scattered_papers_3",
+    "y": 270
+   }
+  ]
+ }
+}

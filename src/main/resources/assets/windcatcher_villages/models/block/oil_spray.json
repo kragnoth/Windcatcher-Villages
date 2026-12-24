@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cross",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "cross": "windcatcher_villages:block/oil_spray",
+  "particle": "windcatcher_villages:block/oil_jet"
+ }
+}

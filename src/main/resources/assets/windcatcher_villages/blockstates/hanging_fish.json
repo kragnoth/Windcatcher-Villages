@@ -1,0 +1,42 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/hanging_cod"
+   },
+   {
+    "model": "windcatcher_villages:block/hanging_salmon"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/hanging_cod",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/hanging_salmon",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/hanging_cod",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/hanging_salmon",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/hanging_cod",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/hanging_salmon",
+    "y": 270
+   }
+  ]
+ }
+}

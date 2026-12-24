@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "windcatcher_villages:tread_plate"
+     }
+    ]
+   }
+  },
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "windcatcher_villages:green_deck_plate"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_it"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "windcatcher_villages:green_deck_plate"
+  ]
+ }
+}

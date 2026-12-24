@@ -1,41 +1,46 @@
 # Windcatcher Villages
 
-Minecraft 26.1.2, NeoForge 26.1.2 (Java 25). The 1.21.1 version is on the `main` branch. Adds two village types and a scatter of ruins that generate as chunks load.
+Minecraft 26.1.2, NeoForge 26.1.2 (Java 25). The 1.21.1 version is on the `main` branch. Adds windcatcher villages, their furniture and building blocks, and a wasteland of ruins that generate as
+chunks load.
 
-| Structure | Biomes | Centre |
-|---|---|---|
-| `windcatcher_villages:windcatcher_village` | desert, badlands, Basins tan basin | copper stepwell |
-| `windcatcher_villages:capwood_hollow` | swamp, old growth taigas, mushroom fields, Umber Fen (Banded Basins) | glowing pond |
+`windcatcher_villages:windcatcher_village` stands in deserts, badlands and the Tan Basin of Banded Basins, around a copper stepwell.
 
 Ruins, in desert, badlands and the dry Banded Basins biomes. They keep clear of villages and of each other.
 
 | Structure | What it is |
 |---|---|
+| `stranded_ship` | container ship with a broken back, open from the hold up to the bridge |
+| `stranded_rig` | oil platform that the sea has left behind |
+| `lost_pumping_station` | derrick over a well, with its shed and tanks |
 | `leaning_stack` | leaning chimney, steps round the outside to a store under the rim |
-| `gutted_tower` | block of floors with a corner sheared off, stairs inside |
+| `gutted_tower` | grand old hotel whose back has fallen in, with sand in the lobby, painted rooms and stairs inside |
 | `relay_mast` | lattice mast with a ladder, and a camp at its foot |
-| `lost_containers` | half-sunk shipping containers |
-| `scrap_heap` | bent plating, a fallen beam and drums |
-| `roadside_garage` | filling station with a workshop, and a trader camping on the canopy |
+| `dead_pylon`, `substation` | power lines that run on across the country, a pylon every 48 blocks |
+| `oil_spout`, `oil_seep` | oil coming up by itself |
+| `roadside_garage` | workshop with roller doors, a pit and two pumps |
 | `trader_camp` | walled camp with a trader, a fire and a container |
+| `roadside_oddity` | something silly to stop for |
+| `lost_containers` | shipping containers going under in the sand |
+| `scrap_heap` | ribs of a hall, a burst tank or a piece of crane |
 | `open_quarry` | pit about 110 blocks across, down to deepslate, with ore veins in the walls, a ramp all the way down and ladders |
 
-The three tall ones come about every 320 blocks, wrecks every 130, garages and camps every 420, quarries every 1,000, less often
-where the ground does not suit. With
-[Rust & Rebar](https://github.com/kragnoth/rust-and-rebar) installed they are built from its blocks, without it from vanilla ones.
+Everything is built from blocks that come with the mod. With [Rust & Rebar](https://github.com/kragnoth/rust-and-rebar) installed some
+details use its blocks as well.
 
 ## Try it
 
 - `/locate structure windcatcher_villages:windcatcher_village`
 - `/windcatcher build wind_tower [seed]` builds one design where you stand
-- `/windcatcher gallery [seed]` builds four of every design in rows (about 140 by 550 blocks)
+- `/windcatcher gallery [seed]` builds four of every design in rows (about 140 by 700 blocks)
 
 ## Change it
 
 - Colours, blocks, distances and biomes: edit `tools/gen_data.py`, then run it.
-- Building shapes: `build/WindBuilder.java`, `build/CapBuilder.java`, `build/WasteBuilder.java`.
+- Building shapes: `build/WindBuilder.java`, `build/WasteBuilder.java`, furnishings `build/Dressing.java`.
+- Blocks that come with the mod: `block/Decor.java` and `tools/gen_blocks.py`.
+- Recipes for the plain building blocks: `python3 tools/gen_recipes.py <minecraft version>`; `-Pcheck=recipes` tells whether the game loads them all. Everything without a recipe is only found in ruins and villages.
 - Blocks from another mod: give a palette entry a `prefer` block; `state` is used when that mod is missing.
-- Village layout: `world/VillageStructure.java`. Terrain blending: `world/BuildingPiece.java`.
+- Village layout: `world/VillageStructure.java`. Power lines: `world/LinePlacement.java`. Terrain blending: `world/BuildingPiece.java`.
 
 ## Check it without opening the game
 
@@ -44,7 +49,7 @@ where the ground does not suit. With
     cd build/worldcheck && python3 ../../tools/render.py windcatcher_village.vox.gz out.png --scale 5
     python3 ../../tools/check_doors.py gallery.vox.gz
 
-Add `-Pcheck=windcatcher_villages:capwood_hollow` to check one village type. Building: `./gradlew build`, jar in `build/libs`.
+Add `-Pcheck=windcatcher_villages:stranded_ship` to check one structure. Building: `./gradlew build`, jar in `build/libs`.
 
 `-Pbasins` checks villages inside the companion biome mod's world (`-Pbasins=<folder>` for one kept elsewhere). It expects that project next to this one, as
 `../biomes` ([Banded Basins](https://github.com/kragnoth/Banded-Basins), its `26.1.2` branch), already built. Nothing else here depends on it.
@@ -53,4 +58,9 @@ Add `-Pcheck=windcatcher_villages:capwood_hollow` to check one village type. Bui
 surface, nothing floating, every barrel within reach. `many` plus a name, such as `manystack`, does one kind.
 `-Prust=<path to jar>` runs any check with Rust & Rebar installed.
 
-Pictures are in `docs/renders`. They were drawn from the 1.21.1 version; the buildings are the same.
+`-Pcheck=line` prints the power lines round the middle of the world, `-Pcheck=findsscrap_heap` audits six of one structure where they generated.
+
+## Credits
+
+Furniture, clutter and several building blocks come from [Dusty Decorations](https://github.com/Mhaks02/DustyDecorations) by Flint Mischiff,
+Redkoopa and Mhaks, used under the MIT License (`DUSTY_DECORATIONS_LICENSE.txt` in the jar). Containers and steel are from Rust & Rebar.

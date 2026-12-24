@@ -80,28 +80,44 @@ public class VillageStructure extends Structure implements Paletted {
         return palette;
     }
 
+    private static final int WIDE = 18;
+    private static final int[] LOOK = {0, 1, -1, 2, -2};
+
     private record Plot(Kind kind, BlockPos at, Direction front) {}
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         int cx = context.chunkPos().getMiddleBlockX(), cz = context.chunkPos().getMiddleBlockZ();
-        int y = context.chunkGenerator().getFirstOccupiedHeight(cx, cz, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
         // Terrain sampling is slow, so rule out the wrong biome before looking at any plots.
-        var biome = context.chunkGenerator().getBiomeSource().getNoiseBiome(
-            QuartPos.fromBlock(cx), QuartPos.fromBlock(y), QuartPos.fromBlock(cz), context.randomState().sampler());
-        if (!context.validBiome().test(biome)) return Optional.empty();
+        if (!context.validBiome().test(biome(context, cx, cz))) return Optional.empty();
 
         List<Plot> plots = layout(context, cx, cz);
         if (plots.size() - 1 < minBuildings) return Optional.empty();
         return Optional.of(new GenerationStub(plots.getFirst().at, builder -> assemble(builder, plots, context)));
     }
 
+    static net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome(GenerationContext context, int x, int z) {
+        int y = context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+        return context.chunkGenerator().getBiomeSource().getNoiseBiome(
+            QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z), context.randomState().sampler());
+    }
+
     private List<Plot> layout(GenerationContext context, int cx, int cz) {
         RandomSource random = context.random();
         List<Plot> plots = new ArrayList<>();
-        Integer middle = floor(context, cx, cz, centre.pad);
+        Integer middle = floor(context, cx, cz, centre);
+        boolean alone = rings.isEmpty() && !paths;
+        // The biggest ruins would hardly ever land on level ground by luck, so they look around for it.
+        for (int i = 1; middle == null && alone && centre.pad >= WIDE && i < 25; i++) {
+            int x = cx + LOOK[i % 5] * 24, z = cz + LOOK[i / 5] * 24;
+            if (!context.validBiome().test(biome(context, x, z))) continue;
+            middle = floor(context, x, z, centre);
+            if (middle == null) continue;
+            cx = x;
+            cz = z;
+        }
         if (middle == null) return plots;
-        plots.add(new Plot(centre, new BlockPos(cx, middle, cz), Direction.SOUTH));
+        plots.add(new Plot(centre, new BlockPos(cx, middle, cz), alone ? Direction.Plane.HORIZONTAL.getRandomDirection(random) : Direction.SOUTH));
 
         for (Ring ring : rings) {
             int count = ring.min + random.nextInt(ring.max - ring.min + 1);
@@ -113,7 +129,7 @@ public class VillageStructure extends Structure implements Paletted {
                     int x = cx + (int) Math.round(Math.cos(angle) * distance);
                     int z = cz + (int) Math.round(Math.sin(angle) * distance);
                     if (crowded(plots, ring.kind, x, z)) continue;
-                    Integer at = floor(context, x, z, ring.kind.pad);
+                    Integer at = floor(context, x, z, ring.kind);
                     if (at == null || Math.abs(at - middle) > maxSlope * 3) continue;
                     plots.add(new Plot(ring.kind, new BlockPos(x, at, z), Direction.getApproximateNearest(cx - x, 0, cz - z)));
                     break;
@@ -131,7 +147,12 @@ public class VillageStructure extends Structure implements Paletted {
     }
 
     /** The plot's median ground height, or null if it is wet or too steep to build on. */
-    private Integer floor(GenerationContext context, int x, int z, int r) {
+    private Integer floor(GenerationContext context, int x, int z, Kind kind) {
+        // What lies in untouched land takes it as it comes.
+        return floor(context, x, z, kind.pad, kind.wild() ? maxSlope + 5 : maxSlope);
+    }
+
+    static Integer floor(GenerationContext context, int x, int z, int r, int maxSlope) {
         int[] heights = new int[9];
         for (int i = 0; i < 9; i++) {
             int px = x + (i % 3 - 1) * r * 4 / 5, pz = z + (i / 3 - 1) * r * 4 / 5;

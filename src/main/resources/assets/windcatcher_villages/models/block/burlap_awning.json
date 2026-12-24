@@ -1,0 +1,7 @@
+{
+ "parent": "windcatcher_villages:block/template_wool_awning",
+ "textures": {
+  "awning": "windcatcher_villages:block/burlap_awning",
+  "particle": "windcatcher_villages:block/burlap_awning"
+ }
+}

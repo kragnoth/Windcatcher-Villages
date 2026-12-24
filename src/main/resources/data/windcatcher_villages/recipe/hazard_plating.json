@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:yellow_painted_plating",
+  "o": "minecraft:black_dye"
+ },
+ "result": {
+  "id": "windcatcher_villages:hazard_plating",
+  "count": 8
+ }
+}

@@ -181,6 +181,7 @@ public class StreamPiece extends StructurePiece {
             if (arm.getLast().half() == StreamPlanner.POOL) spring(level, box, palette, water, arm);
         }
         dryCane(level, box, water, p);
+        BuildingPiece.steady(level, box, boundingBox, boundingBox.minY(), boundingBox.maxY() + 8);
     }
 
     /** Wild cane whose water the banks have covered. Looks one block past the chunk, as the cane may stand next door. */

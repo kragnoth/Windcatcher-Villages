@@ -20,6 +20,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
@@ -120,6 +121,7 @@ public class QuarryPiece extends StructurePiece {
         int x0 = Math.max(box.minX(), boundingBox.minX()), x1 = Math.min(box.maxX(), boundingBox.maxX());
         int z0 = Math.max(box.minZ(), boundingBox.minZ()), z1 = Math.min(box.maxZ(), boundingBox.maxZ());
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) dig(level, palette, p, x, z);
+        BuildingPiece.steady(level, box, boundingBox, bottom.getY(), boundingBox.maxY());
         furnish(level, palette, box);
     }
 
@@ -186,8 +188,7 @@ public class QuarryPiece extends StructurePiece {
         for (int x = -3; x <= 3; x++) for (int z = -2; z <= 2; z++) for (int up = 0; up <= 4; up++) {
             BlockPos at = bottom.offset(x, up, z);
             if (!box.isInside(at)) continue;
-            boolean shell = up == 4 || Math.abs(z) == 2 || x == -3;
-            BlockState state = up == 0 ? palette.pick("floor", Canvas.mix(seed, x, 0, z, 88)) : shell ? side : Blocks.AIR.defaultBlockState();
+            BlockState state = up == 0 ? palette.pick("floor", Canvas.mix(seed, x, 0, z, 88)) : shell(x, up, z) ? joined(side, x, up, z) : Blocks.AIR.defaultBlockState();
             level.setBlock(at, state, 2);
         }
         for (int z = -1; z <= 1; z += 2) {
@@ -202,5 +203,19 @@ public class QuarryPiece extends StructurePiece {
             level.setBlock(nest, Blocks.SPAWNER.defaultBlockState(), 2);
             if (level.getBlockEntity(nest) instanceof SpawnerBlockEntity spawner) spawner.setEntityId(EntityType.HUSK, RandomSource.create(seed));
         }
+    }
+
+    /** Walls, roof and closed back of the shelter, relative to the middle of the floor. */
+    private static boolean shell(int x, int y, int z) {
+        return x >= -3 && x <= 3 && y >= 1 && y <= 4 && Math.abs(z) <= 2 && (y == 4 || Math.abs(z) == 2 || x == -3);
+    }
+
+    /** Container steel that already knows its neighbours: nothing updates blocks placed while the world is generated. */
+    private static BlockState joined(BlockState side, int x, int y, int z) {
+        for (Direction d : Direction.values()) {
+            var on = PipeBlock.PROPERTY_BY_DIRECTION.get(d);
+            if (side.hasProperty(on)) side = side.setValue(on, shell(x + d.getStepX(), y + d.getStepY(), z + d.getStepZ()));
+        }
+        return side;
     }
 }

@@ -1,0 +1,8 @@
+{
+ "parent": "windcatcher_villages:block/template_wool_awning",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "awning": "windcatcher_villages:block/brown_wool_awning",
+  "particle": "minecraft:block/brown_wool"
+ }
+}

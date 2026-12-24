@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "windcatcher_villages:cream_plaster",
+  "windcatcher_villages:plaster_brick"
+ ],
+ "result": {
+  "id": "windcatcher_villages:peeling_plaster",
+  "count": 2
+ }
+}

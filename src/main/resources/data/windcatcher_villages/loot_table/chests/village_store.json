@@ -41,8 +41,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
-          "weight": 8,
+          "name": "minecraft:dried_kelp",
+          "weight": 6,
           "functions": [
             {
               "function": "minecraft:set_count",

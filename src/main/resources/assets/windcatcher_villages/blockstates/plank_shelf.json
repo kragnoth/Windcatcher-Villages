@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/spruce_large_shelf"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/spruce_large_shelf",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/spruce_large_shelf",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/spruce_large_shelf",
+    "y": 270
+   }
+  ]
+ }
+}

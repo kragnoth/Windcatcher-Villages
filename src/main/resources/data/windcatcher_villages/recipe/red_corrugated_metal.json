@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:corrugated_metal",
+  "o": "minecraft:red_dye"
+ },
+ "result": {
+  "id": "windcatcher_villages:red_corrugated_metal",
+  "count": 8
+ }
+}

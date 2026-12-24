@@ -1,0 +1,177 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/posters_0"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_1"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_2"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_3"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_4"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_5"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_6"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_7"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_8"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_9"
+   },
+   {
+    "model": "windcatcher_villages:block/posters_10"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/posters_0",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_1",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_2",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_3",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_4",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_5",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_6",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_7",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_8",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_9",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/posters_10",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/posters_0",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_1",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_2",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_3",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_4",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_5",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_6",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_7",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_8",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_9",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/posters_10",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/posters_0",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_1",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_2",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_3",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_4",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_5",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_6",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_7",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_8",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_9",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/posters_10",
+    "y": 270
+   }
+  ]
+ }
+}

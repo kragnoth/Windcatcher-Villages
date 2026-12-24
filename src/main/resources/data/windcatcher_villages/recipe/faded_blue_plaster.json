@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:cream_plaster",
+  "o": "minecraft:light_blue_dye"
+ },
+ "result": {
+  "id": "windcatcher_villages:faded_blue_plaster",
+  "count": 8
+ }
+}

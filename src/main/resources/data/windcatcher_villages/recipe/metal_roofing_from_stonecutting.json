@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "windcatcher_villages:riveted_steel_plating",
+ "result": {
+  "id": "windcatcher_villages:metal_roofing",
+  "count": 1
+ }
+}

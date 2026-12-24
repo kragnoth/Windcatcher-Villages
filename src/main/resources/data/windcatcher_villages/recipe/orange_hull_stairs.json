@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:orange_hull"
+ },
+ "result": {
+  "id": "windcatcher_villages:orange_hull_stairs",
+  "count": 4
+ }
+}

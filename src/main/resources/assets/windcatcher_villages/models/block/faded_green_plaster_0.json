@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "windcatcher_villages:block/faded_green_plaster_0"
+ }
+}

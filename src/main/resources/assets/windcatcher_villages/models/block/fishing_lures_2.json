@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/template_fishing_lures",
+ "textures": {
+  "0": "windcatcher_villages:block/fishing_lures/2"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:riveted_steel_plating",
+  "o": "minecraft:orange_dye"
+ },
+ "result": {
+  "id": "windcatcher_villages:orange_hull",
+  "count": 8
+ }
+}

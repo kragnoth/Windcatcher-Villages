@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/wicker_basket"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/wicker_basket",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/wicker_basket",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/wicker_basket",
+    "y": 270
+   }
+  ]
+ }
+}

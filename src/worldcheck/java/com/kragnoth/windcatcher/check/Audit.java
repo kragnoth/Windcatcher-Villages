@@ -126,7 +126,9 @@ final class Audit {
             }
         }
         for (BlockPos p : BlockPos.betweenClosed(in.minX(), in.minY(), in.minZ(), in.maxX(), in.maxY(), in.maxZ())) {
-            if (solid(level, p) && !held.contains(p)) note(bad, "floating", level.getBlockState(p), p.immutable());
+            // Snow lies on treetops, and leaves do not count as holding anything here.
+            boolean snowy = level.getBlockState(p).is(Blocks.SNOW) && level.getBlockState(p.below()).getBlock() instanceof LeavesBlock;
+            if (solid(level, p) && !snowy && !held.contains(p)) note(bad, "floating", level.getBlockState(p), p.immutable());
         }
     }
 
@@ -186,6 +188,17 @@ final class Audit {
             if (near) reached++;
             else {
                 LOG.info("CHECK bad: cannot reach barrel at {}, highest point reached {}", p.toShortString(), highest.toShortString());
+                BlockPos.betweenClosedStream(p.offset(-9, -7, -9), p.offset(9, 2, 9)).filter(q -> ladder(level, q)).map(BlockPos::immutable).forEach(q ->
+                    LOG.info("CHECK rung at {}, way there {}, beside {}", q.subtract(p).toShortString(), seen.contains(q), Direction.Plane.HORIZONTAL.stream().map(d -> d + "=" + BuiltInRegistries.BLOCK.getKey(level.getBlockState(q.relative(d)).getBlock()).getPath() + (seen.contains(q.relative(d)) ? "*" : "")).toList()));
+                // Name what stands round the place where the way ends.
+                Map<String, String> round = new TreeMap<>();
+                for (BlockPos q : BlockPos.betweenClosed(highest.offset(-3, -1, -3), highest.offset(3, 3, 3))) {
+                    if (!free(level, q)) round.merge(BuiltInRegistries.BLOCK.getKey(level.getBlockState(q).getBlock()).getPath(), q.subtract(highest).toShortString(), (l, r) -> l.length() > 90 ? l : l + " / " + r);
+                }
+                LOG.info("CHECK around the end of the way: {}", round);
+                BlockPos.betweenClosedStream(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()).filter(q -> level.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.WeatheringCopper && !seen.contains(q.above()))
+                    .map(BlockPos::immutable).sorted(java.util.Comparator.comparingInt(BlockPos::getY)).limit(4)
+                    .forEach(q -> LOG.info("CHECK step out of reach {}: above it {}, {}", q.subtract(b.getCenter()).atY(q.getY() - 232).toShortString(), level.getBlockState(q.above()), level.getBlockState(q.above(2))));
                 for (int y = -1; y <= 3; y++) {
                     for (int z = -4; z <= 4; z++) {
                         StringBuilder row = new StringBuilder();

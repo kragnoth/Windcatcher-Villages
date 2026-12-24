@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": "windcatcher_villages:steel_girder",
+  "o": "minecraft:yellow_dye"
+ },
+ "result": {
+  "id": "windcatcher_villages:yellow_girder",
+  "count": 8
+ }
+}

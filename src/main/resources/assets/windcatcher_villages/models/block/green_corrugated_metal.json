@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "windcatcher_villages:block/green_corrugated_metal"
+ }
+}

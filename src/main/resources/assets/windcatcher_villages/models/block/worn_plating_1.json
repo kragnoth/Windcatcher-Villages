@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/container_cut_1",
+ "textures": {
+  "w": "windcatcher_villages:block/worn_plating"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/cod_wicker_basket"
+   },
+   {
+    "model": "windcatcher_villages:block/salmon_wicker_basket"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/cod_wicker_basket",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/salmon_wicker_basket",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/cod_wicker_basket",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/salmon_wicker_basket",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/cod_wicker_basket",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/salmon_wicker_basket",
+    "y": 270
+   }
+  ]
+ }
+}
