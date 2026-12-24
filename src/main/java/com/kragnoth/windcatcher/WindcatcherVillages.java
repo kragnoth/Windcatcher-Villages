@@ -1,8 +1,11 @@
 package com.kragnoth.windcatcher;
 
+import com.kragnoth.windcatcher.block.Decor;
 import com.kragnoth.windcatcher.world.BuildingPiece;
 import com.kragnoth.windcatcher.world.ClearSpreadPlacement;
+import com.kragnoth.windcatcher.world.LinePlacement;
 import com.kragnoth.windcatcher.world.PathPiece;
+import com.kragnoth.windcatcher.world.PowerLineStructure;
 import com.kragnoth.windcatcher.world.QuarryPiece;
 import com.kragnoth.windcatcher.world.QuarryStructure;
 import com.kragnoth.windcatcher.world.StreamPiece;
@@ -28,6 +31,10 @@ public final class WindcatcherVillages {
 
     public static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<ClearSpreadPlacement>> CLEAR_SPREAD =
         PLACEMENTS.register("clear_spread", () -> () -> ClearSpreadPlacement.CODEC);
+    public static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<LinePlacement>> LINE =
+        PLACEMENTS.register("line", () -> () -> LinePlacement.LINE_CODEC);
+    public static final DeferredHolder<StructureType<?>, StructureType<PowerLineStructure>> POWER_LINE =
+        STRUCTURES.register("power_line", () -> () -> PowerLineStructure.CODEC);
     public static final DeferredHolder<StructureType<?>, StructureType<VillageStructure>> VILLAGE =
         STRUCTURES.register("village", () -> () -> VillageStructure.CODEC);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> BUILDING =
@@ -44,6 +51,7 @@ public final class WindcatcherVillages {
         PIECES.register("quarry", () -> (StructurePieceType.ContextlessType) QuarryPiece::new);
 
     public WindcatcherVillages(IEventBus modBus) {
+        Decor.register(modBus);
         STRUCTURES.register(modBus);
         PIECES.register(modBus);
         PLACEMENTS.register(modBus);

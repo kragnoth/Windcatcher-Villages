@@ -20,6 +20,9 @@ sourceSets {
     }
 }
 
+// -Pslot=<name> gives a check its own folder, so two can run side by side.
+def checkDir = 'build/worldcheck' + (project.hasProperty('slot') ? '-' + project.property('slot') : '')
+
 neoForge {
     version = project.neo_version
     mods {
@@ -40,10 +43,11 @@ neoForge {
         worldcheck {
             type = 'gameTestServer'
             sourceSet = sourceSets.worldcheck
-            gameDirectory = project.file('build/worldcheck')
+            gameDirectory = project.file(checkDir)
             systemProperty 'neoforge.enabledGameTestNamespaces', 'windcatcher_check'
-            systemProperty 'windcatcher.check', providers.gradleProperty('check').getOrElse('windcatcher_villages:windcatcher_village,windcatcher_villages:capwood_hollow')
+            systemProperty 'windcatcher.check', providers.gradleProperty('check').getOrElse('windcatcher_villages:windcatcher_village')
             systemProperty 'windcatcher.seed', providers.gradleProperty('seed').getOrElse('1')
+            systemProperty 'windcatcher.intact', providers.gradleProperty('intact').getOrElse('false')
             jvmArgument '-Xmx2G'
             loadedMods = [mods.windcatcher_villages, mods.windcatcher_check]
         }
@@ -74,6 +78,6 @@ tasks.register('basinsMod', Sync) {
     if (project.hasProperty('basins')) from("$basinsDir/build/libs") { include 'banded_basins-*.jar' }
     // -Prust=<jar> checks the ruins with Rust & Rebar installed.
     if (project.hasProperty('rust')) from(project.property('rust'))
-    into 'build/worldcheck/mods'
+    into "$checkDir/mods"
 }
 tasks.matching { it.name == 'prepareWorldcheckRun' }.configureEach { dependsOn 'basinsMod' }

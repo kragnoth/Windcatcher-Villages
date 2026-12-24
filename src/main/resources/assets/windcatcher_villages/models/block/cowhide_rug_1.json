@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/template_cowhide_rug",
+ "textures": {
+  "0": "windcatcher_villages:block/cowhide_rug/1"
+ }
+}

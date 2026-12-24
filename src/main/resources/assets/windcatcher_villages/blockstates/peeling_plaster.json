@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "windcatcher_villages:block/peeling_plaster_0"
+   },
+   {
+    "model": "windcatcher_villages:block/peeling_plaster_1"
+   },
+   {
+    "model": "windcatcher_villages:block/peeling_plaster_2"
+   }
+  ]
+ }
+}

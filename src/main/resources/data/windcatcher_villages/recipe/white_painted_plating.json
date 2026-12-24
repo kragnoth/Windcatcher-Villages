@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "windcatcher_villages:riveted_steel_plating"
+  },
+  "o": {
+   "item": "minecraft:white_dye"
+  }
+ },
+ "result": {
+  "id": "windcatcher_villages:white_painted_plating",
+  "count": 8
+ }
+}

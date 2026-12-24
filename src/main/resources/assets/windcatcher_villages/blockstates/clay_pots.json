@@ -1,0 +1,57 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_2"
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_3"
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_4"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_2",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_3",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_4",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_2",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_3",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_4",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_2",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_3",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/ceramic_pot_4",
+    "y": 270
+   }
+  ]
+ }
+}

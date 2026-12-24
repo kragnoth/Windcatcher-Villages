@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "windcatcher_villages:dead_pylon",
+      "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:substation",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "windcatcher_villages:line",
+    "salt": 73019442,
+    "keep_clear": [
+      {
+        "set": "minecraft:villages",
+        "chunks": 5
+      },
+      {
+        "set": "windcatcher_villages:windcatcher_village",
+        "chunks": 5
+      },
+      {
+        "set": "windcatcher_villages:open_quarry",
+        "chunks": 6
+      }
+    ]
+  }
+}

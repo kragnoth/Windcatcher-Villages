@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/displayed_oars"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/displayed_oars",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/displayed_oars",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/displayed_oars",
+    "y": 270
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "f": "windcatcher_villages:block/tool_chest_front",
+  "s": "windcatcher_villages:block/tool_chest_side",
+  "particle": "windcatcher_villages:block/tool_chest_side"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    1,
+    4
+   ],
+   "to": [
+    15,
+    15,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#f"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    5
+   ],
+   "to": [
+    14,
+    1,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

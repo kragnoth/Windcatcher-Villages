@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "windcatcher_villages:block/ceramic_insulator"
+  },
+  "axis=z": {
+   "model": "windcatcher_villages:block/ceramic_insulator",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "windcatcher_villages:block/ceramic_insulator",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

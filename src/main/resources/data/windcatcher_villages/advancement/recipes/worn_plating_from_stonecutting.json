@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "windcatcher_villages:riveted_steel_plating"
+     }
+    ]
+   }
+  },
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "windcatcher_villages:worn_plating_from_stonecutting"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_it"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "windcatcher_villages:worn_plating_from_stonecutting"
+  ]
+ }
+}

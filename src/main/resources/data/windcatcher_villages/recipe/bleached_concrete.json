@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:smelting",
+ "category": "blocks",
+ "ingredient": {
+  "item": "windcatcher_villages:weathered_concrete"
+ },
+ "result": {
+  "id": "windcatcher_villages:bleached_concrete"
+ },
+ "experience": 0.1,
+ "cookingtime": 200
+}

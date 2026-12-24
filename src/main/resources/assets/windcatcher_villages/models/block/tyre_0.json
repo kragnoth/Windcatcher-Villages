@@ -1,0 +1,303 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "windcatcher_villages:block/tyre_tread",
+  "s": "windcatcher_villages:block/tyre_side",
+  "h": "windcatcher_villages:block/wheel_hub",
+  "particle": "windcatcher_villages:block/tyre_side"
+ },
+ "elements": [
+  {
+   "from": [
+    4.7,
+    0,
+    1
+   ],
+   "to": [
+    11.3,
+    4.7,
+    4.6
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    4.7,
+    0,
+    11.4
+   ],
+   "to": [
+    11.3,
+    4.7,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    4.7
+   ],
+   "to": [
+    4.6,
+    4.7,
+    11.3
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    11.4,
+    0,
+    4.7
+   ],
+   "to": [
+    15,
+    4.7,
+    11.3
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    4.7,
+    0.03,
+    1
+   ],
+   "to": [
+    11.3,
+    4.67,
+    4.6
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    4.7,
+    0.03,
+    11.4
+   ],
+   "to": [
+    11.3,
+    4.67,
+    15
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0.03,
+    4.7
+   ],
+   "to": [
+    4.6,
+    4.67,
+    11.3
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    11.4,
+    0.03,
+    4.7
+   ],
+   "to": [
+    15,
+    4.67,
+    11.3
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

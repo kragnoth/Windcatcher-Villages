@@ -1,0 +1,7 @@
+{
+ "parent": "windcatcher_villages:block/copper_light_on",
+ "textures": {
+  "0": "windcatcher_villages:block/shoddy_copper_light",
+  "particle": "windcatcher_villages:block/shoddy_copper_light"
+ }
+}

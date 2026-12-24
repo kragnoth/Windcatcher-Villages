@@ -40,6 +40,10 @@ public class ClearSpreadPlacement extends RandomSpreadStructurePlacement {
         this.keepClear = keepClear;
     }
 
+    protected List<Clear> keepClear() {
+        return keepClear;
+    }
+
     @Override
     public boolean applyInteractionsWithOtherStructures(ChunkGeneratorStructureState state, int x, int z) {
         for (Clear c : keepClear) if (state.hasStructureChunkInRange(c.set, x, z, c.chunks)) return false;

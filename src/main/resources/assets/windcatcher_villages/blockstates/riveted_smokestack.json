@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "up=true": {
+   "model": "windcatcher_villages:block/riveted_smokestack"
+  },
+  "up=false": {
+   "model": "windcatcher_villages:block/riveted_smokestack_rim"
+  }
+ }
+}

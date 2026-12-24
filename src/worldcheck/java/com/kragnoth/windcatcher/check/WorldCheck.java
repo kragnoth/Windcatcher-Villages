@@ -69,7 +69,11 @@ public class WorldCheck {
         try {
             String what = System.getProperty("windcatcher.check");
             for (String one : what.split(",")) {
-                if (one.equals("gallery")) gallery(event.getServer());
+                if (one.equals("recipes")) recipes(event.getServer());
+                else if (one.equals("gallery")) gallery(event.getServer());
+                else if (one.startsWith("show")) show(event.getServer(), one.substring(4));
+                else if (one.startsWith("finds")) finds(event.getServer(), one.substring(5));
+                else if (one.startsWith("line")) line(event.getServer(), one.equals("linesunk"));
                 else if (one.startsWith("many")) many(event.getServer(), one.substring(4));
                 else village(event.getServer(), one);
             }
@@ -80,32 +84,114 @@ public class WorldCheck {
         Runtime.getRuntime().halt(code);
     }
 
+    /** Recipes with a mistake are left out by the game with only a line in the log. */
+    private static void recipes(MinecraftServer server) throws Exception {
+        long ours = server.getRecipeManager().getRecipes().stream().filter(r -> r.id().toString().contains("windcatcher_villages:")).count(), files = 0;
+        for (var id : server.getResourceManager().listResources("recipe", f -> f.getPath().endsWith(".json")).keySet()) if (id.getNamespace().equals("windcatcher_villages")) files++;
+        LOG.info(ours == files && ours > 0 ? "CHECK recipes {} of {} loaded" : "CHECK bad: recipes {} of {} loaded", ours, files);
+    }
+
     private static void gallery(MinecraftServer server) throws Exception {
         ServerLevel level = server.overworld();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = -20; x <= 124; x++) {
-            for (int z = -20; z <= 545; z++) {
-                for (int y = 236; y <= 240; y++) level.setBlock(p.set(x, y, z), (z < 134 || z > 246 ? Blocks.SAND : Blocks.GRASS_BLOCK).defaultBlockState(), 2 | 16);
-            }
-        }
+        lay(level, -20, -20, 124, 583, 236, 240, p -> Blocks.SAND.defaultBlockState());
         var source = server.createCommandSourceStack().withPosition(new Vec3(0, 241, 0));
         server.getCommands().performPrefixedCommand(source, "windcatcher gallery " + Long.getLong("windcatcher.seed", 1));
-        dump(level, new BlockPos(-20, 234, -20), new BlockPos(124, 303, 545), "gallery");
+        dump(level, new BlockPos(-20, 234, -20), new BlockPos(124, 303, 583), "gallery");
         LOG.info("CHECK gallery done");
+    }
+
+    /** One building on open sand, for pictures of those too big for the gallery. */
+    private static void show(MinecraftServer server, String kind) throws Exception {
+        ServerLevel level = server.overworld();
+        lay(level, -40, -40, 40, 40, 236, 240, p -> Blocks.SAND.defaultBlockState());
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withPosition(new Vec3(0, 241, 0)), "windcatcher build waste_" + kind + " " + Long.getLong("windcatcher.seed", 1));
+        dump(level, new BlockPos(-40, 234, -40), new BlockPos(40, 310, 40), "show_" + kind);
+    }
+
+    /** Writes test ground straight into the chunks: working out light and neighbours for it is most of the time otherwise. */
+    private static void lay(ServerLevel level, int x0, int z0, int x1, int z1, int y0, int y1, java.util.function.Function<BlockPos, BlockState> soil) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+            var chunk = level.getChunk(cx, cz);
+            for (int x = Math.max(x0, cx << 4); x <= Math.min(x1, (cx << 4) + 15); x++) for (int z = Math.max(z0, cz << 4); z <= Math.min(z1, (cz << 4) + 15); z++) {
+                for (int y = y0; y <= y1; y++) chunk.getSection(chunk.getSectionIndex(y)).setBlockState(x & 15, y & 15, z & 15, soil.apply(p.set(x, y, z)), false);
+            }
+            net.minecraft.world.level.levelgen.Heightmap.primeHeightmaps(chunk, net.minecraft.world.level.chunk.status.ChunkStatus.FULL.heightmapsAfter());
+        }
+    }
+
+    /** Up to six of one structure near each other in the real world, audited, each written for a picture. */
+    private static void finds(MinecraftServer server, String name) throws Exception {
+        ServerLevel level = server.overworld();
+        var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var holder = registry.getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.parse("windcatcher_villages:" + name)));
+        var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder), BlockPos.ZERO, 100, false);
+        if (found == null) { LOG.info("CHECK bad: no {}", name); return; }
+        var state = level.getChunkSource().getGeneratorState();
+        var placements = state.getPlacementsForStructure(holder);
+        int cx = found.getFirst().getX() >> 4, cz = found.getFirst().getZ() >> 4, n = 0;
+        for (int ring = 0; ring <= 60 && n < 6; ring++) for (int i = -ring; i <= ring && n < 6; i++) for (int j = -ring; j <= ring && n < 6; j++) {
+            if (Math.max(Math.abs(i), Math.abs(j)) != ring) continue;
+            int x = cx + i, z = cz + j;
+            if (placements.stream().noneMatch(q -> q.isStructureChunk(state, x, z))) continue;
+            StructureStart start = level.getChunk(x, z, net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS).getStartForStructure(holder.value());
+            if (start == null || !start.isValid()) continue;
+            var b = start.getBoundingBox();
+            for (int a = (b.minX() >> 4) - 1; a <= (b.maxX() >> 4) + 1; a++) for (int c = (b.minZ() >> 4) - 1; c <= (b.maxZ() >> 4) + 1; c++) level.getChunk(a, c);
+            for (int a = b.minX() >> 4; a <= b.maxX() >> 4; a++) for (int c = b.minZ() >> 4; c <= b.maxZ() >> 4; c++) level.getChunk(a, c).postProcessGeneration();
+            Audit.run(level, b, name + "#" + n);
+            BlockPos m = b.getCenter();
+            dump(level, new BlockPos(m.getX() - 24, b.minY() - 4, m.getZ() - 24), new BlockPos(m.getX() + 24, b.maxY() + 12, m.getZ() + 24), "find_" + name + "_" + n++);
+        }
+    }
+
+    /** Walks the power line on both sides of the first substation, and writes the stretch next to it for a picture. */
+    private static void line(MinecraftServer server, boolean sunk) throws Exception {
+        ServerLevel level = server.overworld();
+        var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var pylon = registry.getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.parse("windcatcher_villages:dead_pylon")));
+        var station = registry.getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.parse("windcatcher_villages:substation")));
+        // Every stop within 3,200 blocks: p pylon, S substation, , a stop in the right country where nothing fits.
+        var tag = net.minecraft.tags.TagKey.create(Registries.BIOME, ResourceLocation.parse("windcatcher_villages:has_structure/wasteland"));
+        Map<String, StringBuilder> rows = new java.util.TreeMap<>();
+        com.kragnoth.windcatcher.world.LinePlacement.Stop here = null;
+        int deepest = 0, pylons = 0, stations = 0, empty = 0, lost = 0;
+        for (int i = -200; i <= 200; i++) for (int j = -200; j <= 200; j++) {
+            var stop = com.kragnoth.windcatcher.world.LinePlacement.at(level.getSeed(), i, j);
+            if (stop == null) continue;
+            var chunk = level.getChunk(i, j, net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS);
+            var a = chunk.getStartForStructure(pylon.value());
+            var b = chunk.getStartForStructure(station.value());
+            boolean dry = level.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(stop.x() >> 2, 20, stop.z() >> 2, level.getChunkSource().randomState().sampler()).is(tag);
+            char mark = a != null && a.isValid() ? 'p' : b != null && b.isValid() ? 'S' : dry ? ',' : ' ';
+            if (mark == 'p') pylons++; else if (mark == 'S') stations++; else if (dry) { empty++; if (stop.station()) lost++; }
+            if (sunk && mark == 'p') {
+                int deep = level.getChunkSource().getGenerator().getBaseHeight(stop.x(), stop.z(), net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState()) - a.getBoundingBox().minY() - 14;
+                if (deep > deepest) { deepest = deep; here = stop; LOG.info("CHECK sunk {} at {}", deep, stop); }
+            }
+            if (!sunk && mark == 'S' && (here == null || Math.hypot(stop.x(), stop.z()) < Math.hypot(here.x(), here.z()))) here = stop;
+            rows.computeIfAbsent("" + Math.floorDiv(stop.alongX() ? j : i, 48), k -> new StringBuilder()).append(mark);
+        }
+        rows.forEach((k, r) -> LOG.info("CHECK line {} [{}]", k, r));
+        LOG.info("CHECK line pylons {}, substations {}, nothing fits {} (of those meant for substations {}), nearest substation {}", pylons, stations, empty, lost, here);
+        if (here == null) return;
+        int cx = here.x() >> 4, cz = here.z() >> 4;
+        int dx = here.alongX() ? 7 : 2, dz = here.alongX() ? 2 : 7;
+        for (int x = cx - dx - 1; x <= cx + dx + 1; x++) for (int z = cz - dz - 1; z <= cz + dz + 1; z++) level.getChunk(x, z);
+        for (int x = cx - dx; x <= cx + dx; x++) for (int z = cz - dz; z <= cz + dz; z++) level.getChunk(x, z).postProcessGeneration();
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, here.x() + 15, here.z() + 15);
+        dump(level, new BlockPos(here.x() - dx * 16, y - 20, here.z() - dz * 16), new BlockPos(here.x() + dx * 16, y + 50, here.z() + dz * 16), "line");
     }
 
     /** A dozen of every ruin on level sand, each audited: shapes the few in one world would never show. */
     private static void many(MinecraftServer server, String only) {
         ServerLevel level = server.overworld();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int row = 0;
         for (var kind : com.kragnoth.windcatcher.build.Kind.values()) {
             if (!kind.getSerializedName().startsWith("waste_" + only)) continue;
             for (int i = 0; i < 12; i++) {
-                int cx = 2000 + i * 48, cz = 2000 + kind.ordinal() * 48;
-                for (int x = cx - 23; x <= cx + 23; x++) for (int z = cz - 23; z <= cz + 23; z++) for (int y = 224; y <= 232; y++) {
-                    level.setBlock(p.set(x, y, z), (y < 230 ? Blocks.STONE : Blocks.SAND).defaultBlockState(), 2 | 16);
-                }
+                int half = Math.max(23, kind.pad + 9), cx = 2000 + i * (half * 2 + 2), cz = 2000 + kind.ordinal() * 60;
+                lay(level, cx - half, cz - half, cx + half, cz + half, 224, 232, p -> (p.getY() < 230 ? Blocks.STONE : Blocks.SAND).defaultBlockState());
                 long seed = Long.getLong("windcatcher.seed", 1) * 1000 + row * 100 + i;
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withPosition(new Vec3(cx, 233, cz)).withSuppressedOutput(),
                     "windcatcher build " + kind.getSerializedName() + " " + seed);
@@ -121,7 +207,7 @@ public class WorldCheck {
         var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         var holder = registry.getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.parse(id)));
         long t = System.nanoTime();
-        var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder), BlockPos.ZERO, 40, false);
+        var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder), BlockPos.ZERO, id.contains("pylon") || id.contains("substation") ? 100 : 40, false);
         LOG.info("CHECK locate {} -> {} in {} ms", id, found == null ? null : found.getFirst(), (System.nanoTime() - t) / 1_000_000);
         if (found == null) { LOG.info("CHECK bad: no {} found nearby", id); return; }
         int cx = found.getFirst().getX() >> 4, cz = found.getFirst().getZ() >> 4;

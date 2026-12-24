@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "gsg",
+  "scs",
+  "gsg"
+ ],
+ "key": {
+  "g": {
+   "item": "minecraft:gravel"
+  },
+  "s": {
+   "item": "minecraft:sand"
+  },
+  "c": {
+   "item": "minecraft:clay_ball"
+  }
+ },
+ "result": {
+  "id": "windcatcher_villages:weathered_concrete",
+  "count": 8
+ }
+}

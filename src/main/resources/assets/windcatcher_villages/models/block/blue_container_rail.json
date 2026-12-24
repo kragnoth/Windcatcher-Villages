@@ -1,0 +1,7 @@
+{
+ "parent": "windcatcher_villages:block/container_rail",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "ct": "windcatcher_villages:block/blue_container_ct"
+ }
+}

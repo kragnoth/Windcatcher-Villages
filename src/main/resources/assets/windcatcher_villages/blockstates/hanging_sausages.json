@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/hanging_sausages"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/hanging_sausages",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/hanging_sausages",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/hanging_sausages",
+    "y": 270
+   }
+  ]
+ }
+}

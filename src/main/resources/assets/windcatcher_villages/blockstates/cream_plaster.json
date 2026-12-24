@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "windcatcher_villages:block/cream_plaster_0"
+   },
+   {
+    "model": "windcatcher_villages:block/cream_plaster_1"
+   }
+  ]
+ }
+}

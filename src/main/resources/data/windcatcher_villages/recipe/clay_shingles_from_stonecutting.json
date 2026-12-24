@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "minecraft:bricks"
+ },
+ "result": {
+  "id": "windcatcher_villages:clay_shingles",
+  "count": 1
+ }
+}

@@ -7,7 +7,8 @@ modId = "windcatcher_villages"
 version = "${version}"
 displayName = "Windcatcher Villages"
 authors = "Kragnoth"
-description = '''Windcatcher villages in the desert capwood hollows in damp woods, and ruins across the dry lands, generated as the world loads.'''
+credits = "Furniture and clutter from Dusty Decorations by Flint Mischiff, Redkoopa and Mhaks (MIT License)"
+description = '''Windcatcher villages in the desert and a wasteland of ruins to explore, generated as the world loads.'''
 
 [[dependencies.windcatcher_villages]]
 modId = "neoforge"

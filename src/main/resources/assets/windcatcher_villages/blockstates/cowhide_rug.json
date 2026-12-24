@@ -1,0 +1,57 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_0"
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_1"
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_2"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_0",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_1",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_2",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_0",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_1",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_2",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_0",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_1",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/cowhide_rug_2",
+    "y": 270
+   }
+  ]
+ }
+}

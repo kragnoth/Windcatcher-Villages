@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/empty_barrel"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/empty_barrel",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/empty_barrel",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/empty_barrel",
+    "y": 270
+   }
+  ]
+ }
+}

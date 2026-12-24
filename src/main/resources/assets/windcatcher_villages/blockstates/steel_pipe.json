@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "windcatcher_villages:block/steel_pipe"
+  },
+  "axis=z": {
+   "model": "windcatcher_villages:block/steel_pipe",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "windcatcher_villages:block/steel_pipe",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

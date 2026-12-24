@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/template_small_bookshelf",
+ "textures": {
+  "0": "windcatcher_villages:block/small_bookshelf/1"
+ }
+}

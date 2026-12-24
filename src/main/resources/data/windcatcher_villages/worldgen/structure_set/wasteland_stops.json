@@ -7,12 +7,16 @@
     {
       "structure": "windcatcher_villages:trader_camp",
       "weight": 1
+    },
+    {
+      "structure": "windcatcher_villages:oil_spout",
+      "weight": 1
     }
   ],
   "placement": {
     "type": "windcatcher_villages:clear_spread",
-    "spacing": 26,
-    "separation": 10,
+    "spacing": 22,
+    "separation": 9,
     "salt": 66120943,
     "keep_clear": [
       {
@@ -29,6 +33,10 @@
       },
       {
         "set": "windcatcher_villages:wasteland_landmarks",
+        "chunks": 3
+      },
+      {
+        "set": "windcatcher_villages:power_line",
         "chunks": 3
       }
     ]

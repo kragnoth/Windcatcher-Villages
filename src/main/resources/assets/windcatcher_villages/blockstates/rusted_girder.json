@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "windcatcher_villages:block/rusted_girder"
+  },
+  "axis=z": {
+   "model": "windcatcher_villages:block/rusted_girder",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "windcatcher_villages:block/rusted_girder",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

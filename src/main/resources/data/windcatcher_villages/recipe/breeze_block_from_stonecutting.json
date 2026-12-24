@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "windcatcher_villages:weathered_concrete"
+ },
+ "result": {
+  "id": "windcatcher_villages:breeze_block",
+  "count": 1
+ }
+}

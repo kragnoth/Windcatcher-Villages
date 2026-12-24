@@ -1,0 +1,57 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/books_0"
+   },
+   {
+    "model": "windcatcher_villages:block/books_1"
+   },
+   {
+    "model": "windcatcher_villages:block/books_2"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/books_0",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/books_1",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/books_2",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/books_0",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/books_1",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/books_2",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/books_0",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/books_1",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/books_2",
+    "y": 270
+   }
+  ]
+ }
+}

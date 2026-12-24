@@ -1,0 +1,83 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "windcatcher_villages:block/sooty_plating",
+  "g": "windcatcher_villages:block/sooty_plating",
+  "t": "windcatcher_villages:block/sooty_plating",
+  "f": "windcatcher_villages:block/rusted_flange",
+  "rv": "windcatcher_villages:block/rusted_rivet",
+  "y": "windcatcher_villages:block/crane_hook",
+  "i": "windcatcher_villages:block/mast_insulator",
+  "l": "windcatcher_villages:block/mast_warning_lamp"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    16,
+    9
+   ],
+   "faces": {
+    "up": {
+     "texture": "#g",
+     "uv": [
+      4.875,
+      6.875,
+      5.125,
+      7.125
+     ]
+    },
+    "down": {
+     "texture": "#g",
+     "uv": [
+      4.875,
+      6.875,
+      5.125,
+      7.125
+     ]
+    },
+    "north": {
+     "texture": "#g",
+     "uv": [
+      4.875,
+      6.0,
+      5.125,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "#g",
+     "uv": [
+      4.875,
+      6.0,
+      5.125,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "#g",
+     "uv": [
+      4.875,
+      6.0,
+      5.125,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "#g",
+     "uv": [
+      4.875,
+      6.0,
+      5.125,
+      8.0
+     ]
+    }
+   }
+  }
+ ]
+}

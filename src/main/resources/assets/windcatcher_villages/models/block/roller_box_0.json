@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "d": "windcatcher_villages:block/roller_box",
+  "particle": "windcatcher_villages:block/roller_box"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2,
+    5
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#d"
+    },
+    "down": {
+     "texture": "#d"
+    },
+    "north": {
+     "texture": "#d"
+    },
+    "south": {
+     "texture": "#d"
+    },
+    "east": {
+     "texture": "#d"
+    },
+    "west": {
+     "texture": "#d"
+    }
+   }
+  }
+ ]
+}

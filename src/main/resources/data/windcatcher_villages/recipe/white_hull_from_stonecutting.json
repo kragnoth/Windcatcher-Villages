@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "windcatcher_villages:white_painted_plating"
+ },
+ "result": {
+  "id": "windcatcher_villages:white_hull",
+  "count": 1
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/fishing_lures_0",
+    "x": 90
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_1",
+    "x": 90
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_2",
+    "x": 90
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_3",
+    "x": 90
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/fishing_lures_0",
+    "x": 90,
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_1",
+    "x": 90,
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_2",
+    "x": 90,
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_3",
+    "x": 90,
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/fishing_lures_0",
+    "x": 90,
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_1",
+    "x": 90,
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_2",
+    "x": 90,
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_3",
+    "x": 90,
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/fishing_lures_0",
+    "x": 90,
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_1",
+    "x": 90,
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_2",
+    "x": 90,
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/fishing_lures_3",
+    "x": 90,
+    "y": 270
+   }
+  ]
+ }
+}

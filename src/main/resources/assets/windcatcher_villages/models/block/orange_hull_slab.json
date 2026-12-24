@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "windcatcher_villages:block/orange_hull",
+  "top": "windcatcher_villages:block/orange_hull",
+  "side": "windcatcher_villages:block/orange_hull"
+ }
+}

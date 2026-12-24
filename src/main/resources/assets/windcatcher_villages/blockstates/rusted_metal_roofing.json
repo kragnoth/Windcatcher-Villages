@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/rusted_corrugated_metal_roofing"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/rusted_corrugated_metal_roofing",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/rusted_corrugated_metal_roofing",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/rusted_corrugated_metal_roofing",
+    "y": 270
+   }
+  ]
+ }
+}

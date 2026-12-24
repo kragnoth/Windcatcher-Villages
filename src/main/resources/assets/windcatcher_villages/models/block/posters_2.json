@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/template_posters",
+ "textures": {
+  "0": "windcatcher_villages:block/posters/2"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "s": "windcatcher_villages:block/riveted_smokestack",
+  "f": "windcatcher_villages:block/smokestack_flue",
+  "particle": "windcatcher_villages:block/riveted_smokestack"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "up": {
+     "texture": "#f"
+    },
+    "down": {
+     "texture": "#f"
+    },
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

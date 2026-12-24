@@ -1,0 +1,6 @@
+{
+ "parent": "windcatcher_villages:block/template_wicker_basket_produce",
+ "textures": {
+  "produce": "windcatcher_villages:block/cod_wicker_basket"
+ }
+}

@@ -14,16 +14,21 @@ public enum Kind implements StringRepresentable {
     WIND_LANDMARK("wind_landmark", "windcatcher_village", 14, 36),
     WIND_TOWER("wind_tower", "windcatcher_village", 7, 32),
     WIND_HUT("wind_hut", "windcatcher_village", 6, 16),
-    CAP_POND("cap_pond", "capwood_hollow", 9, 22),
-    CAP_GREAT("cap_great", "capwood_hollow", 14, 22),
-    CAP_HOUSE("cap_house", "capwood_hollow", 12, 18),
     WASTE_STACK("waste_stack", "leaning_stack", 14, 58),
-    WASTE_TOWER("waste_tower", "gutted_tower", 13, 48),
+    WASTE_TOWER("waste_tower", "gutted_tower", 18, 46),
     WASTE_MAST("waste_mast", "relay_mast", 14, 60),
-    WASTE_CONTAINER("waste_container", "lost_containers", 9, 9),
-    WASTE_SCRAP("waste_scrap", "scrap_heap", 8, 10),
+    WASTE_CONTAINER("waste_container", "lost_containers", 11, 14),
+    WASTE_SCRAP("waste_scrap", "scrap_heap", 11, 14),
     WASTE_GARAGE("waste_garage", "roadside_garage", 16, 18),
-    WASTE_CAMP("waste_camp", "trader_camp", 12, 14);
+    WASTE_CAMP("waste_camp", "trader_camp", 12, 14),
+    WASTE_ODDITY("waste_oddity", "roadside_oddity", 9, 13),
+    WASTE_PUMP("waste_pump", "lost_pumping_station", 15, 46),
+    WASTE_SPOUT("waste_spout", "oil_spout", 14, 26),
+    WASTE_SEEP("waste_seep", "oil_seep", 9, 13),
+    WASTE_RIG("waste_rig", "stranded_rig", 19, 54),
+    WASTE_SHIP("waste_ship", "stranded_ship", 27, 33),
+    WASTE_PYLON("waste_pylon", "dead_pylon", 10, 44),
+    WASTE_SUBSTATION("waste_substation", "substation", 17, 22);
 
     public static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 
@@ -37,6 +42,11 @@ public enum Kind implements StringRepresentable {
         this.home = home;
         this.pad = pad;
         this.height = height;
+    }
+
+    /** Whether the landscape stays as it is, so that the building sticks out of whatever dune or slope it stands in. */
+    public boolean wild() {
+        return this == WASTE_PYLON || this == WASTE_CONTAINER || this == WASTE_SCRAP;
     }
 
     /** Loot table for this building's containers. */

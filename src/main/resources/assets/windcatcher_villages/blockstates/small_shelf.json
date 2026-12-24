@@ -1,0 +1,87 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_1"
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_2"
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_3"
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_4"
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_5"
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_1",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_2",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_3",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_4",
+    "y": 90
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_5",
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_1",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_2",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_3",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_4",
+    "y": 180
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_5",
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_1",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_2",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_3",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_4",
+    "y": 270
+   },
+   {
+    "model": "windcatcher_villages:block/cluttered_small_shelf_5",
+    "y": 270
+   }
+  ]
+ }
+}

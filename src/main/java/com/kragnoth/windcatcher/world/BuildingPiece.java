@@ -6,7 +6,9 @@ import com.kragnoth.windcatcher.build.Canvas;
 import com.kragnoth.windcatcher.build.Kind;
 import com.kragnoth.windcatcher.build.Palette;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,11 +24,13 @@ import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.Rotation;
@@ -123,20 +127,33 @@ public class BuildingPiece extends StructurePiece {
         // The build command places into finished chunks, which keep different heightmaps and need no fix-up pass.
         boolean generating = level instanceof WorldGenRegion;
         Palette palette = VillageStructure.palette(level.registryAccess(), village);
-        ground(level, box, palette, generating ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.OCEAN_FLOOR);
+        Heightmap.Types surface = generating ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.OCEAN_FLOOR;
+        if (!kind.wild()) ground(level, box, palette, surface);
 
         Canvas canvas = Buildings.draw(kind, seed, variant, palette, inverse(rotation).rotate(wind));
         for (BlockPos local : canvas.drift) {
             BlockPos at = centre.offset(local.rotate(rotation));
             if (!box.isInside(at) || !boundingBox.isInside(at)) continue;
             BlockState soil = level.getBlockState(at.atY(centre.getY()));
+            // Bare clay does not blow about; what lies here came from the desert next door.
+            if (soil.is(net.minecraft.tags.BlockTags.TERRACOTTA)) soil = net.minecraft.world.level.block.Blocks.SAND.defaultBlockState();
             level.setBlock(at, soil.canOcclude() ? soil : palette.pick("ground", 0), 2);
         }
         List<BlockPos> joins = new ArrayList<>();
+        Map<Canvas.Rest, Integer> rests = new java.util.HashMap<>();
+        for (Canvas.Rest rest : new HashSet<>(canvas.loose.values())) rests.put(rest, lift(level, generator, rest, rotation, surface));
+        if (kind.wild()) feet(level, box, canvas, palette, rotation, surface);
         for (Map.Entry<BlockPos, BlockState> e : canvas.blocks.entrySet()) {
             BlockPos at = centre.offset(e.getKey().rotate(rotation));
+            if (canvas.loose.containsKey(e.getKey())) at = at.above(rests.get(canvas.loose.get(e.getKey())));
             if (!box.isInside(at) || !boundingBox.isInside(at)) continue;
             BlockState state = e.getValue().rotate(rotation);
+            if (kind.wild() && !canvas.loot.contains(e.getKey())) {
+                int top = top(level, surface, at);
+                // Ground fills rooms and swallows small things. Walls and steel go on below, for those who dig.
+                boolean solid = state.canOcclude() && state.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+                if (state.isAir() || at.getY() <= top && !solid && (at.getY() == top || !(state.getBlock() instanceof net.minecraft.world.level.block.RotatedPillarBlock))) continue;
+            }
             level.setBlock(at, state, 2);
             if (!state.getFluidState().isEmpty()) {
                 level.scheduleTick(at, state.getFluidState().getType(), 0);
@@ -144,15 +161,22 @@ public class BuildingPiece extends StructurePiece {
             if (joins(state)) joins.add(at);
         }
         uproot(level, box);
+        prop(level, box);
+        steady(level, box, boundingBox, centre.getY() - 4, centre.getY() + 14);
         // Blocks that change shape with their neighbours: the game settles them once the chunks around are done.
         joins.sort((a, b) -> b.getY() - a.getY());
         for (BlockPos at : joins) {
             if (generating) level.getChunk(at).markPosForPostprocessing(at);
-            else level.setBlock(at, Block.updateFromNeighbourShapes(level.getBlockState(at), level, at), 2);
+            else {
+                // By command the chunks are done one by one, so what holds a ladder or a sign may still be missing. It will come.
+                BlockState joined = Block.updateFromNeighbourShapes(level.getBlockState(at), level, at);
+                if (!joined.isAir()) level.setBlock(at, joined, 2);
+            }
         }
         if (generating) settle(level, box, canvas, rotation);
         for (BlockPos local : canvas.loot) {
             BlockPos at = centre.offset(local.rotate(rotation));
+            if (canvas.loose.containsKey(local)) at = at.above(rests.get(canvas.loose.get(local)));
             if (box.isInside(at)) {
                 RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(Canvas.mix(seed, local.getX(), local.getY(), local.getZ(), 77)), at,
                     ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(WindcatcherVillages.ID, kind.store())));
@@ -185,6 +209,22 @@ public class BuildingPiece extends StructurePiece {
         for (BlockPos at : walls) level.setBlock(at, Block.updateFromNeighbourShapes(level.getBlockState(at), level, at), 2);
     }
 
+    /** Loose gravel and sand with a cave or a gap under it would drop at the first touch. Its solid counterpart takes its place. */
+    private void prop(WorldGenLevel level, BoundingBox box) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = Math.max(box.minX(), boundingBox.minX()); x <= Math.min(box.maxX(), boundingBox.maxX()); x++) {
+            for (int z = Math.max(box.minZ(), boundingBox.minZ()); z <= Math.min(box.maxZ(), boundingBox.maxZ()); z++) {
+                for (int y = centre.getY() - 2; y <= boundingBox.maxY(); y++) {
+                    BlockState state = level.getBlockState(p.set(x, y, z));
+                    if (!(state.getBlock() instanceof FallingBlock) || !FallingBlock.isFree(level.getBlockState(p.set(x, y - 1, z)))) continue;
+                    Block solid = state.is(Blocks.GRAVEL) ? y > centre.getY() ? Blocks.COBBLESTONE : Blocks.COARSE_DIRT
+                        : state.is(Blocks.SAND) ? Blocks.SANDSTONE : state.is(Blocks.RED_SAND) ? Blocks.RED_SANDSTONE : null;
+                    if (solid != null) level.setBlock(p.set(x, y, z), solid.defaultBlockState(), 2);
+                }
+            }
+        }
+    }
+
     /** A chunk next door may already have grown plants here, on soil this building has since replaced. */
     private void uproot(WorldGenLevel level, BoundingBox box) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
@@ -203,10 +243,57 @@ public class BuildingPiece extends StructurePiece {
     static void uproot(WorldGenLevel level, BlockPos.MutableBlockPos p, int x, int z, int from, int to) {
         for (int y = from; y <= to; y++) {
             BlockState state = level.getBlockState(p.set(x, y, z));
-            if (!state.isAir() && (state.canBeReplaced() || state.getBlock() instanceof BushBlock) && state.getFluidState().isEmpty() && !state.canSurvive(level, p)) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            boolean plant = state.canBeReplaced() || state.getBlock() instanceof BushBlock || state.is(Blocks.CACTUS);
+            // Water itself is replaceable too, but seagrass is a plant standing in it.
+            if (!state.isAir() && plant && !(state.getBlock() instanceof LiquidBlock) && !state.canSurvive(level, p)) {
+                level.setBlock(p, state.getFluidState().createLegacyBlock(), 2);
             }
         }
+    }
+
+    /** Trees from the chunk next door whose footing is gone: a short gap is closed by a longer trunk, otherwise the whole tree goes. */
+    static void steady(WorldGenLevel level, BoundingBox box, BoundingBox piece, int from, int to) {
+        BoundingBox reach = new BoundingBox(box.minX() - 12, from - 4, box.minZ() - 12, box.maxX() + 12, to + 16, box.maxZ() + 12);
+        Set<BlockPos> done = new HashSet<>();
+        for (int x = Math.max(box.minX(), piece.minX()); x <= Math.min(box.maxX(), piece.maxX()); x++) {
+            for (int z = Math.max(box.minZ(), piece.minZ()); z <= Math.min(box.maxZ(), piece.maxZ()); z++) {
+                for (int y = from; y <= to; y++) {
+                    BlockPos at = new BlockPos(x, y, z);
+                    if (!done.contains(at) && level.getBlockState(at).is(BlockTags.LOGS)) steady(level, reach, at, done);
+                }
+            }
+        }
+    }
+
+    private static void steady(WorldGenLevel level, BoundingBox reach, BlockPos start, Set<BlockPos> done) {
+        List<BlockPos> tree = new ArrayList<>(List.of(start));
+        done.add(start);
+        boolean held = false;
+        BlockPos foot = start;
+        for (int i = 0; i < tree.size(); i++) {
+            BlockPos p = tree.get(i);
+            if (p.getY() < foot.getY()) foot = p;
+            for (BlockPos q : BlockPos.betweenClosed(p.offset(-1, -1, -1), p.offset(1, 1, 1))) {
+                // What cannot be seen from here is taken to stand.
+                if (!reach.isInside(q)) { held = true; continue; }
+                BlockState there = level.getBlockState(q);
+                if (there.is(BlockTags.LOGS)) {
+                    BlockPos log = q.immutable();
+                    if (done.add(log)) tree.add(log);
+                } else if (!there.canBeReplaced() && there.isCollisionShapeFullBlock(level, q) && !there.is(BlockTags.LEAVES)) held = true;
+            }
+        }
+        if (held) return;
+        for (int gap = 1; gap <= 4; gap++) {
+            BlockPos under = foot.below(gap);
+            BlockState there = level.getBlockState(under);
+            if (there.isCollisionShapeFullBlock(level, under)) {
+                for (int k = 1; k < gap; k++) level.setBlock(foot.below(k), level.getBlockState(foot), 2);
+                return;
+            }
+            if (!there.isAir() && !there.canBeReplaced()) break;
+        }
+        for (BlockPos p : tree) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
     }
 
     private void openShop(WorldGenLevel level, BlockPos at) {
@@ -233,6 +320,48 @@ public class BuildingPiece extends StructurePiece {
         villager.setPersistenceRequired();
         villager.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.STRUCTURE, null);
         level.addFreshEntityWithPassengers(villager);
+    }
+
+    /** Height of the natural ground. The world's own record of it, so it is the same before and after building. */
+    private static int top(WorldGenLevel level, Heightmap.Types surface, BlockPos at) {
+        int y = level.getHeight(surface, at.getX(), at.getZ()) - 1;
+        if (surface == Heightmap.Types.OCEAN_FLOOR_WG) return y;
+        // By command there is only the present height, which counts what has just been built.
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(at.getX(), y, at.getZ());
+        while (p.getY() > level.getMinBuildHeight() && (level.getBlockState(p).isAir() || level.getBlockState(p).is(Blocks.BARREL)
+            || BuiltInRegistries.BLOCK.getKey(level.getBlockState(p).getBlock()).getNamespace().equals(WindcatcherVillages.ID) && !level.getBlockState(p).canOcclude())) p.move(Direction.DOWN);
+        return p.getY();
+    }
+
+    /** How far to move something from the building's own level to where it lies. Must come out the same for every chunk, also those too far off to look at. */
+    private int lift(WorldGenLevel level, ChunkGenerator generator, Canvas.Rest rest, Rotation rotation, Heightmap.Types surface) {
+        int low = Integer.MAX_VALUE;
+        for (BlockPos p : rest.under()) {
+            BlockPos at = centre.offset(p.rotate(rotation));
+            low = Math.min(low, surface != Heightmap.Types.OCEAN_FLOOR_WG ? centre.getY()
+                : generator.getBaseHeight(at.getX(), at.getZ(), surface, level, level.getLevel().getChunkSource().randomState()) - 1);
+        }
+        return low - centre.getY() - rest.sunk();
+    }
+
+    /** Runs each leg down to the ground, onto a concrete footing. Legs that start below ground need neither. */
+    private void feet(WorldGenLevel level, BoundingBox box, Canvas canvas, Palette palette, Rotation rotation, Heightmap.Types surface) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (BlockPos foot : canvas.feet) {
+            BlockPos at = centre.offset(foot.rotate(rotation));
+            // Heights are only known for the chunks next door.
+            if (at.getX() < box.minX() - 1 || at.getX() > box.maxX() + 1 || at.getZ() < box.minZ() - 1 || at.getZ() > box.maxZ() + 1) continue;
+            int top = top(level, surface, at);
+            if (top > at.getY()) continue;
+            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+                // Where the slope drops away, the footing shows its side instead of hanging in the air.
+                p.set(at.getX() + x, top, at.getZ() + z);
+                if (!box.isInside(p)) continue;
+                int low = Math.max(top(level, surface, p), top - 3);
+                for (int y = Math.min(low, top); y <= top; y++) level.setBlock(p.setY(y), palette.pick("rig_concrete", 0), 2);
+            }
+            for (int y = top + 1; y <= at.getY(); y++) if (box.isInside(p.set(at.getX(), y, at.getZ()))) level.setBlock(p, palette.pick("rig_steel_y", 0), 2);
+        }
     }
 
     /** Levels the pad, then steps the surroundings up or down to meet the natural surface. */
@@ -267,7 +396,8 @@ public class BuildingPiece extends StructurePiece {
                 for (int y = target - 1; y > natural - 1 && y >= centre.getY() - BELOW; y--) {
                     level.setBlock(p.set(x, y, z), body, 2);
                 }
-                boolean worn = Canvas.unit(Canvas.mix(seed, dx >> 1, 1, dz >> 1, 93)) < 0.10F;
+                // Loose clusters with ragged edges rather than squares.
+                boolean worn = Canvas.unit(Canvas.mix(seed, dx + (dz >> 2 & 1) >> 2, 1, dz >> 2, 93)) < 0.22F && Canvas.unit(Canvas.mix(seed, dx, 1, dz, 95)) < 0.5F;
                 if (worn) skin = palette.pick("ground", Canvas.mix(seed, dx >> 1, 2, dz >> 1, 94));
                 if (worn || target != natural) {
                     level.setBlock(p.set(x, target, z), skin, 2);

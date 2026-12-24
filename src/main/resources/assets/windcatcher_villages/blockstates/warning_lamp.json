@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "windcatcher_villages:block/warning_lamp"
+  },
+  "facing=east": {
+   "model": "windcatcher_villages:block/warning_lamp",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "windcatcher_villages:block/warning_lamp",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "windcatcher_villages:block/warning_lamp",
+   "y": 270
+  }
+ }
+}

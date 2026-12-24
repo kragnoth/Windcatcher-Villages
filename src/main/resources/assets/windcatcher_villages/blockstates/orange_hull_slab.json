@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "windcatcher_villages:block/orange_hull_slab"
+  },
+  "type=top": {
+   "model": "windcatcher_villages:block/orange_hull_slab_top"
+  },
+  "type=double": {
+   "model": "windcatcher_villages:block/orange_hull"
+  }
+ }
+}

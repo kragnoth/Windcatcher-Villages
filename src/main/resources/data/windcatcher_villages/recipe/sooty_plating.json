@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#o#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "windcatcher_villages:riveted_steel_plating"
+  },
+  "o": {
+   "tag": "minecraft:coals"
+  }
+ },
+ "result": {
+  "id": "windcatcher_villages:sooty_plating",
+  "count": 8
+ }
+}
